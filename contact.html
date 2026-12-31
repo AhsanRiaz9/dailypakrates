@@ -114,7 +114,7 @@
 
       if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
       try {
-        const res = await fetch("https://formsubmit.co/ajax/ahsan.m.riaz87004@gmail.com", {
+        const res = await fetch("https://formsubmit.co/ajax/ahsanriaz.studio@gmail.com", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
@@ -132,7 +132,7 @@
         form.reset();
       } catch (err) {
         const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nCity: " + city + "\n\n" + message);
-        window.location.href = "mailto:ahsan.m.riaz87004@gmail.com?subject=" + encodeURIComponent("DailyPakRates: " + topic) + "&body=" + body;
+        window.location.href = "mailto:ahsanriaz.studio@gmail.com?subject=" + encodeURIComponent("DailyPakRates: " + topic) + "&body=" + body;
         toast.textContent = DPR.t("form_success");
         toast.classList.add("show");
       } finally {

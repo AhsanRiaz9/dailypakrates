@@ -730,7 +730,7 @@
           var topic = document.getElementById("bc-topic").value;
           var msg = document.getElementById("bc-msg").value.trim();
           if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
-          fetch("https://formsubmit.co/ajax/ahsan.m.riaz87004@gmail.com", {
+          fetch("https://formsubmit.co/ajax/ahsanriaz.studio@gmail.com", {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify({ name: name, email: email, city: city || "Not specified", subject: "DailyPakRates: " + topic, message: msg, _captcha: "false" })
@@ -739,7 +739,7 @@
             toast.classList.add("show");
             form.reset();
           }).catch(function () {
-            window.location.href = "mailto:ahsan.m.riaz87004@gmail.com?subject=" + encodeURIComponent("DailyPakRates: " + topic) + "&body=" + encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nCity: " + city + "\n\n" + msg);
+            window.location.href = "mailto:ahsanriaz.studio@gmail.com?subject=" + encodeURIComponent("DailyPakRates: " + topic) + "&body=" + encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nCity: " + city + "\n\n" + msg);
             toast.classList.add("show");
           }).finally(function () {
             if (btn) { btn.disabled = false; btn.textContent = "Send Message"; }
