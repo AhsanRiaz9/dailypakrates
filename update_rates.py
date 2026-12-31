@@ -48,7 +48,8 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 
 ALL_CATEGORIES = ("gold", "currency", "sabzi", "sariya", "cars")
-DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
+DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+FALLBACK_MODELS = ("gemini-3.1-flash-lite", "gemini-flash-lite-latest")
 API_CALL_DELAY_SECONDS = 15
 
 SYSTEM_INSTRUCTION = """You are a real-time financial and market data aggregation engine for Pakistan (DailyPakRates).
@@ -307,24 +308,29 @@ def fetch_grounded_category(client: genai.Client, category: str, existing: dict[
         f"{template_json}"
     )
 
-    try:
-        response = client.models.generate_content(
-            model=DEFAULT_MODEL,
-            contents=user_prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_INSTRUCTION,
-                tools=[types.Tool(google_search=types.GoogleSearch())],
-                temperature=0.1,
-            ),
-        )
-        raw_text = (response.text or "").strip()
-        if not raw_text:
-            logger.error("[%s] Gemini returned empty response.", category)
-            return None
-        return extract_json_object(raw_text)
-    except Exception as exc:
-        logger.error("[%s] Gemini grounded fetch failed: %s", category, exc)
-        return None
+    models_to_try = [DEFAULT_MODEL] + [m for m in FALLBACK_MODELS if m != DEFAULT_MODEL]
+    for model_name in models_to_try:
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=user_prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_INSTRUCTION,
+                    tools=[types.Tool(google_search=types.GoogleSearch())],
+                    temperature=0.1,
+                ),
+            )
+            raw_text = (response.text or "").strip()
+            if not raw_text:
+                logger.error("[%s] %s returned empty response.", category, model_name)
+                continue
+            parsed = extract_json_object(raw_text)
+            if parsed:
+                return parsed
+        except Exception as exc:
+            logger.warning("[%s] Model %s failed: %s", category, model_name, exc)
+    logger.error("[%s] All Gemini models failed.", category)
+    return None
 
 
 def update_category(client: genai.Client, category: str) -> bool:
