@@ -564,7 +564,7 @@
         <header class="site-header">
           <div class="container nav-row">
             <a href="index.html" class="brand-link">
-              <span class="brand-mark">PK</span>
+              <img src="assets/images/logo.svg" alt="DailyPakRates" width="38" height="38" style="border-radius:10px; flex-shrink:0;" />
               <span>
                 DailyPakRates
                 <span class="brand-sub" data-i18n="brand_sub">Pakistan Daily Market Rates</span>
@@ -615,7 +615,7 @@
             <div class="footer-grid">
               <div>
                 <div class="footer-brand">
-                  <span class="brand-mark">PK</span> DailyPakRates
+                  <img src="assets/images/logo.svg" alt="DailyPakRates" width="34" height="34" style="border-radius:9px;" /> DailyPakRates
                 </div>
                 <p style="margin:0; font-size:0.9rem; line-height:1.7;" data-i18n="footer_about"></p>
               </div>
