@@ -58,10 +58,10 @@
     </div>
   </header>
 
-  <!-- EXACT FULL-WIDTH APP MOUNT (Renders all 10 pages identically to localhost:8000) -->
+  <!-- 100% PIXEL-FOR-PIXEL LOCALHOST PARITY ROOT -->
   <div id='dpr-app-root'/>
 
-  <!-- Required Blogger Section (hidden so no leftover widgets or duplicate boxes appear) -->
+  <!-- Hidden Required Blogger Section -->
   <div id='blogger-hidden-shell'>
     <b:section class='main' id='main' showaddelement='no'>
       <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'>
@@ -252,6 +252,13 @@
     function flagImg(code) {
       return '<img src="' + IMG + '/flags/' + (FMAP[code] || 'us') + '.png" alt="' + code + '" style="width:28px;height:20px;object-fit:cover;border-radius:4px;border:1px solid var(--border);flex-shrink:0;" />';
     }
+    function trustFeaturesHtml(ur) {
+      return '<div class="features-grid">' +
+        '<div class="feature-card"><div class="feature-icon">01</div><h3>' + (ur ? 'صبح اور دوپہر تازہ اپڈیٹس' : 'Fresh Morning & Midday Updates') + '</h3><p>' + (ur ? 'سبزی منڈی صبح 9:00 بجے، سریا/سولر 12:00 بجے اور سونا/کرنسی 1:45 و 5:30 بجے روزانہ اپڈیٹ ہوتے ہیں۔' : 'Sabzi Mandi updates at 9:00 AM, Construction & Solar at 12:00 PM, and Gold & Currency at 1:45 PM & 5:30 PM PKT.') + '</p></div>' +
+        '<div class="feature-card"><div class="feature-icon">02</div><h3>' + (ur ? 'مصدقہ مارکیٹ ذرائع' : 'Official Market Sources') + '</h3><p>' + (ur ? 'صرافہ ایسوسی ایشن، فاریکس مارکیٹ، مارکیٹ کمیٹیوں، اسٹیل ملز اور سرکاری نوٹیفکیشنز سے حاصل کردہ ریٹس۔' : 'We track Sarafa Associations, Forex Exchange Companies, Market Committees, Steel Mills, and official fuel notifications.') + '</p></div>' +
+        '<div class="feature-card"><div class="feature-icon">03</div><h3>' + (ur ? 'مفت اردو اور انگلش کیلکولیٹرز' : 'Free Calculators in EN & اردو') + '</h3><p>' + (ur ? 'سونے کی قیمت، کرنسی کنورژن، گھر کی تعمیر کا خرچ اور پیٹرول کا بجٹ اردو یا انگلش میں فوری معلوم کریں۔' : 'Instantly calculate gold & Zakat value, currency conversions, construction material budgets, and trip fuel costs in English or Urdu.') + '</p></div>' +
+      '</div>';
+    }
 
     function applyTheme(t) {
       theme = t === "dark" ? "dark" : "light";
@@ -303,7 +310,7 @@
         (ctas || '') + '</div></div></section>';
     }
 
-    // ---- PAGE RENDERERS ----
+    // ---- 1. HOME ----
     function renderHome(root) {
       const c = all.categories || {};
       const g = c.gold && c.gold.sections.gold_rates[0];
@@ -316,9 +323,9 @@
         heroHtml("hero-market.jpg",
           ur ? "پاکستان بھر کے مصدقہ روزانہ مارکیٹ ریٹس" : "Trusted Daily Market Prices Across Pakistan",
           ur ? "پاکستان میں آج کے تازہ ترین مارکیٹ ریٹس" : "Today's Live Market Rates in Pakistan",
-          ur ? "سونا، چاندی، ڈالر، ریال، سبزی منڈی، پھل، راشن، سریا، سیمنٹ، سولر، پیٹرول اور نئی گاڑیوں کی تازہ ترین قیمتیں۔" : "Check daily Gold & Silver prices, USD & Riyal exchange rates, Sabzi Mandi, Fruits, Rashan, Sariya, Cement, Solar, Petrol, and New Car prices — all in one reliable place.",
+          ur ? "آج کے سونے چاندی، ڈالر اور ریال، سبزی منڈی، پھل، راشن، سریا، سیمنٹ، سولر، پیٹرول اور نئی گاڑیوں کی تازہ ترین قیمتیں ایک ہی جگہ حاصل کریں۔" : "Check daily Gold & Silver prices, USD & Riyal exchange rates, Sabzi Mandi, Fruits, Rashan, Sariya, Cement, Solar, Petrol, and New Car prices — all in one reliable place.",
           false,
-          '<div class="hero-cta-row"><a class="btn btn-primary" href="' + R.gold + '">' + (ur ? 'سونا اور چاندی' : 'Gold & Silver Rates') + '</a><a class="btn btn-outline-light" href="' + R.currency + '">' + (ur ? 'ڈالر اور کرنسی' : 'USD & Forex Rates') + '</a><a class="btn btn-outline-light" href="' + R.sabzi + '">' + (ur ? 'سبزی اور راشن' : 'Sabzi & Rashan') + '</a></div>'
+          '<div class="hero-cta-row"><a class="btn btn-primary" href="' + R.gold + '">' + (ur ? 'سونا اور چاندی ریٹس' : 'Gold & Silver Rates') + '</a><a class="btn btn-outline-light" href="' + R.currency + '">' + (ur ? 'ڈالر اور کرنسی ریٹس' : 'USD & Forex Rates') + '</a><a class="btn btn-outline-light" href="' + R.sabzi + '">' + (ur ? 'سبزی اور راشن ریٹس' : 'Sabzi & Rashan') + '</a></div>'
         ) +
         '<section class="kpi-strip"><div class="container"><div class="kpi-grid">' +
           '<a class="kpi-card" href="' + R.gold + '"><div class="kpi-label">' + (ur ? '24 قیراط سونا (فی تولہ)' : '24K Gold (Per Tola)') + '</div><div class="kpi-value num">' + (g ? pkr(g.per_tola) : '--') + '</div><div class="kpi-meta">' + (ur ? 'صرافہ بازار ریٹ' : 'Sarafa Bazar Rate') + '</div></a>' +
@@ -326,25 +333,26 @@
           '<a class="kpi-card" href="' + R.cars + '"><div class="kpi-label">' + (ur ? 'پیٹرول (سپر)' : 'Petrol (Super)') + '</div><div class="kpi-value num">' + (pt ? pkr(pt.price, 2) : '--') + '</div><div class="kpi-meta">' + (ur ? 'فی لیٹر • سرکاری ریٹ' : 'Per Liter • Official') + '</div></a>' +
           '<a class="kpi-card" href="' + R.sariya + '"><div class="kpi-label">' + (ur ? 'امریلی سریا (گریڈ 60)' : 'Amreli Sariya (G60)') + '</div><div class="kpi-value num">' + (s ? pkr(s.price_per_ton) : '--') + '</div><div class="kpi-meta">' + (ur ? 'فی میٹرک ٹن' : 'Per Metric Ton') + '</div></a>' +
         '</div></div></section>' +
-        '<section class="section" style="padding-top:8px;"><div class="container"><div class="section-header"><div><h2 class="section-title">' + (ur ? 'آج کے تمام مارکیٹ ریٹس' : 'Explore Daily Market Rates') + '</h2></div></div><div class="cat-grid">' +
+        '<section class="section" style="padding-top:8px;"><div class="container"><div class="section-header"><div><h2 class="section-title">' + (ur ? 'آج کے تمام مارکیٹ ریٹس' : 'Explore Daily Market Rates') + '</h2><p class="section-desc">' + (ur ? 'پاکستان کے صرافہ بازاروں، کرنسی مارکیٹ، سبزی منڈیوں اور اسٹیل ملز کے روزانہ تازہ ریٹس۔' : 'Up-to-date prices from Pakistani Sarafa Bazars, Forex Markets, Market Committees, Steel Mills, and official notifications.') + '</p></div></div><div class="cat-grid">' +
           [
-            { href: R.gold, img: "gold-banner.jpg", tag: ur ? "صرافہ بازار" : "Sarafa Bazar", t: ur ? "سونا اور چاندی کے ریٹس" : "Gold & Silver (Sona & Chandi)", d: ur ? "24، 22، 21 اور 18 قیراط سونے اور چاندی کی قیمتیں مع زکوٰۃ کیلکولیٹر۔" : "24K, 22K, 21K & 18K gold per Tola and Silver rates with Zakat calculator." },
-            { href: R.currency, img: "currency-banner.jpg", tag: ur ? "اوپن مارکیٹ اور انٹربینک" : "Open Market & Interbank", t: ur ? "کرنسی ریٹس (ڈالر، ریال، درہم)" : "Currency Exchange (USD, SAR, AED)", d: ur ? "امریکی ڈالر، سعودی ریال، درہم، پاؤنڈ اور یورو کے تازہ ریٹس اور کنورٹر۔" : "Daily buying & selling PKR rates for 9 currencies with instant converter." },
-            { href: R.sabzi, img: "sabzi-banner.jpg", tag: ur ? "صبح 9:00 بجے" : "Morning 9:00 AM", t: ur ? "سبزی، پھل، مرغی اور راشن" : "Sabzi, Fruits, Poultry & Rashan", d: ur ? "تازہ سبزیاں، پھل، برائلر مرغی، انڈے، آٹا، چینی، گھی اور دالیں۔" : "Fresh vegetables, seasonal fruits, chicken, eggs, flour, sugar, oil & daal." },
-            { href: R.sariya, img: "sariya-banner.jpg", tag: ur ? "روزانہ 12:00 بجے" : "Daily 12:00 PM", t: ur ? "سریا، سیمنٹ، اینٹیں اور سولر" : "Sariya, Cement, Bricks & Solar", d: ur ? "گریڈ 60 سریا، سیمنٹ، اینٹیں، ریت، بجری، ٹائلز، پینٹ، کیبلز اور سولر پینلز۔" : "Grade 60 steel, cement, bricks, sand, crush, tiles, paint, cables & solar." },
-            { href: R.cars, img: "cars-banner.jpg", tag: ur ? "سرکاری ریٹس" : "Official Rates", t: ur ? "پیٹرول، ڈیزل اور نئی گاڑیاں" : "Petrol, Diesel & New Car Prices", d: ur ? "پیٹرول اور ڈیزل ریٹس، سفر کا خرچ کیلکولیٹر اور نئی گاڑیوں کی ریٹ لسٹ۔" : "Official fuel prices, trip fuel calculator & Suzuki, Toyota, Honda prices." },
-            { href: R.sabzi, img: "fruits-card.jpg", tag: ur ? "موسمی پھل" : "Seasonal Fruits", t: ur ? "پھل اور گھریلو ضروریات" : "Seasonal Fruits & Kitchen Essentials", d: ur ? "کینو، سیب، کیلا، امرود اور انار کی آج کی تازہ قیمتیں۔" : "Today's fresh Kala Kulu apple, kinnow, banana, guava & pomegranate rates." }
+            { href: R.gold, img: "gold-banner.jpg", tag: ur ? "صرافہ بازار" : "Sarafa Bazar", t: ur ? "سونا اور چاندی کے ریٹس" : "Gold & Silver (Sona & Chandi)", d: ur ? "24، 22، 21 اور 18 قیراط سونے اور چاندی کی قیمتیں مع زکوٰۃ کیلکولیٹر۔" : "Today's 24K, 22K, 21K, and 18K gold rates per Tola & 10 Grams along with Silver prices across Karachi, Lahore, and Islamabad." },
+            { href: R.currency, img: "currency-banner.jpg", tag: ur ? "اوپن مارکیٹ اور انٹربینک" : "Open Market & Interbank", t: ur ? "کرنسی ریٹس (ڈالر، ریال، درہم)" : "Currency Exchange (USD, SAR, AED)", d: ur ? "امریکی ڈالر، سعودی ریال، درہم، پاؤنڈ اور یورو کے تازہ ریٹس اور کنورٹر۔" : "Daily buying & selling PKR exchange rates for US Dollar, Saudi Riyal, UAE Dirham, British Pound, Euro, and instant currency converter." },
+            { href: R.sabzi, img: "sabzi-banner.jpg", tag: ur ? "صبح 9:00 بجے" : "Morning 9:00 AM", t: ur ? "سبزی، پھل، مرغی اور راشن" : "Sabzi, Fruits, Poultry & Rashan", d: ur ? "تازہ سبزیاں، پھل، برائلر مرغی، انڈے، آٹا، چینی، گھی اور دالیں۔" : "Fresh vegetables, seasonal fruits, broiler chicken, farm eggs, flour (atta), sugar, cooking oil, rice, and pulses." },
+            { href: R.sariya, img: "sariya-banner.jpg", tag: ur ? "روزانہ 12:00 بجے" : "Daily 12:00 PM", t: ur ? "سریا، سیمنٹ، اینٹیں اور سولر" : "Sariya, Cement, Bricks & Solar", d: ur ? "گریڈ 60 سریا، سیمنٹ، اینٹیں، ریت، بجری، ٹائلز، پینٹ، کیبلز اور سولر پینلز۔" : "Grade 60 & 40 steel bars, 50 Kg cement bags, Awal bricks, sand, crush, tiles, paint, cables & solar panels with cost estimator." },
+            { href: R.cars, img: "cars-banner.jpg", tag: ur ? "سرکاری ریٹس" : "Official Rates", t: ur ? "پیٹرول، ڈیزل اور نئی گاڑیاں" : "Petrol, Diesel & New Car Prices", d: ur ? "پیٹرول اور ڈیزل ریٹس، سفر کا خرچ کیلکولیٹر اور نئی گاڑیوں کی ریٹ لسٹ۔" : "Official fuel prices per liter, trip fuel cost calculator, and latest Suzuki, Toyota, and Honda ex-factory car price lists." },
+            { href: R.sabzi, img: "fruits-card.jpg", tag: ur ? "موسمی پھل" : "Seasonal Fruits", t: ur ? "پھل اور گھریلو ضروریات" : "Seasonal Fruits & Kitchen Essentials", d: ur ? "کینو، سیب، کیلا، امرود اور انار کی آج کی تازہ قیمتیں۔" : "Check daily vegetable, seasonal fruit, broiler chicken, farm eggs, flour, sugar, cooking oil, and daal prices across Pakistan." }
           ].map(function (x) {
             return '<a class="cat-card" href="' + x.href + '"><div class="cat-img-wrap"><img src="' + IMG + '/' + x.img + '" alt="' + x.t + '" loading="lazy" /><span class="cat-pill">' + x.tag + '</span></div><div class="cat-body"><h3>' + x.t + '</h3><p>' + x.d + '</p><span class="cat-link">' + T[lang].view_rates + '</span></div></a>';
           }).join("") +
         '</div></div></section>' +
-        '<section class="section"><div class="container"><div class="section-header"><div><h2 class="section-title">' + (ur ? 'آج کی مارکیٹ کا فوری جائزہ' : "Today's Market Highlights") + '</h2></div></div><div class="panel"><div class="panel-toolbar"><div class="pill-group" id="home-snap-tabs">' +
+        '<section class="section"><div class="container"><div class="section-header"><div><h2 class="section-title">' + (ur ? 'آج کی مارکیٹ کا فوری جائزہ' : "Today's Market Highlights") + '</h2><p class="section-desc">' + (ur ? 'پاکستان میں سب سے زیادہ سرچ کی جانے والی روزانہ قیمتیں فوری چیک کریں۔' : "Quickly compare today's most-searched prices across Pakistan.") + '</p></div></div><div class="panel"><div class="panel-toolbar"><div class="pill-group" id="home-snap-tabs">' +
           '<button class="pill-btn active" data-htab="gold" type="button">' + (ur ? 'سونا اور چاندی' : 'Gold & Silver') + '</button>' +
           '<button class="pill-btn" data-htab="forex" type="button">' + (ur ? 'کرنسی' : 'Currency') + '</button>' +
           '<button class="pill-btn" data-htab="veg" type="button">' + (ur ? 'سبزی اور راشن' : 'Sabzi & Rashan') + '</button>' +
           '<button class="pill-btn" data-htab="steel" type="button">' + (ur ? 'سریا اور سیمنٹ' : 'Sariya & Cement') + '</button>' +
           '<button class="pill-btn" data-htab="cars" type="button">' + (ur ? 'نئی گاڑیاں' : 'New Cars') + '</button>' +
-        '</div><a class="cat-link" id="home-snap-link" href="' + R.gold + '">' + T[lang].view_rates + '</a></div><div class="table-scroll"><div id="home-snap-body"></div></div></div></div></section>';
+        '</div><a class="cat-link" id="home-snap-link" href="' + R.gold + '">' + T[lang].view_rates + '</a></div><div class="table-scroll"><div id="home-snap-body"></div></div></div></div></section>' +
+        '<section class="section"><div class="container"><div class="section-header"><div><h2 class="section-title">' + (ur ? 'ڈیلی پاک ریٹس پر عوام کا اعتماد' : 'Why Families & Businesses Trust DailyPakRates') + '</h2><p class="section-desc">' + (ur ? 'ہر روز چیک کیے جانے والے واضح اور قابل اعتماد پاکستانی مارکیٹ ریٹس۔' : 'Accurate, easy-to-read Pakistani market rates checked every single day.') + '</p></div></div>' + trustFeaturesHtml(ur) + '</div></section>';
 
       function drawSnap(tab) {
         const b = document.getElementById("home-snap-body");
@@ -382,6 +390,7 @@
       });
     }
 
+    // ---- 2. GOLD ----
     function renderGold(root) {
       const d = all.categories && all.categories.gold;
       const ur = isUr();
@@ -394,19 +403,21 @@
             golds.slice(0, 3).map(function (g) { return '<div class="fuel-card" style="border-top-color:var(--gold-600);"><div class="fuel-card-name">' + (ur && g.urdu ? g.urdu : g.karat) + '</div><div class="fuel-card-price num">' + pkr(g.per_tola) + '</div><div class="fuel-card-unit">Per Tola (11.664g)</div></div>'; }).join("") +
             silvers.slice(0, 1).map(function (s) { return '<div class="fuel-card" style="border-top-color:var(--gold-600);"><div class="fuel-card-name">' + (ur && s.urdu ? s.urdu : s.name) + '</div><div class="fuel-card-price num">' + pkr(s.per_tola) + '</div><div class="fuel-card-unit">Per Tola (11.664g)</div></div>'; }).join("") +
           '</div>' +
-          '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'سونا اور زکوٰۃ ویلیو کیلکولیٹر' : 'Gold & Zakat Value Calculator') + '</h2><div class="form-grid" style="margin-top:14px;">' +
-            '<div class="field"><label>' + (ur ? 'قیراط' : 'Gold Purity') + '</label><select id="g-karat" class="select">' + golds.map(function (g, i) { return '<option value="' + i + '">' + (ur && g.urdu ? g.urdu : g.karat) + '</option>'; }).join("") + '</select></div>' +
-            '<div class="field"><label>' + (ur ? 'یونٹ' : 'Weight Unit') + '</label><select id="g-unit" class="select"><option value="tola">Tola (11.664g)</option><option value="gram">Grams (g)</option></select></div>' +
-            '<div class="field"><label>' + (ur ? 'مقدار' : 'Quantity') + '</label><input id="g-qty" type="number" class="input num" value="2" min="0" step="0.5" /></div>' +
+          '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'سونا اور زکوٰۃ ویلیو کیلکولیٹر' : 'Gold & Zakat Value Calculator') + '</h2><p class="section-desc" style="margin-bottom:16px;">' + (ur ? 'آج کے صرافہ ریٹ کے مطابق اپنے سونے کی فوری قیمت پاکستانی روپے میں معلوم کریں۔' : 'Calculate the instant market value of your gold jewelry or bullion in PKR.') + '</p><div class="form-grid">' +
+            '<div class="field"><label>' + (ur ? 'قیراط' : 'Select Gold Purity') + '</label><select id="g-karat" class="select">' + golds.map(function (g, i) { return '<option value="' + i + '">' + (ur && g.urdu ? g.urdu : g.karat) + '</option>'; }).join("") + '</select></div>' +
+            '<div class="field"><label>' + (ur ? 'وزن کا یونٹ' : 'Weight Unit') + '</label><select id="g-unit" class="select"><option value="tola">Tola (11.664g)</option><option value="gram">Grams (g)</option></select></div>' +
+            '<div class="field"><label>' + (ur ? 'مقدار' : 'Weight Quantity') + '</label><input id="g-qty" type="number" class="input num" value="2" min="0" step="0.5" /></div>' +
           '</div></div><div class="calc-result"><div class="calc-result-label">' + (ur ? 'سونے کی اندازاً قیمت' : 'Estimated Gold Value') + '</div><div id="g-tot" class="calc-result-amount num">--</div><div id="g-brk" class="calc-breakdown"></div></div></div>' +
-          '<div class="panel" style="margin-bottom:34px;"><div class="table-scroll"><table class="data-table"><thead><tr><th>Purity</th><th>Per Tola</th><th>Per 10 Grams</th><th>Per Gram</th></tr></thead><tbody>' +
+          '<div class="panel" style="margin-bottom:34px;"><div class="table-scroll"><table class="data-table"><thead><tr><th>Purity / Karat</th><th>Per Tola (11.66g)</th><th>Per 10 Grams</th><th>Per 1 Gram</th></tr></thead><tbody>' +
             golds.concat(silvers.map(function (s) { return { karat: s.name, urdu: s.urdu, per_tola: s.per_tola, per_10g: s.per_10g, per_gram: s.per_gram }; })).map(function (m) {
               return '<tr><td>' + thumbCell(ur && m.urdu ? m.urdu : m.karat, ur ? m.karat : m.urdu, m.karat, "gold") + '</td><td class="price-highlight num">' + pkr(m.per_tola) + '</td><td class="num">' + pkr(m.per_10g) + '</td><td class="num">' + pkr(m.per_gram) + '</td></tr>';
             }).join("") + '</tbody></table></div><div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
           '<h2 class="section-title" style="margin-bottom:16px;">' + (ur ? 'شہر کے لحاظ سے صرافہ بازار ریٹس' : 'City-Wise Sarafa Bazar Rates') + '</h2>' +
           '<div class="panel" style="margin-bottom:34px;"><div class="table-scroll"><table class="data-table"><thead><tr><th>City / Market</th><th>24K (Per Tola)</th><th>22K (Per Tola)</th><th>Silver (Per Tola)</th></tr></thead><tbody>' +
             cities.map(function (c) { return '<tr><td><span class="item-primary">' + (ur && c.urdu ? c.urdu : c.city) + '</span><span class="item-secondary">' + (ur ? c.city : c.urdu) + '</span></td><td class="price-highlight num">' + pkr(c.gold_24k_tola) + '</td><td class="num">' + pkr(c.gold_22k_tola) + '</td><td class="num">' + pkr(c.silver_tola) + '</td></tr>'; }).join("") + '</tbody></table></div></div>' +
-          '<article class="card" style="display:grid;gap:12px;line-height:1.8;"><h2 class="section-title" style="font-size:1.25rem;margin:0;">Understanding Gold &amp; Silver Rates in Pakistan</h2><p style="margin:0;color:var(--slate-700);">Gold rates in Pakistan follow the All Pakistan Gems and Jewellers Sarafa Association (APGJSA) and move with international bullion prices and the <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">USD to PKR Exchange Rate</a>. For annual Zakat, Nisab is 7.5 Tola (87.48g) of Gold or 52.5 Tola (612.36g) of Silver.</p></article>' +
+          '<article class="card" style="display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Understanding Gold &amp; Silver Rates in Pakistan</h2>' +
+          '<p style="margin:0;color:var(--slate-700);">Gold prices in Pakistan are benchmarked daily by the <strong>All Pakistan Sarafa Gems &amp; Jewellers Association (APGJSA)</strong> based on international bullion prices (USD per ounce) and the local <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">USD to PKR Exchange Rate</a>. Because Pakistan imports gold in US Dollars, even a small movement in the Dollar rate immediately affects local 24K and 22K per-tola prices in Karachi, Lahore, Islamabad, and Peshawar.</p>' +
+          '<p style="margin:0;color:var(--slate-700);"><strong>Buying Tip &amp; Zakat Nisab:</strong> Always confirm whether your jeweller is quoting pure bullion (24K) or jewelry gold (22K / 21K), and ask for a separate breakdown of making charges (<em>mazdoori</em>) and wastage (<em>kaat</em>). For annual Zakat calculation, Nisab is <strong>7.5 Tola (87.48 grams) of Gold</strong> or <strong>52.5 Tola (612.36 grams) of Silver</strong>. Also check today\'s <a href="' + R.sabzi + '" style="color:var(--emerald-700);font-weight:700;">Sabzi &amp; Rashan Rates</a> and <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Petrol &amp; Diesel Prices</a>.</p></article>' +
         '</div></main>';
 
       function calc() {
@@ -419,13 +430,11 @@
         document.getElementById("g-tot").textContent = pkr(tot);
         document.getElementById("g-brk").innerHTML = '<div>' + qty + ' ' + unit + ' x <strong class="num">' + pkr(rate) + '</strong></div><div>Zakat (2.5%): <strong class="num">' + pkr(Math.round(tot * 0.025)) + '</strong></div>';
       }
-      ["g-karat", "g-unit", "g-qty"].forEach(function (id) {
-        document.getElementById(id).addEventListener("input", calc);
-        document.getElementById(id).addEventListener("change", calc);
-      });
+      ["g-karat", "g-unit", "g-qty"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); document.getElementById(id).addEventListener("change", calc); });
       calc();
     }
 
+    // ---- 3. CURRENCY ----
     function renderCurrency(root) {
       const d = all.categories && all.categories.currency;
       const ur = isUr();
@@ -435,16 +444,26 @@
         heroHtml("currency-banner.jpg", ur ? "پاکستان اوپن مارکیٹ اور انٹربینک ریٹس" : "Pakistan Open Market & Interbank Forex", ur ? "پاکستان میں آج کے کرنسی ایکسچینج ریٹس" : "Today's Currency Exchange Rates in Pakistan", ur ? "امریکی ڈالر، سعودی ریال، اماراتی درہم، برطانوی پاؤنڈ اور یورو کے خرید و فروخت ریٹس۔" : "Check daily US Dollar (USD), Saudi Riyal (SAR), UAE Dirham (AED), British Pound (GBP), and Euro rates in Pakistani Rupees.", true) +
         '<main class="section"><div class="container">' +
           '<div class="fuel-grid">' + list.slice(0, 4).map(function (c) { return '<div class="fuel-card"><div class="fuel-card-name" style="display:flex;align-items:center;gap:8px;">' + flagImg(c.code) + '<span>' + c.code + ' — ' + (ur && c.urdu ? c.urdu : c.name) + '</span></div><div class="fuel-card-price num">' + pkr(c.selling, 2) + '</div><div class="fuel-card-unit">Buying: ' + pkr(c.buying, 2) + '</div></div>'; }).join("") + '</div>' +
-          '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'فوری کرنسی کنورٹر' : 'Instant Currency Converter') + '</h2><div class="form-grid" style="margin-top:14px;">' +
-            '<div class="field"><label>Currency</label><select id="fx-code" class="select">' + list.map(function (c, i) { return '<option value="' + i + '">' + c.code + ' — ' + (ur && c.urdu ? c.urdu : c.name) + '</option>'; }).join("") + '</select></div>' +
+          '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'فوری کرنسی کنورٹر' : 'Instant Currency Converter') + '</h2><p class="section-desc" style="margin-bottom:16px;">' + (ur ? 'آج کے اوپن مارکیٹ ریٹ کے مطابق غیر ملکی کرنسی کو پاکستانی روپے میں تبدیل کریں۔' : "Convert foreign currencies into Pakistani Rupees (PKR) using today's Open Market rates.") + '</p><div class="form-grid">' +
+            '<div class="field"><label>Select Currency</label><select id="fx-code" class="select">' + list.map(function (c, i) { return '<option value="' + i + '">' + c.code + ' — ' + (ur && c.urdu ? c.urdu : c.name) + '</option>'; }).join("") + '</select></div>' +
             '<div class="field"><label>Amount</label><input id="fx-amt" type="number" class="input num" value="100" min="0" step="10" /></div>' +
             '<div class="field"><label>Rate Type</label><select id="fx-mode" class="select"><option value="selling">Open Market Selling</option><option value="buying">Open Market Buying</option><option value="interbank">Interbank Rate</option></select></div>' +
           '</div></div><div class="calc-result"><div class="calc-result-label">' + (ur ? 'پاکستانی روپے میں کل رقم' : 'Converted Value in PKR') + '</div><div id="fx-tot" class="calc-result-amount num">--</div><div id="fx-brk" class="calc-breakdown"></div></div></div>' +
-          '<div class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Currency</th><th>Buying (PKR)</th><th>Selling (PKR)</th><th>Interbank (PKR)</th></tr></thead><tbody>' +
-            list.map(function (c) { return '<tr><td><div class="item-cell">' + flagImg(c.code) + '<div><span class="item-primary"><span class="badge badge-emerald" style="margin-inline-end:8px;">' + c.code + '</span>' + (ur && c.urdu ? c.urdu : c.name) + '</span><span class="item-secondary">' + (ur ? c.name : c.urdu) + '</span></div></div></td><td class="num">' + pkr(c.buying, 2) + '</td><td class="price-highlight num">' + pkr(c.selling, 2) + '</td><td class="num">' + pkr(c.interbank, 2) + '</td></tr>'; }).join("") +
-          '</tbody></table></div><div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
+          '<div class="panel"><div class="panel-toolbar"><h2 class="section-title" style="font-size:1.18rem;margin:0;">' + (ur ? 'آج کے کرنسی ایکسچینج ریٹس' : "Today's Currency Exchange Rates in Pakistan") + '</h2><div class="filter-inputs"><input id="fx-q" type="search" class="input" placeholder="Search currency (e.g. USD, SAR)..." /></div></div>' +
+          '<div class="table-scroll"><div id="fx-body"></div></div>' +
+          '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
+          '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Open Market vs. Interbank Currency Rates in Pakistan</h2>' +
+          '<p style="margin:0;color:var(--slate-700);">When checking foreign exchange rates in Pakistan, you will notice two benchmarks: <strong>Interbank rates</strong> (used by commercial banks for imports, exports, and international wire transfers) and <strong>Open Market rates</strong> (offered by licensed Exchange Companies for cash buying and selling of USD, Saudi Riyal, UAE Dirham, British Pound, and Euro).</p>' +
+          '<p style="margin:0;color:var(--slate-700);">For overseas Pakistanis sending remittances from Saudi Arabia, UAE, UK, or the US, banking channels typically settle close to the Interbank buying rate with zero fee under the Pakistan Remittance Initiative (PRI). Exchange rate shifts also directly impact local <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold &amp; Silver Prices</a>, <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Petrol &amp; Car Prices</a>, and <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Solar Panel &amp; Steel Rates</a>.</p></article>' +
         '</div></main>';
 
+      function drawFx() {
+        const q = (document.getElementById("fx-q").value || "").trim().toLowerCase();
+        const rows = list.filter(function (c) { return !q || (c.code + " " + c.name + " " + (c.urdu || "")).toLowerCase().includes(q); });
+        document.getElementById("fx-body").innerHTML = !rows.length ? '<div class="table-empty">No matching currencies found.</div>' :
+          '<table class="data-table"><thead><tr><th>Currency</th><th>Buying (PKR)</th><th>Selling (PKR)</th><th>Interbank (PKR)</th></tr></thead><tbody>' +
+          rows.map(function (c) { return '<tr><td><div class="item-cell">' + flagImg(c.code) + '<div><span class="item-primary"><span class="badge badge-emerald" style="margin-inline-end:8px;">' + c.code + '</span>' + (ur && c.urdu ? c.urdu : c.name) + '</span><span class="item-secondary">' + (ur ? c.name : c.urdu) + '</span></div></div></td><td class="num">' + pkr(c.buying, 2) + '</td><td class="price-highlight num">' + pkr(c.selling, 2) + '</td><td class="num">' + pkr(c.interbank, 2) + '</td></tr>'; }).join("") + '</tbody></table>';
+      }
       function calc() {
         const c = list[Number(document.getElementById("fx-code").value || 0)];
         if (!c) return;
@@ -453,13 +472,12 @@
         document.getElementById("fx-tot").textContent = pkr(amt * rate, 2);
         document.getElementById("fx-brk").innerHTML = '<div><strong class="num">' + amt.toLocaleString("en-PK") + ' ' + c.code + '</strong> x <span class="num">' + pkr(rate, 2) + '</span></div>';
       }
-      ["fx-code", "fx-amt", "fx-mode"].forEach(function (id) {
-        document.getElementById(id).addEventListener("input", calc);
-        document.getElementById(id).addEventListener("change", calc);
-      });
-      calc();
+      ["fx-code", "fx-amt", "fx-mode"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); document.getElementById(id).addEventListener("change", calc); });
+      document.getElementById("fx-q").addEventListener("input", drawFx);
+      calc(); drawFx();
     }
 
+    // ---- 4. SABZI & RASHAN ----
     function renderSabzi(root) {
       const d = all.categories && all.categories.sabzi;
       const ur = isUr();
@@ -468,10 +486,10 @@
       root.innerHTML =
         heroHtml("sabzi-banner.jpg", ur ? "تازہ سبزیاں، پھل اور گھریلو راشن" : "Daily Fresh Produce & Kitchen Essentials", ur ? "آج کے سبزی منڈی، پھل، مرغی اور راشن کے ریٹس" : "Today's Sabzi Mandi, Fruits, Chicken & Rashan Rates", ur ? "پاکستان بھر میں سبزیوں، موسمی پھلوں، برائلر مرغی، انڈے، آٹا، چینی، گھی اور دالوں کی روزانہ قیمتیں۔" : "Check daily vegetable, seasonal fruit, broiler chicken, farm eggs, flour, sugar, cooking oil, and daal prices across Pakistan.", true) +
         '<main class="section"><div class="container">' +
-          '<div class="cat-grid" style="margin-bottom:28px;">' +
-            '<div class="cat-card" style="cursor:pointer;" data-scard="vegetables"><div class="cat-img-wrap" style="height:150px;"><img src="' + IMG + '/sabzi-banner.jpg" alt="Vegetables" /><span class="cat-pill">' + (ur ? 'سبزیاں' : 'Vegetables') + '</span></div></div>' +
-            '<div class="cat-card" style="cursor:pointer;" data-scard="fruits"><div class="cat-img-wrap" style="height:150px;"><img src="' + IMG + '/fruits-card.jpg" alt="Fruits" /><span class="cat-pill">' + (ur ? 'پھل' : 'Fruits') + '</span></div></div>' +
-            '<div class="cat-card" style="cursor:pointer;" data-scard="grocery_rashan"><div class="cat-img-wrap" style="height:150px;"><img src="' + IMG + '/poultry-grocery-card.jpg" alt="Rashan" /><span class="cat-pill">' + (ur ? 'روزمرہ راشن' : 'Daily Rashan') + '</span></div></div>' +
+          '<div class="cat-grid" style="margin-bottom:30px;">' +
+            '<div class="cat-card" style="cursor:pointer;" data-scard="vegetables"><div class="cat-img-wrap" style="height:155px;"><img src="' + IMG + '/sabzi-banner.jpg" alt="Vegetables" /><span class="cat-pill">' + (ur ? 'سبزیاں' : 'Vegetables') + '</span></div></div>' +
+            '<div class="cat-card" style="cursor:pointer;" data-scard="fruits"><div class="cat-img-wrap" style="height:155px;"><img src="' + IMG + '/fruits-card.jpg" alt="Fruits" /><span class="cat-pill">' + (ur ? 'پھل' : 'Fruits') + '</span></div></div>' +
+            '<div class="cat-card" style="cursor:pointer;" data-scard="grocery_rashan"><div class="cat-img-wrap" style="height:155px;"><img src="' + IMG + '/poultry-grocery-card.jpg" alt="Rashan" /><span class="cat-pill">' + (ur ? 'روزمرہ راشن' : 'Daily Rashan') + '</span></div></div>' +
           '</div>' +
           '<div class="panel"><div class="panel-toolbar"><div class="pill-group">' +
             '<button class="pill-btn active" data-ssec="all" type="button">' + (ur ? 'تمام آئٹمز' : 'All Items') + '</button>' +
@@ -479,17 +497,23 @@
             '<button class="pill-btn" data-ssec="fruits" type="button">' + (ur ? 'پھل' : 'Fruits') + '</button>' +
             '<button class="pill-btn" data-ssec="chicken_eggs" type="button">' + (ur ? 'مرغی اور انڈے' : 'Chicken & Eggs') + '</button>' +
             '<button class="pill-btn" data-ssec="grocery_rashan" type="button">' + (ur ? 'روزمرہ راشن' : 'Daily Rashan') + '</button>' +
-          '</div><div class="filter-inputs"><input id="s-q" type="search" class="input" placeholder="Search items..." /><div class="view-toggle"><button class="view-btn active" data-sv="table" type="button">Table</button><button class="view-btn" data-sv="cards" type="button">Cards</button></div></div></div>' +
+          '</div><div class="filter-inputs"><input id="s-q" type="search" class="input" placeholder="Search items..." /><select id="s-sort" class="select"><option value="default">Sort: Default</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select><div class="view-toggle"><button class="view-btn active" data-sv="table" type="button">Table</button><button class="view-btn" data-sv="cards" type="button">Cards</button></div></div></div>' +
           '<div class="table-scroll"><div id="s-body"></div></div>' +
           '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
+          '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Wholesale Sabzi Mandi vs. Retail Kitchen Rates</h2>' +
+          '<p style="margin:0;color:var(--slate-700);">Every morning around 8:00 AM PKT, provincial Market Committees issue official wholesale and retail rate bands for essential vegetables, seasonal fruits, and poultry. Prices shown above reflect typical Grade-A market ranges so families can check fair prices before shopping for potatoes, onions, tomatoes, live broiler chicken, farm eggs, wheat flour (atta), sugar, and pulses.</p>' +
+          '<p style="margin:0;color:var(--slate-700);">Seasonal arrivals from Punjab, Sindh, and Balochistan often cause rapid price changes in tomatoes, onions, and kinnow. Comparing today\'s <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Diesel &amp; Petrol Prices</a> also helps explain inter-city farm transport shifts. Also check <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold &amp; Silver Rates</a> or <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction &amp; Solar Rates</a>.</p></article>' +
         '</div></main>';
 
       function draw() {
         const q = (document.getElementById("s-q").value || "").trim().toLowerCase();
+        const sort = document.getElementById("s-sort").value;
         const keys = sec === "all" ? ["vegetables", "fruits", "chicken_eggs", "grocery_rashan"] : [sec];
         let rows = [];
         keys.forEach(function (k) { (d.sections[k] || []).forEach(function (i) { rows.push(Object.assign({}, i, { _c: k })); }); });
         if (q) rows = rows.filter(function (r) { return (r.name + " " + (r.urdu || "")).toLowerCase().includes(q); });
+        if (sort === "low") rows.sort(function (a, b) { return a.avg_price - b.avg_price; });
+        if (sort === "high") rows.sort(function (a, b) { return b.avg_price - a.avg_price; });
         const m = document.getElementById("s-body");
         if (!rows.length) { m.innerHTML = '<div class="table-empty">No matching items found.</div>'; return; }
         if (view === "cards") {
@@ -497,23 +521,21 @@
             return '<div class="product-card"><div class="product-card-img"><img src="' + itemImg(r.name, r._c) + '" alt="' + r.name + '" loading="lazy" /><span class="product-card-badge">' + r.unit + '</span></div><div class="product-card-body"><div class="product-card-title">' + (ur && r.urdu ? r.urdu : r.name) + '</div><div class="product-card-sub">' + (ur ? r.name : r.urdu || '') + '</div><div class="product-card-footer"><span class="badge badge-slate num">' + pkr(r.min_price) + ' – ' + pkr(r.max_price) + '</span><span class="product-card-price num">' + pkr(r.avg_price) + '</span></div></div></div>';
           }).join("") + '</div>';
         } else {
-          m.innerHTML = '<table class="data-table"><thead><tr><th>Item</th><th>Unit</th><th>Min</th><th>Max</th><th>Average</th></tr></thead><tbody>' + rows.map(function (r) {
+          m.innerHTML = '<table class="data-table"><thead><tr><th>Item</th><th>Unit</th><th>Min (PKR)</th><th>Max (PKR)</th><th>Average</th></tr></thead><tbody>' + rows.map(function (r) {
             return '<tr><td>' + thumbCell(ur && r.urdu ? r.urdu : r.name, ur ? r.name : r.urdu, r.name, r._c) + '</td><td><span class="badge badge-slate">' + r.unit + '</span></td><td class="num">' + pkr(r.min_price) + '</td><td class="num">' + pkr(r.max_price) + '</td><td class="price-highlight num">' + pkr(r.avg_price) + '</td></tr>';
           }).join("") + '</tbody></table>';
         }
       }
-      function pickSec(s) {
-        sec = s;
-        document.querySelectorAll("[data-ssec]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-ssec") === s); });
-        draw();
-      }
+      function pickSec(s) { sec = s; document.querySelectorAll("[data-ssec]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-ssec") === s); }); draw(); }
       document.querySelectorAll("[data-ssec]").forEach(function (b) { b.addEventListener("click", function () { pickSec(b.getAttribute("data-ssec")); }); });
       document.querySelectorAll("[data-scard]").forEach(function (c) { c.addEventListener("click", function () { pickSec(c.getAttribute("data-scard")); }); });
       document.querySelectorAll("[data-sv]").forEach(function (b) { b.addEventListener("click", function () { document.querySelectorAll("[data-sv]").forEach(function (x) { x.classList.remove("active"); }); b.classList.add("active"); view = b.getAttribute("data-sv"); draw(); }); });
       document.getElementById("s-q").addEventListener("input", draw);
+      document.getElementById("s-sort").addEventListener("change", draw);
       draw();
     }
 
+    // ---- 5. SARIYA, CONSTRUCTION & SOLAR ----
     function renderSariya(root) {
       const d = all.categories && all.categories.sariya;
       const ur = isUr();
@@ -523,11 +545,11 @@
       root.innerHTML =
         heroHtml("sariya-banner.jpg", ur ? "گھر کی تعمیر اور سولر کے مکمل ریٹس" : "Complete House Construction & Solar Rates", ur ? "آج کے سریا، سیمنٹ، اینٹیں، پینٹ، کیبلز اور سولر ریٹس" : "Today's Sariya, Cement, Grey Structure, Finishing & Solar Rates", ur ? "گریڈ 60 اور 40 سریا، سیمنٹ، اینٹیں، ریت، بجری، بلاکس، ٹائلز، پینٹ، بجلی کی تاریں، سینیٹری پائپس اور سولر پینلز۔" : "Compare Grade 60 & 40 steel bars, cement bags, bricks, sand, crush, concrete blocks, tiles, paint, cables, sanitary pipes, and Solar panels across Pakistan.", true) +
         '<main class="section"><div class="container">' +
-          '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'تعمیراتی لاگت کیلکولیٹر' : 'Construction Cost Estimator') + '</h2><div class="form-grid" style="margin-top:14px;">' +
-            '<div class="field"><label>Steel Brand</label><select id="c-sb" class="select">' + steels.map(function (s, i) { return '<option value="' + i + '">' + s.brand + '</option>'; }).join("") + '</select></div>' +
-            '<div class="field"><label>Steel (Tons)</label><input id="c-st" type="number" class="input num" value="2" min="0" step="0.5" /></div>' +
-            '<div class="field"><label>Cement Brand</label><select id="c-cb" class="select">' + cements.map(function (c, i) { return '<option value="' + i + '">' + c.brand + '</option>'; }).join("") + '</select></div>' +
-            '<div class="field"><label>Cement (50Kg Bags)</label><input id="c-bg" type="number" class="input num" value="150" min="0" step="10" /></div>' +
+          '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'تعمیراتی لاگت کیلکولیٹر' : 'Construction Cost Estimator') + '</h2><p class="section-desc" style="margin-bottom:16px;">' + (ur ? 'آج کے ریٹس کے مطابق اپنے سریا اور سیمنٹ کے کل خرچ کا فوری اندازہ لگائیں۔' : "Estimate your Sariya and Cement budget instantly using today's market rates.") + '</p><div class="form-grid">' +
+            '<div class="field"><label>Select Steel Brand</label><select id="c-sb" class="select">' + steels.map(function (s, i) { return '<option value="' + i + '">' + s.brand + '</option>'; }).join("") + '</select></div>' +
+            '<div class="field"><label>Steel Quantity (Metric Tons)</label><input id="c-st" type="number" class="input num" value="2" min="0" step="0.5" /></div>' +
+            '<div class="field"><label>Select Cement Brand</label><select id="c-cb" class="select">' + cements.map(function (c, i) { return '<option value="' + i + '">' + c.brand + '</option>'; }).join("") + '</select></div>' +
+            '<div class="field"><label>Cement Quantity (50 Kg Bags)</label><input id="c-bg" type="number" class="input num" value="150" min="0" step="10" /></div>' +
           '</div></div><div class="calc-result"><div class="calc-result-label">' + (ur ? 'اندازاً کل لاگت' : 'Estimated Total Cost') + '</div><div id="c-tot" class="calc-result-amount num">--</div><div id="c-brk" class="calc-breakdown"></div></div></div>' +
           '<div class="panel"><div class="panel-toolbar"><div class="pill-group">' +
             '<button class="pill-btn active" data-csec="sariya_brands" type="button">' + (ur ? 'سریا (اسٹیل)' : 'Sariya (Steel)') + '</button>' +
@@ -538,6 +560,9 @@
           '</div><div class="filter-inputs"><input id="c-q" type="search" class="input" placeholder="Search brands or items..." /><div class="view-toggle"><button class="view-btn active" data-cv="auto" type="button">Auto</button><button class="view-btn" data-cv="cards" type="button">Cards</button><button class="view-btn" data-cv="table" type="button">Table</button></div></div></div>' +
           '<div class="table-scroll"><div id="c-body"></div></div>' +
           '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
+          '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">House Construction &amp; Solar Buying Guide for Pakistan</h2>' +
+          '<p style="margin:0;color:var(--slate-700);">Building a 5 Marla or 10 Marla house in Pakistan involves three major cost phases: <strong>Grey Structure</strong> (Grade-60 Sariya, OPC Cement, Awal Bricks, Lawrencepur/Ravi Sand, Margalla/Sargodha Crush), <strong>Finishing &amp; Sanitary</strong> (Ceramic/Porcelain Tiles, Marble, Weather Shield Paint, 3/29 &amp; 7/29 Copper Cables, PPRC Pipes), and <strong>Solar Energy</strong> (N-Type Bifacial Solar Panels, Hybrid Inverters, and Tubular Batteries).</p>' +
+          '<p style="margin:0;color:var(--slate-700);"><strong>Contractor Tip:</strong> Always verify Grade-60 deformed steel bars with mill test certificates for beams and slabs, and check whether quotes include unloading and freight — since local <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Diesel &amp; Transport Rates</a> directly affect delivery costs. For Solar panels (Longi, Jinko, Canadian, JA Solar), per-watt rates closely follow the <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">US Dollar Exchange Rate</a>.</p></article>' +
         '</div></main>';
 
       function calc() {
@@ -577,6 +602,7 @@
       calc(); draw();
     }
 
+    // ---- 6. CARS & PETROL ----
     function renderCars(root) {
       const d = all.categories && all.categories.cars;
       const ur = isUr();
@@ -587,19 +613,22 @@
         heroHtml("cars-banner.jpg", ur ? "سرکاری فیول ریٹس اور آٹو ریٹ لسٹ" : "Official Fuel Notifications & Automaker Lists", ur ? "پاکستان میں پیٹرول، ڈیزل اور نئی گاڑیوں کی قیمتیں" : "Petrol, Diesel & New Car Prices in Pakistan", ur ? "فی لیٹر پیٹرول اور ڈیزل کی سرکاری قیمتیں، سفر کا خرچ کیلکولیٹر اور سوزوکی، ٹویوٹا و ہونڈا کی نئی ریٹ لسٹ۔" : "Today's official per-liter fuel rates, trip fuel calculator, and latest ex-factory prices for Suzuki, Toyota, and Honda.", true) +
         '<main class="section"><div class="container">' +
           '<div class="fuel-grid">' + fuels.map(function (f) { return '<div class="fuel-card"><div class="fuel-card-name">' + f.name + '</div><div class="fuel-card-price num">' + pkr(f.price, 2) + '</div><div class="fuel-card-unit">' + f.unit + '</div></div>'; }).join("") + '</div>' +
-          '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'سفر کے پیٹرول خرچ کا کیلکولیٹر' : 'Trip Fuel Cost Calculator') + '</h2><div class="form-grid" style="margin-top:14px;">' +
+          '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'سفر کے پیٹرول خرچ کا کیلکولیٹر' : 'Trip Fuel Cost Calculator') + '</h2><p class="section-desc" style="margin-bottom:16px;">' + (ur ? 'آج کے پیٹرول اور ڈیزل ریٹس کے مطابق اپنے سفر کے ایندھن کا خرچ معلوم کریں۔' : "Estimate your exact travel fuel budget using today's Petrol & Diesel prices.") + '</p><div class="form-grid">' +
             '<div class="field"><label>Fuel Type</label><select id="f-type" class="select">' + fuels.map(function (f, i) { return '<option value="' + i + '">' + f.name + ' (' + pkr(f.price, 2) + '/L)</option>'; }).join("") + '</select></div>' +
-            '<div class="field"><label>Distance (KM)</label><input id="f-dist" type="number" class="input num" value="380" min="1" step="10" /></div>' +
-            '<div class="field"><label>Average (KM/L)</label><input id="f-avg" type="number" class="input num" value="15" min="1" step="0.5" /></div>' +
+            '<div class="field"><label>Trip Distance (KM)</label><input id="f-dist" type="number" class="input num" value="380" min="1" step="10" /></div>' +
+            '<div class="field"><label>Vehicle Average (KM / Liter)</label><input id="f-avg" type="number" class="input num" value="15" min="1" step="0.5" /></div>' +
           '</div></div><div class="calc-result"><div class="calc-result-label">' + (ur ? 'اندازاً ایندھن کا خرچ' : 'Estimated Fuel Cost') + '</div><div id="f-tot" class="calc-result-amount num">--</div><div id="f-brk" class="calc-breakdown"></div></div></div>' +
           '<div class="panel"><div class="panel-toolbar"><div class="pill-group">' +
             '<button class="pill-btn active" data-mk="all" type="button">All Makes</button>' +
             '<button class="pill-btn" data-mk="Suzuki" type="button">Suzuki</button>' +
             '<button class="pill-btn" data-mk="Toyota" type="button">Toyota</button>' +
             '<button class="pill-btn" data-mk="Honda" type="button">Honda</button>' +
-          '</div><div class="filter-inputs"><input id="car-q" type="search" class="input" placeholder="Search car..." /><div class="view-toggle"><button class="view-btn active" data-carv="cards" type="button">Cards</button><button class="view-btn" data-carv="table" type="button">Table</button></div></div></div>' +
+          '</div><div class="filter-inputs"><select id="car-tr" class="select"><option value="all">All Transmissions</option><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select><input id="car-q" type="search" class="input" placeholder="Search car..." /><div class="view-toggle"><button class="view-btn active" data-carv="cards" type="button">Cards</button><button class="view-btn" data-carv="table" type="button">Table</button></div></div></div>' +
           '<div class="table-scroll"><div id="car-body"></div></div>' +
           '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
+          '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Petrol Review Cycle &amp; Ex-Factory vs. On-Road Car Prices</h2>' +
+          '<p style="margin:0;color:var(--slate-700);">In Pakistan, Petrol (Super) and High-Speed Diesel (HSD) prices are reviewed fortnightly (every 1st and 16th of the month) based on international crude oil rates and the <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">USD to PKR Exchange Rate</a>. Use our Trip Fuel Cost Calculator above to estimate motorway or daily commute expenses instantly.</p>' +
+          '<p style="margin:0;color:var(--slate-700);"><strong>Car Buying Tip:</strong> Listed Suzuki, Toyota, and Honda prices are official <strong>Ex-Factory</strong> rates. Your final On-Road price will additionally include dealership freight/delivery charges, provincial vehicle registration, and Advance Withholding Tax (lower for ATL Tax Filers than Non-Filers). Also check today\'s <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction &amp; Solar Rates</a> and <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold Rates</a>.</p></article>' +
         '</div></main>';
 
       function calc() {
@@ -613,7 +642,8 @@
       }
       function draw() {
         const q = (document.getElementById("car-q").value || "").trim().toLowerCase();
-        const rows = cars.filter(function (c) { return (make === "all" || c.make === make) && (!q || (c.make + " " + c.model).toLowerCase().includes(q)); });
+        const tr = document.getElementById("car-tr").value;
+        const rows = cars.filter(function (c) { return (make === "all" || c.make === make) && (tr === "all" || c.transmission === tr) && (!q || (c.make + " " + c.model).toLowerCase().includes(q)); });
         const m = document.getElementById("car-body");
         if (!rows.length) { m.innerHTML = '<div class="table-empty">No matching cars found.</div>'; return; }
         if (view === "cards") {
@@ -622,31 +652,72 @@
           }).join("") + '</div>';
         } else {
           m.innerHTML = '<table class="data-table"><thead><tr><th>Make</th><th>Model</th><th>Engine</th><th>Transmission</th><th>Price</th></tr></thead><tbody>' + rows.map(function (c) {
-            return '<tr><td>' + thumbCell(c.make, "", c.make + " " + c.model, "cars") + '</td><td>' + c.model + '</td><td><span class="badge badge-slate">' + c.engine + '</span></td><td><span class="badge badge-emerald">' + c.transmission + '</span></td><td class="price-highlight num">' + pkr(c.price) + '</td></tr>';
+            return '<tr><td>' + thumbCell(c.make, "", c.make + " " + c.model, "cars") + '</td><td>' + c.model + '</td><td><span class="badge badge-slate">' + c.engine + '</span></td><td><span class="badge ' + (c.transmission === "Automatic" ? "badge-emerald" : "badge-gold") + '">' + c.transmission + '</span></td><td class="price-highlight num">' + pkr(c.price) + '</td></tr>';
           }).join("") + '</tbody></table>';
         }
       }
       ["f-type", "f-dist", "f-avg"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); document.getElementById(id).addEventListener("change", calc); });
       document.querySelectorAll("[data-mk]").forEach(function (b) { b.addEventListener("click", function () { document.querySelectorAll("[data-mk]").forEach(function (x) { x.classList.remove("active"); }); b.classList.add("active"); make = b.getAttribute("data-mk"); draw(); }); });
       document.querySelectorAll("[data-carv]").forEach(function (b) { b.addEventListener("click", function () { document.querySelectorAll("[data-carv]").forEach(function (x) { x.classList.remove("active"); }); b.classList.add("active"); view = b.getAttribute("data-carv"); draw(); }); });
+      document.getElementById("car-tr").addEventListener("change", draw);
       document.getElementById("car-q").addEventListener("input", draw);
       calc(); draw();
     }
 
+    // ---- 7–10. ABOUT, CONTACT, PRIVACY POLICY & DISCLAIMER (100% Parity) ----
     function renderStatic(root, kind) {
+      const ur = isUr();
       if (kind === "about") {
-        root.innerHTML = heroHtml("hero-market.jpg", "Pakistan's Everyday Market Companion", "About DailyPakRates", "Helping Pakistani families, shoppers, builders, and travelers make smarter daily decisions with transparent, easy-to-read market prices.", true) +
-          '<main class="section"><div class="container"><div class="card" style="display:grid;gap:16px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Our Daily Market Coverage</h2><p style="margin:0;color:var(--slate-700);">DailyPakRates tracks official Pakistani benchmarks every day — Sabzi Mandi &amp; Rashan at 9:00 AM PKT, Construction Materials &amp; Solar at 12:00 PM PKT, Sarafa Gold &amp; Forex at 1:45 PM &amp; 5:30 PM PKT, and OGRA Fuel notifications on the 1st &amp; 16th of every month.</p></div></div></main>';
+        root.innerHTML = heroHtml("hero-market.jpg", ur ? "پاکستان کا روزمرہ مارکیٹ رہنما" : "Pakistan's Everyday Market Companion", ur ? "ڈیلی پاک ریٹس کے بارے میں" : "About DailyPakRates", ur ? "پاکستانی خاندانوں، خریداروں، تعمیراتی ماہرین اور مسافروں کو روزانہ درست اور آسان مارکیٹ قیمتیں فراہم کرنے کا پلیٹ فارم۔" : "Helping Pakistani families, shoppers, builders, and travelers make smarter daily decisions with transparent, easy-to-read market prices.", true) +
+          '<main class="section"><div class="container">' +
+            '<div style="margin-bottom:40px;">' + trustFeaturesHtml(ur) + '</div>' +
+            '<div class="panel" style="margin-bottom:40px;"><div class="panel-toolbar"><h2 class="section-title" style="font-size:1.25rem;margin:0;">Daily Market Update Timings (Pakistan Standard Time)</h2></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Market Category</th><th>Daily Update Time</th><th>Primary Market Reference</th></tr></thead><tbody>' +
+              '<tr><td class="item-primary">Sabzi Mandi, Fruits, Poultry &amp; Rashan</td><td><span class="badge badge-emerald num">9:00 AM PKT</span></td><td>Provincial Market Committees &amp; Wholesale Mandis</td></tr>' +
+              '<tr><td class="item-primary">Sariya (Steel), Cement, Bricks &amp; Solar</td><td><span class="badge badge-emerald num">12:00 PM PKT</span></td><td>Pakistani Steel Mills, Cement Dealers &amp; Solar Distributors</td></tr>' +
+              '<tr><td class="item-primary">Gold, Silver &amp; Currency Exchange (USD, SAR, AED)</td><td><span class="badge badge-emerald num">1:45 PM &amp; 5:30 PM PKT</span></td><td>All Pakistan Sarafa Bazar (APGJSA) &amp; Forex Association of Pakistan</td></tr>' +
+              '<tr><td class="item-primary">Petrol, Diesel &amp; New Car Prices</td><td><span class="badge badge-gold">1st &amp; 16th / Weekly</span></td><td>Official OGRA Fuel Notifications &amp; Automaker Price Lists</td></tr>' +
+            '</tbody></table></div></div>' +
+            '<h2 class="section-title" style="margin-bottom:16px;">Frequently Asked Questions</h2>' +
+            '<div class="faq-list">' +
+              '<details class="faq-item" open="open"><summary>How often are prices updated on DailyPakRates?</summary><p>Sabzi Mandi and daily kitchen rates refresh every morning after official market lists are issued, Construction &amp; Solar materials update at midday, and Gold, Silver, and Currency rates reflect daily Sarafa afternoon and closing sessions.</p></details>' +
+              '<details class="faq-item"><summary>Why might my neighborhood shop price differ slightly from the listed average?</summary><p>City-wide wholesale and benchmark rates do not always include local transport, shop grading, or retail margins. That is why we display clear Min–Max price ranges so you know the fair market band before buying.</p></details>' +
+              '<details class="faq-item"><summary>Are the Gold, Currency, Construction, and Fuel calculators free to use?</summary><p>Yes! All calculators on DailyPakRates are completely free and automatically use today\'s displayed PKR market rates in both English and Urdu.</p></details>' +
+            '</div>' +
+          '</div></main>';
       } else if (kind === "contact") {
-        root.innerHTML = heroHtml("hero-market.jpg", "Market Desk & Reader Support", "Contact DailyPakRates", "Report a local city price, suggest a new market category, or reach our desk for advertising inquiries.", true) +
-          '<main class="section"><div class="container"><div class="card"><form id="b-cform" style="display:grid;gap:14px;"><div class="form-grid"><div class="field"><label>Your Name</label><input class="input" required="required" type="text" /></div><div class="field"><label>Email Address</label><input class="input" required="required" type="email" /></div></div><div class="field"><label>Message or Local Rate Update</label><textarea class="input" required="required" rows="4"></textarea></div><div><button class="btn btn-dark" type="submit">Send Message</button></div><div class="toast" id="b-ctoast">Thank you! Your message has been received by the DailyPakRates market desk.</div></form></div></div></main>';
+        root.innerHTML = heroHtml("hero-market.jpg", "Market Desk & Reader Support", "Contact DailyPakRates", "Want to report a local city price, suggest a new market category, or advertise with us? Send a message to our market desk below.", true) +
+          '<main class="section"><div class="container"><div class="contact-grid">' +
+            '<div style="display:flex;flex-direction:column;gap:16px;">' +
+              '<div class="card"><h3 style="margin:0 0 8px;">Pakistan Market Desk</h3><p style="margin:0;color:var(--slate-600);font-size:0.92rem;">Lahore, Punjab — Pakistan<br/>Market Desk Hours: <strong>8:00 AM – 6:00 PM PKT (Mon–Sat)</strong></p></div>' +
+              '<div class="card"><h3 style="margin:0 0 8px;">Report a Local City Price</h3><p style="margin:0;color:var(--slate-600);font-size:0.9rem;">Help fellow citizens by sharing verified retail rates from Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, or Quetta.</p></div>' +
+              '<div class="card"><h3 style="margin:0 0 8px;">Advertising &amp; Partnerships</h3><p style="margin:0;color:var(--slate-600);font-size:0.9rem;">Steel dealers, builders, jewellers, and automotive brands can reach thousands of daily Pakistani buyers through DailyPakRates.</p></div>' +
+            '</div>' +
+            '<div class="card"><form id="b-cform" style="display:grid;gap:14px;">' +
+              '<div class="form-grid"><div class="field"><label>Your Name</label><input class="input" required="required" type="text" /></div><div class="field"><label>Email Address</label><input class="input" required="required" type="email" /></div></div>' +
+              '<div class="form-grid"><div class="field"><label>City (e.g. Lahore, Karachi, Islamabad)</label><input class="input" type="text" /></div><div class="field"><label>Subject</label><select class="select"><option value="rate">Report a Local Price</option><option value="category">Suggest a New Market Rate</option><option value="business">Advertising / Partnership</option><option value="other">General Inquiry</option></select></div></div>' +
+              '<div class="field"><label>Your Message or Local Rate Update</label><textarea class="input" required="required" rows="5"></textarea></div>' +
+              '<div><button class="btn btn-dark" type="submit">Send Message</button></div>' +
+              '<div class="toast" id="b-ctoast">Thank you! Your message has been received by the DailyPakRates market desk.</div>' +
+            '</form></div>' +
+          '</div></div></main>';
         document.getElementById("b-cform").addEventListener("submit", function (e) { e.preventDefault(); document.getElementById("b-ctoast").classList.add("show"); this.reset(); });
       } else if (kind === "privacy") {
         root.innerHTML = heroHtml("hero-market.jpg", "Legal & User Privacy", "Privacy Policy", "How DailyPakRates handles cookies, language preferences, analytics, and third-party advertising.", true) +
-          '<main class="section"><div class="container"><div class="card" style="display:grid;gap:16px;line-height:1.8;"><p style="margin:0;color:var(--slate-700);">DailyPakRates does not require login or collect personal financial information. Language (EN/Urdu) and Dark Mode preferences are saved locally in your browser. Third-party vendors including Google may use cookies to serve relevant ads; you can opt out via Google Ads Settings. Questions? Visit our <a href="' + R.contact + '" style="color:var(--emerald-700);font-weight:700;">Contact Us page</a>.</p></div></div></main>';
+          '<main class="section"><div class="container"><div class="card" style="display:grid;gap:18px;line-height:1.8;">' +
+            '<div><h2 class="section-title" style="font-size:1.25rem;">1. Information We Collect</h2><p style="margin:0;color:var(--slate-700);">DailyPakRates does not require user registration or login to view daily market rates or use our calculators. We only store your chosen display language (English or Urdu) and theme preference locally in your browser.</p></div>' +
+            '<div><h2 class="section-title" style="font-size:1.25rem;">2. Cookies &amp; Google AdSense</h2><p style="margin:0;color:var(--slate-700);">Third-party vendors, including Google, may use cookies to serve ads based on a user\'s prior visits to DailyPakRates or other websites. Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-700);font-weight:700;">Google Ads Settings</a>.</p></div>' +
+            '<div><h2 class="section-title" style="font-size:1.25rem;">3. Log Files &amp; Analytics</h2><p style="margin:0;color:var(--slate-700);">DailyPakRates may use aggregate analytics to measure page performance, popular cities, and device types so we can improve page load speeds and market coverage across Pakistan.</p></div>' +
+            '<div><h2 class="section-title" style="font-size:1.25rem;">4. Third-Party Links</h2><p style="margin:0;color:var(--slate-700);">Our articles and market references may mention official Pakistani associations or external resources. We are not responsible for the privacy practices of external websites.</p></div>' +
+            '<div><h2 class="section-title" style="font-size:1.25rem;">5. Contact Us</h2><p style="margin:0;color:var(--slate-700);">If you have any questions about this Privacy Policy, please reach out via our <a href="' + R.contact + '" style="color:var(--emerald-700);font-weight:700;">Contact page</a>.</p></div>' +
+          '</div></div></main>';
       } else {
-        root.innerHTML = heroHtml("hero-market.jpg", "Market Data Notice", "Disclaimer", "Important notice regarding indicative Pakistani market prices and local retail variations.", true) +
-          '<main class="section"><div class="container"><div class="card" style="display:grid;gap:16px;line-height:1.8;"><p style="margin:0;color:var(--slate-700);">All Gold, Silver, Currency, Sabzi Mandi, Rashan, Construction, Solar, Fuel, and Car rates published on DailyPakRates are indicative PKR market averages for informational purposes only. Actual local shop, dealer, or jeweller prices may vary due to city transport, making charges, and taxes. Need a correction? Reach us via our <a href="' + R.contact + '" style="color:var(--emerald-700);font-weight:700;">Contact Us page</a>.</p></div></div></main>';
+        root.innerHTML = heroHtml("hero-market.jpg", "Market Data Notice", "Disclaimer", "Important information regarding indicative Pakistani market prices, calculators, and local retail variations.", true) +
+          '<main class="section"><div class="container"><div class="card" style="display:grid;gap:18px;line-height:1.8;">' +
+            '<div><h2 class="section-title" style="font-size:1.25rem;">1. Indicative Market Prices Only</h2><p style="margin:0;color:var(--slate-700);">All rates published on DailyPakRates — including Gold &amp; Silver, Foreign Currency Exchange, Sabzi Mandi, Fruits, Poultry, Daily Rashan, Sariya (Steel), Cement, Grey Structure, Finishing Materials, Solar Panels, Petrol/Diesel, and New Car prices — are provided strictly for informational and reference purposes.</p></div>' +
+            '<div><h2 class="section-title" style="font-size:1.25rem;">2. Local City &amp; Dealer Variations</h2><p style="margin:0;color:var(--slate-700);">Actual retail prices at your local shop, sarafa jeweller, exchange company, steel dealer, or car dealership may vary due to city transportation costs, making charges, provincial taxes, withholding tax (filer vs. non-filer), and intraday market fluctuations.</p></div>' +
+            '<div><h2 class="section-title" style="font-size:1.25rem;">3. No Financial or Investment Advice</h2><p style="margin:0;color:var(--slate-700);">DailyPakRates is an independent market information portal and does not provide financial, investment, tax, or legal advice. Our Gold, Zakat, Currency, Construction, and Fuel calculators provide estimates based on displayed reference prices.</p></div>' +
+            '<div><h2 class="section-title" style="font-size:1.25rem;">4. Report an Inaccuracy</h2><p style="margin:0;color:var(--slate-700);">If you notice a rate discrepancy in your city, please let our market desk know via the <a href="' + R.contact + '" style="color:var(--emerald-700);font-weight:700;">Contact page</a>.</p></div>' +
+          '</div></div></main>';
       }
     }
 
