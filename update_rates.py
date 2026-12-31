@@ -64,42 +64,70 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-# Priority-ranked verified HTTP 200 sources (Priority 1 = Most Authoritative/Official)
+MAX_HEALTHY_SOURCES = 3
+
+# 10 Priority-ranked fallback sources per category (P1 = Most Official/Accurate -> P10 = Mirror)
 SOURCES: dict[str, list[dict[str, Any]]] = {
     "gold": [
-        {"priority": 1, "name": "Gold.pk (APGJSA Primary Tracker)", "url": "https://gold.pk/"},
+        {"priority": 1, "name": "Gold.pk (APGJSA Primary)", "url": "https://gold.pk/"},
         {"priority": 2, "name": "Forex.pk Bullion Desk", "url": "https://www.forex.pk/bullion-rates.php"},
-        {"priority": 3, "name": "Hamariweb Gold Rate Pakistan", "url": "https://hamariweb.com/finance/gold_rate/"},
-        {"priority": 4, "name": "UrduPoint Gold Rates Pakistan", "url": "https://www.urdupoint.com/business/gold-rates-in-pakistan.html"},
-        {"priority": 5, "name": "GoldRate.pk Mirror", "url": "https://goldrate.pk/"},
+        {"priority": 3, "name": "Hamariweb Gold Rate", "url": "https://hamariweb.com/finance/gold_rate/"},
+        {"priority": 4, "name": "UrduPoint Gold Rates", "url": "https://www.urdupoint.com/business/gold-rates-in-pakistan.html"},
+        {"priority": 5, "name": "GoldRate.pk", "url": "https://goldrate.pk/"},
+        {"priority": 6, "name": "GoldPriceZ Pakistan", "url": "https://goldpricez.com/pk/tola"},
+        {"priority": 7, "name": "LivePriceOfGold Pakistan", "url": "https://www.livepriceofgold.com/pakistan-gold-price.html"},
+        {"priority": 8, "name": "Business Recorder Markets", "url": "https://www.brecorder.com/markets"},
+        {"priority": 9, "name": "Geo Business News", "url": "https://www.geo.tv/category/business"},
+        {"priority": 10, "name": "Dawn Business", "url": "https://www.dawn.com/business"},
     ],
     "currency": [
-        {"priority": 4, "name": "Forex.pk (Forex Association of Pakistan)", "url": "https://www.forex.pk/"},
-        {"priority": 5, "name": "Hamariweb Forex Pakistan", "url": "https://hamariweb.com/finance/forex/"},
+        {"priority": 4, "name": "Forex.pk (Open Market)", "url": "https://www.forex.pk/"},
+        {"priority": 5, "name": "Hamariweb Forex", "url": "https://hamariweb.com/finance/forex/"},
+        {"priority": 6, "name": "UrduPoint Currency", "url": "https://www.urdupoint.com/business/currency-rates-in-pakistan.html"},
+        {"priority": 7, "name": "SBP Official Portal", "url": "https://www.sbp.org.pk/"},
+        {"priority": 8, "name": "XE USD to PKR", "url": "https://www.xe.com/currencyconverter/convert/?Amount=1&From=USD&To=PKR"},
+        {"priority": 9, "name": "Wise USD to PKR", "url": "https://wise.com/gb/currency-converter/usd-to-pkr-rate"},
+        {"priority": 10, "name": "Business Recorder Forex", "url": "https://www.brecorder.com/markets"},
     ],
     "sabzi": [
-        {"priority": 1, "name": "PSBA Official Punjab Sahulat Bazaars", "url": "https://psba.gop.pk/"},
-        {"priority": 2, "name": "PoultryBaba Today Broiler & Egg Rates", "url": "https://poultrybaba.com/"},
-        {"priority": 3, "name": "Hamariweb Finance Market Rates", "url": "https://hamariweb.com/finance/"},
-        {"priority": 4, "name": "UrduPoint Business Market Rates", "url": "https://www.urdupoint.com/business/"},
+        {"priority": 1, "name": "PSBA Punjab Sahulat Bazaars", "url": "https://psba.gop.pk/"},
+        {"priority": 2, "name": "PoultryBaba Broiler & Eggs", "url": "https://poultrybaba.com/"},
+        {"priority": 3, "name": "Hamariweb Finance Markets", "url": "https://hamariweb.com/finance/"},
+        {"priority": 4, "name": "UrduPoint Business Rates", "url": "https://www.urdupoint.com/business/"},
+        {"priority": 5, "name": "AMIS Punjab Official", "url": "http://www.amis.pk/ViewPrices.aspx?searchType=0&commodityId=1"},
+        {"priority": 6, "name": "PoultryBaba Lahore Rate", "url": "https://poultrybaba.com/lahore-chicken-rate-today/"},
+        {"priority": 7, "name": "Pakistan Bureau of Statistics", "url": "https://www.pbs.gov.pk/"},
+        {"priority": 8, "name": "Utility Stores Corporation", "url": "https://usc.org.pk/"},
+        {"priority": 9, "name": "Geo Business Markets", "url": "https://www.geo.tv/category/business"},
+        {"priority": 10, "name": "Dawn Business Markets", "url": "https://www.dawn.com/business"},
     ],
     "sariya": [
-        {"priority": 1, "name": "Planet Builders Steel & Cement Rates", "url": "https://planetbuilderss.com/"},
-        {"priority": 2, "name": "PakDevelop Steel & Construction Rates", "url": "https://pakdevelop.com/"},
-        {"priority": 3, "name": "Milkiyat Construction Material Rates", "url": "https://milkiyat.com/"},
-        {"priority": 4, "name": "SolarPanelPrices.pk Today Rates", "url": "https://solarpanelprices.pk/"},
-        {"priority": 5, "name": "SolarCitizen Pakistan Solar Rates", "url": "https://solarcitizen.com.pk/"},
+        {"priority": 1, "name": "PlanetBuilders Steel & Cement", "url": "https://planetbuilderss.com/"},
+        {"priority": 2, "name": "PakDevelop Steel & Construction", "url": "https://pakdevelop.com/"},
+        {"priority": 3, "name": "Milkiyat Construction Rates", "url": "https://milkiyat.com/"},
+        {"priority": 4, "name": "SolarPanelPrices.pk", "url": "https://solarpanelprices.pk/"},
+        {"priority": 5, "name": "SolarCitizen Pakistan", "url": "https://solarcitizen.com.pk/"},
+        {"priority": 6, "name": "ElectSun Solar Engineering", "url": "https://electsunengineering.com/"},
+        {"priority": 7, "name": "Zameen Construction Blog", "url": "https://www.zameen.com/blog/"},
+        {"priority": 8, "name": "Amreli Steels Official", "url": "https://www.amrelisteels.com/"},
+        {"priority": 9, "name": "Mughal Steel Official", "url": "https://www.mughalsteel.com/"},
+        {"priority": 10, "name": "Hamariweb Finance", "url": "https://hamariweb.com/finance/"},
     ],
     "cars": [
         {"priority": 1, "name": "PSO Official Fuel Prices", "url": "https://www.psopk.com/"},
         {"priority": 2, "name": "PakWheels Fuel Prices", "url": "https://www.pakwheels.com/fuel-prices/"},
-        {"priority": 3, "name": "PakFuel Today OGRA Mirror", "url": "https://pakfuel.today/"},
-        {"priority": 4, "name": "PakWheels Official New Car Price List", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
+        {"priority": 3, "name": "PakFuel.today OGRA", "url": "https://pakfuel.today/"},
+        {"priority": 4, "name": "PakWheels New Car Pricelist", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
         {"priority": 5, "name": "Pak Suzuki Official", "url": "https://suzukipakistan.com/"},
+        {"priority": 6, "name": "Toyota Indus Official", "url": "https://toyota-indus.com/"},
+        {"priority": 7, "name": "OGRA Official Portal", "url": "https://www.ogra.org.pk/"},
+        {"priority": 8, "name": "ProPakistani Auto", "url": "https://propakistani.pk/category/others/auto/"},
+        {"priority": 9, "name": "UrduPoint Auto & Fuel", "url": "https://www.urdupoint.com/business/"},
+        {"priority": 10, "name": "Hamariweb Finance", "url": "https://hamariweb.com/finance/"},
     ],
 }
 
-# Free live Currency JSON APIs (Priority 1 -> 3, before HTML fallbacks 4 -> 5)
+# Free live Currency JSON APIs (Priority 1 -> 3, followed by HTML fallbacks P4 -> P10)
 CURRENCY_APIS: list[tuple[int, str, str]] = [
     (1, "Open ExchangeRate API v6", "https://open.er-api.com/v6/latest/PKR"),
     (2, "FawazAhmed0 Currency CDN API", "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/pkr.json"),
@@ -217,27 +245,32 @@ def fetch_clean_text(session: requests.Session, url: str) -> str:
     return text[: MAX_SCRAPED_CHARS // 2]
 
 
-def scrape_category(category: str) -> str:
+def scrape_category(category: str) -> tuple[str, list[str]]:
+    """Scrape priority-ranked sources (P1..P10), collecting up to MAX_HEALTHY_SOURCES."""
     session = requests.Session()
     parts: list[str] = []
+    used_sources: list[str] = []
     ordered = sorted(SOURCES.get(category, []), key=lambda x: x.get("priority", 99))
     for src in ordered:
-        prio = src.get("priority", 5)
+        if len(parts) >= MAX_HEALTHY_SOURCES:
+            break
+        prio = src.get("priority", 10)
         logger.info("[%s] [P%d] Scraping %s...", category, prio, src["name"])
         txt = fetch_clean_text(session, src["url"])
         if txt and len(txt) > 120:
             parts.append(f"=== [PRIORITY {prio}] {src['name']} ===\n{txt}")
+            used_sources.append(f"[P{prio}] {src['name']}")
         else:
-            logger.warning("[%s] [P%d] Source %s returned insufficient content; trying next fallback.", category, prio, src["name"])
-    return "\n\n".join(parts)[:MAX_SCRAPED_CHARS]
+            logger.warning("[%s] [P%d] %s failed/empty; trying next fallback.", category, prio, src["name"])
+    return "\n\n".join(parts)[:MAX_SCRAPED_CHARS], used_sources
 
 
 # ---------------------------------------------------------------------------
-# Free Multi-Fallback Currency Updater (3 Free APIs -> 2 HTML Fallbacks)
+# Free Multi-Fallback Currency Updater (3 Free APIs -> 7 HTML Fallbacks = 10 Total)
 # ---------------------------------------------------------------------------
 
 
-def update_currency_free() -> bool:
+def update_currency_free() -> dict[str, Any]:
     """Update data/currency.json using priority-ranked free Forex APIs (0 Gemini quota)."""
     path = DATA_DIR / "currency.json"
     existing = load_json(path)
@@ -254,14 +287,14 @@ def update_currency_free() -> bool:
             raw_rates = body.get("rates") or body.get("pkr") or {}
             if raw_rates:
                 rates = {k.upper(): float(v) for k, v in raw_rates.items() if isinstance(v, (int, float)) and v > 0}
-                used_source = name
+                used_source = f"[P{prio}] {name}"
                 break
         except Exception as exc:
             logger.warning("[currency] [P%d] %s failed: %s; trying next fallback.", prio, name, exc)
 
     if not rates:
         logger.warning("[currency] All 3 free Forex APIs failed; keeping previous data.")
-        return False
+        return {"category": "currency", "status": "PRESERVED", "items": len(prev_rows), "sources": "None (Fallback Kept)", "method": "Zero-Overwrite"}
 
     updated_rows = []
     for row in prev_rows:
@@ -279,7 +312,7 @@ def update_currency_free() -> bool:
         updated_rows.append({**row, "buying": buying, "selling": selling, "interbank": interbank})
 
     if not updated_rows:
-        return False
+        return {"category": "currency", "status": "PRESERVED", "items": len(prev_rows), "sources": used_source, "method": "Zero-Overwrite"}
 
     payload = {
         **existing,
@@ -291,7 +324,7 @@ def update_currency_free() -> bool:
     save_json_atomic(path, payload)
     logger.info("[currency] Updated %d currencies via %s (0 Gemini quota used).", len(updated_rows), used_source)
     log_category_summary("currency", payload["sections"])
-    return True
+    return {"category": "currency", "status": "UPDATED", "items": len(updated_rows), "sources": used_source, "method": "Free Forex API (0 AI)"}
 
 
 def log_category_summary(category: str, sections: dict[str, Any]) -> None:
@@ -414,7 +447,7 @@ VALIDATORS = {
 # ---------------------------------------------------------------------------
 
 
-def parse_with_gemini_plain(client: genai.Client, category: str, scraped_text: str, existing: dict[str, Any]) -> dict[str, Any] | None:
+def parse_with_gemini_plain(client: genai.Client, category: str, scraped_text: str, existing: dict[str, Any]) -> tuple[dict[str, Any] | None, str]:
     today_pkt = datetime.now(PKT).strftime("%Y-%m-%d %H:%M PKT")
     template_json = json.dumps(existing, indent=2, ensure_ascii=False)
 
@@ -440,33 +473,35 @@ def parse_with_gemini_plain(client: genai.Client, category: str, scraped_text: s
             parsed = extract_json_object(response.text or "")
             if parsed:
                 logger.info("[%s] Parsed cleanly via %s.", category, model_name)
-                return parsed
+                return parsed, model_name
         except Exception as exc:
             logger.warning("[%s] Model %s failed: %s", category, model_name, str(exc)[:140])
-    return None
+    return None, "None"
 
 
-def update_category(client: genai.Client | None, category: str) -> bool:
+def update_category(client: genai.Client | None, category: str) -> dict[str, Any]:
     if category == "currency":
         return update_currency_free()
-
-    if client is None:
-        logger.error("[%s] GEMINI_API_KEY is required.", category)
-        return False
 
     path = DATA_DIR / f"{category}.json"
     existing = load_json(path)
     existing_sections = existing.get("sections", {})
+    prev_total = sum(len(v) for v in existing_sections.values() if isinstance(v, list))
 
-    scraped_text = scrape_category(category)
+    if client is None:
+        logger.error("[%s] GEMINI_API_KEY is required.", category)
+        return {"category": category, "status": "SKIPPED", "items": prev_total, "sources": "Missing API Key", "method": "None"}
+
+    scraped_text, used_sources = scrape_category(category)
+    src_summary = ", ".join(used_sources) if used_sources else "None (All Failed)"
     if not scraped_text:
-        logger.warning("[%s] All sources returned empty content; preserving previous rates.", category)
-        return False
+        logger.warning("[%s] All 10 sources returned empty content; preserving previous rates.", category)
+        return {"category": category, "status": "PRESERVED", "items": prev_total, "sources": src_summary, "method": "Zero-Overwrite"}
 
-    updated_obj = parse_with_gemini_plain(client, category, scraped_text, existing)
+    updated_obj, used_model = parse_with_gemini_plain(client, category, scraped_text, existing)
     if not updated_obj or not isinstance(updated_obj.get("sections"), dict):
         logger.warning("[%s] Gemini extraction failed; preserving previous rates.", category)
-        return False
+        return {"category": category, "status": "PRESERVED", "items": prev_total, "sources": src_summary, "method": "Zero-Overwrite"}
 
     validated = VALIDATORS[category](updated_obj["sections"])
     merged_sections: dict[str, Any] = dict(existing_sections)
@@ -480,7 +515,7 @@ def update_category(client: genai.Client | None, category: str) -> bool:
             logger.warning("[%s] Section '%s' empty; preserved previous rows.", category, sec_key)
 
     if not updated_any:
-        return False
+        return {"category": category, "status": "PRESERVED", "items": prev_total, "sources": src_summary, "method": "Zero-Overwrite"}
 
     final_payload = {
         **existing,
@@ -492,7 +527,35 @@ def update_category(client: genai.Client | None, category: str) -> bool:
     save_json_atomic(path, final_payload)
     logger.info("[%s] Saved %s successfully.", category, path.name)
     log_category_summary(category, merged_sections)
-    return True
+    new_total = sum(len(v) for v in merged_sections.values() if isinstance(v, list))
+    return {"category": category, "status": "UPDATED", "items": new_total, "sources": src_summary, "method": used_model}
+
+
+def print_final_report_table(report_rows: list[dict[str, Any]]) -> None:
+    """Print a clean ASCII table in logs showing which exact source updated each category."""
+    if not report_rows:
+        return
+    headers = ("Category", "Status", "Items", "Data Sources Used (Priority Order)", "Engine / Model")
+    rows = [
+        (r["category"], r["status"], str(r["items"]), r["sources"], r["method"])
+        for r in report_rows
+    ]
+    widths = [max(len(h), *(len(row[i]) for row in rows)) for i, h in enumerate(headers)]
+    sep = "+" + "+".join("-" * (w + 2) for w in widths) + "+"
+    fmt = "| " + " | ".join(f"{{:<{w}}}" for w in widths) + " |"
+
+    lines = [
+        "",
+        "=== DAILYPAKRATES SOURCE & UPDATE REPORT (LOGS ONLY) ===",
+        sep,
+        fmt.format(*headers),
+        sep,
+        *(fmt.format(*row) for row in rows),
+        sep,
+        "",
+    ]
+    for line in lines:
+        logger.info(line)
 
 
 def rebuild_all_rates_json() -> None:
@@ -536,19 +599,25 @@ def main() -> int:
     client = genai.Client(api_key=api_key) if api_key else None
 
     any_success = False
+    report_rows: list[dict[str, Any]] = []
     for idx, cat in enumerate(targets):
         if idx > 0 and cat != "currency":
             time.sleep(API_CALL_DELAY_SECONDS)
         try:
-            if update_category(client, cat):
+            res = update_category(client, cat)
+            report_rows.append(res)
+            if res.get("status") == "UPDATED":
                 any_success = True
         except Exception as exc:
             logger.exception("[%s] Unexpected error: %s", cat, exc)
+            report_rows.append({"category": cat, "status": "ERROR", "items": 0, "sources": str(exc)[:40], "method": "Error"})
 
     if any_success:
         rebuild_all_rates_json()
     else:
         logger.warning("No categories changed; previous valid rates preserved.")
+
+    print_final_report_table(report_rows)
     return 0
 
 
