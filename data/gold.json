@@ -2,37 +2,37 @@
   "category": "gold",
   "title": "Today Gold & Silver (Chandi) Rates in Pakistan",
   "currency": "PKR",
-  "last_updated": "2026-12-31T16:50:22+05:00",
+  "last_updated": "2026-12-31T17:37:28+05:00",
   "source": "All Pakistan Gems and Jewellers Sarafa Association (APGJSA)",
   "sections": {
     "gold_rates": [
       {
         "karat": "24K Gold (Pure)",
         "urdu": "24 قیراط خالص سونا",
-        "per_tola": 390300,
-        "per_10g": 334619,
-        "per_gram": 33462
+        "per_tola": 391000,
+        "per_10g": 335219,
+        "per_gram": 33522
       },
       {
         "karat": "22K Gold",
         "urdu": "22 قیراط سونا",
-        "per_tola": 357772,
-        "per_10g": 306732,
-        "per_gram": 30673
+        "per_tola": 358414,
+        "per_10g": 307282,
+        "per_gram": 30728
       },
       {
         "karat": "21K Gold",
         "urdu": "21 قیراط سونا",
-        "per_tola": 341513,
-        "per_10g": 292792,
-        "per_gram": 29279
+        "per_tola": 342125,
+        "per_10g": 293317,
+        "per_gram": 29332
       },
       {
         "karat": "18K Gold",
         "urdu": "18 قیراط سونا",
-        "per_tola": 292725,
-        "per_10g": 250965,
-        "per_gram": 25096
+        "per_tola": 293250,
+        "per_10g": 251415,
+        "per_gram": 25141
       }
     ],
     "silver_rates": [
@@ -48,37 +48,37 @@
       {
         "city": "Karachi Sarafa Bazar",
         "urdu": "کراچی صرافہ بازار",
-        "gold_24k_tola": 390300,
-        "gold_22k_tola": 357772,
+        "gold_24k_tola": 391000,
+        "gold_22k_tola": 358414,
         "silver_tola": 4604
       },
       {
         "city": "Lahore Sarafa Bazar",
         "urdu": "لاہور صرافہ بازار",
-        "gold_24k_tola": 390300,
-        "gold_22k_tola": 357772,
+        "gold_24k_tola": 391000,
+        "gold_22k_tola": 358414,
         "silver_tola": 4604
       },
       {
         "city": "Islamabad / Rawalpindi",
         "urdu": "اسلام آباد / راولپنڈی",
-        "gold_24k_tola": 390300,
-        "gold_22k_tola": 357772,
+        "gold_24k_tola": 391000,
+        "gold_22k_tola": 358414,
         "silver_tola": 4604
       },
       {
         "city": "Peshawar Sarafa Bazar",
         "urdu": "پشاور صرافہ بازار",
-        "gold_24k_tola": 390300,
+        "gold_24k_tola": 391000,
         "gold_26k_tola": 368947,
-        "gold_22k_tola": 357772,
+        "gold_22k_tola": 358414,
         "silver_tola": 4604
       },
       {
         "city": "Quetta Sarafa Bazar",
         "urdu": "کوئٹہ صرافہ بازار",
-        "gold_24k_tola": 390300,
-        "gold_22k_tola": 357772,
+        "gold_24k_tola": 391000,
+        "gold_22k_tola": 358414,
         "silver_tola": 4604
       }
     ]
