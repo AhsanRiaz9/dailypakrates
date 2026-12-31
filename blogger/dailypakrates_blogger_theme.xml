@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' dir='ltr' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <title><data:view.title.escaped/></title>
+  <b:include data='blog' name='all-head-content'/>
+  <link href='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/logo.svg' rel='icon' type='image/svg+xml'/>
+  <link href='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/css/style.css' rel='stylesheet'/>
+  <b:skin><![CDATA[
+    /* Blogger Custom Theme Wrapper — Main styles loaded from DailyPakRates CDN */
+    .blogger-page-shell { max-width: 1200px; margin: 28px auto 48px; padding: 0 20px; }
+    .blogger-post-card { background: var(--bg-card, #ffffff); border: 1px solid var(--border, #e2e8f0); border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow-sm); }
+    .blogger-post-title { margin: 0 0 16px; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: var(--slate-900); }
+    .blogger-post-body { color: var(--slate-700); line-height: 1.8; }
+    .blogger-post-body a { color: var(--emerald-700); font-weight: 600; }
+    @media (max-width: 640px) { .blogger-post-card { padding: 18px 14px; } }
+  ]]></b:skin>
+</head>
+<body>
+  <!-- Live Market Ticker Bar -->
+  <div class='ticker-bar'>
+    <div class='ticker-inner'>
+      <span class='ticker-badge'><span class='pulse-dot'/> <span data-i18n='live_badge'>TODAY&#39;S RATES</span></span>
+      <div class='ticker-track' id='dpr-ticker-track'>
+        <div class='ticker-item' data-i18n='loading'>Loading today&#39;s rates...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Custom Header -->
+  <header class='site-header'>
+    <div class='container nav-row'>
+      <a class='brand-link' href='/'>
+        <img alt='DailyPakRates' height='38' src='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/logo.svg' style='border-radius:10px; flex-shrink:0;' width='38'/>
+        <span>
+          DailyPakRates
+          <span class='brand-sub' data-i18n='brand_sub'>Pakistan Daily Market Rates</span>
+        </span>
+      </a>
+
+      <nav aria-label='Main Navigation' class='nav-links' id='main-nav'>
+        <a class='nav-link' data-i18n='nav_home' href='/'>Home</a>
+        <a class='nav-link' data-i18n='nav_gold' href='/p/gold-silver-rate-today-in-pakistan.html'>Gold &amp; Silver</a>
+        <a class='nav-link' data-i18n='nav_currency' href='/p/dollar-currency-rate-today-in-pakistan.html'>Currency</a>
+        <a class='nav-link' data-i18n='nav_sabzi' href='/p/sabzi-mandi-chicken-rashan-rate-today.html'>Sabzi &amp; Rashan</a>
+        <a class='nav-link' data-i18n='nav_sariya' href='/p/sariya-cement-construction-solar-rate.html'>Construction</a>
+        <a class='nav-link' data-i18n='nav_cars' href='/p/petrol-diesel-new-car-prices-in-pakistan.html'>Cars &amp; Petrol</a>
+        <a class='nav-link' data-i18n='nav_about' href='/p/about-us.html'>About</a>
+        <a class='nav-link' data-i18n='nav_contact' href='/p/contact-us.html'>Contact</a>
+      </nav>
+
+      <div class='header-actions'>
+        <button aria-label='Toggle Dark Mode' class='theme-btn' id='theme-toggle-btn' type='button'>&#127769;</button>
+        <div aria-label='Language Switcher' class='lang-switch' role='group'>
+          <button class='lang-btn active' data-lang='en' type='button'>EN</button>
+          <button class='lang-btn' data-lang='ur' type='button'>&#1575;&#1585;&#1583;&#1608;</button>
+        </div>
+        <button aria-label='Toggle Menu' class='menu-toggle' id='mobile-menu-btn' type='button'>&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOMEPAGE VIEW: Full Custom DailyPakRates Dashboard -->
+  <b:if cond='data:view.isHomepage'>
+    <section class='hero' style='background-image: url(https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/hero-market.jpg);'>
+      <div class='container'>
+        <div class='hero-content'>
+          <div class='hero-eyebrow'>
+            <span class='pulse-dot'/>
+            <span data-i18n='home_eyebrow'>Trusted Daily Market Prices Across Pakistan</span>
+          </div>
+          <h1 class='hero-title' data-i18n='home_title'>Today&#39;s Live Market Rates in Pakistan</h1>
+          <p class='hero-subtitle' data-i18n='home_subtitle'>
+            Check daily Gold &amp; Silver prices, USD &amp; Riyal exchange rates, Sabzi Mandi, Fruits, Rashan, Sariya, Cement, Solar, Petrol, and New Car prices — all in one reliable place.
+          </p>
+          <div class='hero-cta-row'>
+            <a class='btn btn-primary' data-i18n='cta_gold' href='/p/gold-silver-rate-today-in-pakistan.html'>Gold &amp; Silver Rates</a>
+            <a class='btn btn-outline-light' data-i18n='cta_currency' href='/p/dollar-currency-rate-today-in-pakistan.html'>USD &amp; Forex Rates</a>
+            <a class='btn btn-outline-light' data-i18n='cta_sabzi' href='/p/sabzi-mandi-chicken-rashan-rate-today.html'>Sabzi &amp; Rashan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='kpi-strip'>
+      <div class='container'>
+        <div class='kpi-grid'>
+          <a class='kpi-card' href='/p/gold-silver-rate-today-in-pakistan.html'>
+            <div class='kpi-label' data-i18n='kpi_gold'>24K Gold (Per Tola)</div>
+            <div class='kpi-value num' id='kpi-gold-val'>--</div>
+            <div class='kpi-meta' data-i18n='per_tola'>Sarafa Bazar Rate</div>
+          </a>
+          <a class='kpi-card' href='/p/dollar-currency-rate-today-in-pakistan.html'>
+            <div class='kpi-label' data-i18n='kpi_usd'>US Dollar (USD)</div>
+            <div class='kpi-value num' id='kpi-usd-val'>--</div>
+            <div class='kpi-meta' data-i18n='open_market'>Open Market Selling</div>
+          </a>
+          <a class='kpi-card' href='/p/petrol-diesel-new-car-prices-in-pakistan.html'>
+            <div class='kpi-label' data-i18n='kpi_petrol'>Petrol (Super)</div>
+            <div class='kpi-value num' id='kpi-petrol-val'>--</div>
+            <div class='kpi-meta' data-i18n='per_liter'>Per Liter • Official</div>
+          </a>
+          <a class='kpi-card' href='/p/sariya-cement-construction-solar-rate.html'>
+            <div class='kpi-label' data-i18n='kpi_sariya'>Amreli Sariya (G60)</div>
+            <div class='kpi-value num' id='kpi-sariya-val'>--</div>
+            <div class='kpi-meta' data-i18n='per_ton'>Per Metric Ton</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class='section' style='padding-top: 8px;'>
+      <div class='container'>
+        <div class='section-header'>
+          <div>
+            <h2 class='section-title' data-i18n='sec_categories_title'>Explore Daily Market Rates</h2>
+            <p class='section-desc' data-i18n='sec_categories_desc'>Up-to-date prices from Pakistani Sarafa Bazars, Forex Markets, Market Committees, Steel Mills, and official notifications.</p>
+          </div>
+        </div>
+
+        <div class='cat-grid'>
+          <a class='cat-card' href='/p/gold-silver-rate-today-in-pakistan.html'>
+            <div class='cat-img-wrap'>
+              <img alt='Gold and Silver Rates in Pakistan' src='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/gold-banner.jpg'/>
+              <span class='cat-pill' data-i18n='cat_gold_tag'>Sarafa Bazar</span>
+            </div>
+            <div class='cat-body'>
+              <h3 data-i18n='cat_gold_title'>Gold &amp; Silver (Sona &amp; Chandi)</h3>
+              <p data-i18n='cat_gold_desc'>Today&#39;s 24K, 22K, 21K, and 18K gold rates per Tola &amp; 10 Grams along with Silver prices across Pakistan.</p>
+              <span class='cat-link' data-i18n='view_rates'>Check Today&#39;s Rates &#8594;</span>
+            </div>
+          </a>
+
+          <a class='cat-card' href='/p/dollar-currency-rate-today-in-pakistan.html'>
+            <div class='cat-img-wrap'>
+              <img alt='USD and Foreign Currency Rates in Pakistan' src='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/currency-banner.jpg'/>
+              <span class='cat-pill' data-i18n='cat_currency_tag'>Open Market &amp; Interbank</span>
+            </div>
+            <div class='cat-body'>
+              <h3 data-i18n='cat_currency_title'>Currency Exchange (USD, SAR, AED)</h3>
+              <p data-i18n='cat_currency_desc'>Daily buying &amp; selling PKR exchange rates for USD, Saudi Riyal, UAE Dirham, GBP, Euro &amp; converter.</p>
+              <span class='cat-link' data-i18n='view_rates'>Check Today&#39;s Rates &#8594;</span>
+            </div>
+          </a>
+
+          <a class='cat-card' href='/p/sabzi-mandi-chicken-rashan-rate-today.html'>
+            <div class='cat-img-wrap'>
+              <img alt='Sabzi Mandi, Fruits, Chicken and Rashan' src='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/sabzi-banner.jpg'/>
+              <span class='cat-pill' data-i18n='cat_sabzi_tag'>Morning 9:00 AM</span>
+            </div>
+            <div class='cat-body'>
+              <h3 data-i18n='cat_sabzi_title'>Sabzi, Fruits, Poultry &amp; Rashan</h3>
+              <p data-i18n='cat_sabzi_desc'>Fresh vegetables, seasonal fruits, broiler chicken, farm eggs, flour (atta), sugar, cooking oil &amp; daal.</p>
+              <span class='cat-link' data-i18n='view_rates'>Check Today&#39;s Rates &#8594;</span>
+            </div>
+          </a>
+
+          <a class='cat-card' href='/p/sariya-cement-construction-solar-rate.html'>
+            <div class='cat-img-wrap'>
+              <img alt='Sariya, Cement, Grey Structure and Solar Rates' src='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/sariya-banner.jpg'/>
+              <span class='cat-pill' data-i18n='cat_sariya_tag'>Daily 12:00 PM</span>
+            </div>
+            <div class='cat-body'>
+              <h3 data-i18n='cat_sariya_title'>Sariya, Cement, Bricks &amp; Solar</h3>
+              <p data-i18n='cat_sariya_desc'>Grade 60 steel, cement bags, Awal bricks, sand, crush, tiles, paint, cables &amp; solar panels.</p>
+              <span class='cat-link' data-i18n='view_rates'>Check Today&#39;s Rates &#8594;</span>
+            </div>
+          </a>
+
+          <a class='cat-card' href='/p/petrol-diesel-new-car-prices-in-pakistan.html'>
+            <div class='cat-img-wrap'>
+              <img alt='Petrol, Diesel and New Car Prices in Pakistan' src='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/cars-banner.jpg'/>
+              <span class='cat-pill' data-i18n='cat_cars_tag'>Official Rates</span>
+            </div>
+            <div class='cat-body'>
+              <h3 data-i18n='cat_cars_title'>Petrol, Diesel &amp; New Car Prices</h3>
+              <p data-i18n='cat_cars_desc'>Official fuel prices per liter and latest Suzuki, Toyota, and Honda ex-factory new car price lists.</p>
+              <span class='cat-link' data-i18n='view_rates'>Check Today&#39;s Rates &#8594;</span>
+            </div>
+          </a>
+
+          <a class='cat-card' href='/p/sabzi-mandi-chicken-rashan-rate-today.html'>
+            <div class='cat-img-wrap'>
+              <img alt='Fresh Pakistani Seasonal Fruits' src='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/fruits-card.jpg'/>
+              <span class='cat-pill' data-i18n='pill_fruits'>Fruits</span>
+            </div>
+            <div class='cat-body'>
+              <h3 data-i18n='pill_fruits'>Seasonal Fruits &amp; Kitchen Essentials</h3>
+              <p data-i18n='sabzi_subtitle'>Check daily vegetable, seasonal fruit, broiler chicken, farm eggs, flour, sugar, and daal prices.</p>
+              <span class='cat-link' data-i18n='view_rates'>Check Today&#39;s Rates &#8594;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class='section'>
+      <div class='container'>
+        <div class='section-header'>
+          <div>
+            <h2 class='section-title' data-i18n='sec_quick_title'>Today&#39;s Market Highlights</h2>
+            <p class='section-desc' data-i18n='sec_quick_desc'>Quickly compare today&#39;s most-searched prices across Pakistan.</p>
+          </div>
+        </div>
+        <div class='panel'>
+          <div class='panel-toolbar'>
+            <div class='pill-group' role='tablist'>
+              <button class='pill-btn active' data-tab='gold' data-i18n='tab_gold' type='button'>Gold &amp; Silver</button>
+              <button class='pill-btn' data-tab='forex' data-i18n='tab_forex' type='button'>Currency</button>
+              <button class='pill-btn' data-tab='veg' data-i18n='tab_veg' type='button'>Sabzi &amp; Rashan</button>
+              <button class='pill-btn' data-tab='steel' data-i18n='tab_steel' type='button'>Sariya &amp; Cement</button>
+              <button class='pill-btn' data-tab='cars' data-i18n='tab_cars' type='button'>New Cars</button>
+            </div>
+            <a class='cat-link' data-i18n='view_rates' href='/p/gold-silver-rate-today-in-pakistan.html' id='snapshot-full-link'>Check Today&#39;s Rates &#8594;</a>
+          </div>
+          <div class='table-scroll'>
+            <div class='table-empty' data-i18n='loading' id='snapshot-body'>Loading today&#39;s rates...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </b:if>
+
+  <!-- BLOGGER MAIN SECTION (Renders Individual Pages / Posts Cleanly) -->
+  <main class='blogger-page-shell'>
+    <b:section class='main' id='main' maxwidgets='1' name='Main Content' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+        <b:includable id='main'>
+          <b:if cond='!data:view.isHomepage'>
+            <b:loop values='data:posts' var='post'>
+              <article class='blogger-post-card'>
+                <h1 class='blogger-post-title'><data:post.title/></h1>
+                <div class='blogger-post-body'><data:post.body/></div>
+              </article>
+            </b:loop>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </main>
+
+  <!-- Custom Multi-Column Footer -->
+  <footer class='site-footer'>
+    <div class='container'>
+      <div class='footer-grid'>
+        <div>
+          <div class='footer-brand'>
+            <img alt='DailyPakRates' height='34' src='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/logo.svg' style='border-radius:9px;' width='34'/> DailyPakRates
+          </div>
+          <p data-i18n='footer_about' style='margin:0; font-size:0.9rem; line-height:1.7;'>DailyPakRates brings you daily Gold, Silver, Currency, Sabzi Mandi, Rashan, Construction, Solar, Petrol, and Car prices across Pakistan — clear, fast, and free.</p>
+        </div>
+        <div class='footer-col'>
+          <h4 data-i18n='footer_markets'>Daily Rates</h4>
+          <ul class='footer-links'>
+            <li><a data-i18n='nav_gold' href='/p/gold-silver-rate-today-in-pakistan.html'>Gold &amp; Silver</a></li>
+            <li><a data-i18n='nav_currency' href='/p/dollar-currency-rate-today-in-pakistan.html'>Currency</a></li>
+            <li><a data-i18n='nav_sabzi' href='/p/sabzi-mandi-chicken-rashan-rate-today.html'>Sabzi &amp; Rashan</a></li>
+            <li><a data-i18n='nav_sariya' href='/p/sariya-cement-construction-solar-rate.html'>Construction &amp; Solar</a></li>
+            <li><a data-i18n='nav_cars' href='/p/petrol-diesel-new-car-prices-in-pakistan.html'>Cars &amp; Petrol</a></li>
+          </ul>
+        </div>
+        <div class='footer-col'>
+          <h4 data-i18n='footer_company'>Information</h4>
+          <ul class='footer-links'>
+            <li><a data-i18n='nav_home' href='/'>Home</a></li>
+            <li><a data-i18n='nav_about' href='/p/about-us.html'>About Us</a></li>
+            <li><a data-i18n='nav_contact' href='/p/contact-us.html'>Contact Us</a></li>
+            <li><a href='/p/privacy-policy.html'>Privacy Policy</a></li>
+            <li><a href='/p/disclaimer.html'>Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class='footer-col'>
+          <h4 data-i18n='footer_schedule'>Daily Timings (PKT)</h4>
+          <ul class='footer-links'>
+            <li data-i18n='footer_sched_1'>Sabzi &amp; Rashan: 9:00 AM</li>
+            <li data-i18n='footer_sched_2'>Sariya &amp; Solar: 12:00 PM</li>
+            <li data-i18n='footer_sched_3'>Gold &amp; Currency: 1:45 PM &amp; 5:30 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class='footer-bottom'>
+        <span data-i18n='footer_copy'>&#169; 2026 DailyPakRates. All rights reserved.</span>
+        <span data-i18n='footer_disclaimer'>Prices are indicative PKR market averages and may vary slightly by city and local shop.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button aria-label='Back to top' class='goto-top' id='dpr-goto-top' title='Back to top' type='button'>&#8593;</button>
+
+  <script>//<![CDATA[
+  (function () {
+    const CDN = "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main";
+    let lang = localStorage.getItem("dpr_lang") === "ur" ? "ur" : "en";
+    let theme = localStorage.getItem("dpr_theme") === "dark" ? "dark" : "light";
+    let all = {};
+    let activeTab = "gold";
+
+    const T = {
+      en: {
+        brand_sub: "Pakistan Daily Market Rates", live_badge: "TODAY'S RATES",
+        nav_home: "Home", nav_gold: "Gold & Silver", nav_currency: "Currency", nav_sabzi: "Sabzi & Rashan",
+        nav_sariya: "Construction", nav_cars: "Cars & Petrol", nav_about: "About", nav_contact: "Contact",
+        home_eyebrow: "Trusted Daily Market Prices Across Pakistan",
+        home_title: "Today's Live Market Rates in Pakistan",
+        home_subtitle: "Check daily Gold & Silver prices, USD & Riyal exchange rates, Sabzi Mandi, Fruits, Rashan, Sariya, Cement, Solar, Petrol, and New Car prices — all in one reliable place.",
+        cta_gold: "Gold & Silver Rates", cta_currency: "USD & Forex Rates", cta_sabzi: "Sabzi & Rashan",
+        kpi_gold: "24K Gold (Per Tola)", kpi_usd: "US Dollar (USD)", kpi_petrol: "Petrol (Super)", kpi_sariya: "Amreli Sariya (G60)",
+        per_tola: "Sarafa Bazar Rate", open_market: "Open Market Selling", per_liter: "Per Liter • Official", per_ton: "Per Metric Ton",
+        sec_categories_title: "Explore Daily Market Rates", sec_quick_title: "Today's Market Highlights",
+        tab_gold: "Gold & Silver", tab_forex: "Currency", tab_veg: "Sabzi & Rashan", tab_steel: "Sariya & Cement", tab_cars: "New Cars",
+        view_rates: "Check Today's Rates →", loading: "Loading today's rates..."
+      },
+      ur: {
+        brand_sub: "پاکستان کے روزانہ مارکیٹ ریٹس", live_badge: "آج کے ریٹس",
+        nav_home: "ہوم", nav_gold: "سونا اور چاندی", nav_currency: "کرنسی ریٹس", nav_sabzi: "سبزی اور راشن",
+        nav_sariya: "تعمیراتی سامان", nav_cars: "گاڑیاں اور پیٹرول", nav_about: "ہمارے بارے میں", nav_contact: "رابطہ کریں",
+        home_eyebrow: "پاکستان بھر کے مصدقہ روزانہ مارکیٹ ریٹس",
+        home_title: "پاکستان میں آج کے تازہ ترین مارکیٹ ریٹس",
+        home_subtitle: "آج کے سونے چاندی، ڈالر اور ریال، سبزی منڈی، پھل، راشن، سریا، سیمنٹ، سولر، پیٹرول اور نئی گاڑیوں کی تازہ ترین قیمتیں ایک ہی جگہ حاصل کریں۔",
+        cta_gold: "سونا اور چاندی ریٹس", cta_currency: "ڈالر اور کرنسی ریٹس", cta_sabzi: "سبزی اور راشن ریٹس",
+        kpi_gold: "24 قیراط سونا (فی تولہ)", kpi_usd: "امریکی ڈالر (USD)", kpi_petrol: "پیٹرول (سپر)", kpi_sariya: "امریلی سریا (گریڈ 60)",
+        per_tola: "صرافہ بازار ریٹ", open_market: "اوپن مارکیٹ فروخت", per_liter: "فی لیٹر • سرکاری ریٹ", per_ton: "فی میٹرک ٹن",
+        sec_categories_title: "آج کے تمام مارکیٹ ریٹس", sec_quick_title: "آج کی مارکیٹ کا فوری جائزہ",
+        tab_gold: "سونا اور چاندی", tab_forex: "کرنسی ریٹس", tab_veg: "سبزی اور راشن", tab_steel: "سریا اور سیمنٹ", tab_cars: "نئی گاڑیاں",
+        view_rates: "آج کے ریٹس دیکھیں ←", loading: "آج کے ریٹس لوڈ ہو رہے ہیں..."
+      }
+    };
+
+    function pkr(v, dec) {
+      const f = Number(v || 0).toLocaleString("en-PK", { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+      return lang === "ur" ? "روپے " + f : "Rs. " + f;
+    }
+
+    function applyTheme(t) {
+      theme = t === "dark" ? "dark" : "light";
+      localStorage.setItem("dpr_theme", theme);
+      document.documentElement.setAttribute("data-theme", theme);
+      const b = document.getElementById("theme-toggle-btn");
+      if (b) b.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function applyLang(l) {
+      lang = l === "ur" ? "ur" : "en";
+      localStorage.setItem("dpr_lang", lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        const k = el.getAttribute("data-i18n");
+        if (T[lang][k]) el.textContent = T[lang][k];
+      });
+      document.querySelectorAll(".lang-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      });
+      renderDynamic();
+    }
+
+    function renderDynamic() {
+      const c = all.categories || {};
+      const g = c.gold && c.gold.sections && c.gold.sections.gold_rates && c.gold.sections.gold_rates[0];
+      const u = c.currency && c.currency.sections && c.currency.sections.forex_rates && c.currency.sections.forex_rates[0];
+      const p = c.cars && c.cars.sections && c.cars.sections.fuel_prices && c.cars.sections.fuel_prices[0];
+      const s = c.sariya && c.sariya.sections && c.sariya.sections.sariya_brands && c.sariya.sections.sariya_brands[0];
+
+      const track = document.getElementById("dpr-ticker-track");
+      if (track && g) {
+        track.innerHTML = [
+          '<div class="ticker-item"><span>Gold 24K: <strong class="num">' + pkr(g.per_tola) + '</strong></span></div>',
+          u ? '<div class="ticker-item"><span>USD: <strong class="num">' + pkr(u.selling, 2) + '</strong></span></div>' : '',
+          p ? '<div class="ticker-item"><span>Petrol: <strong class="num">' + pkr(p.price, 2) + '</strong></span></div>' : '',
+          s ? '<div class="ticker-item"><span>Sariya: <strong class="num">' + pkr(s.price_per_ton) + '</strong></span></div>' : ''
+        ].join("");
+      }
+
+      if (document.getElementById("kpi-gold-val") && g) document.getElementById("kpi-gold-val").textContent = pkr(g.per_tola);
+      if (document.getElementById("kpi-usd-val") && u) document.getElementById("kpi-usd-val").textContent = pkr(u.selling, 2);
+      if (document.getElementById("kpi-petrol-val") && p) document.getElementById("kpi-petrol-val").textContent = pkr(p.price, 2);
+      if (document.getElementById("kpi-sariya-val") && s) document.getElementById("kpi-sariya-val").textContent = pkr(s.price_per_ton);
+
+      const body = document.getElementById("snapshot-body");
+      const link = document.getElementById("snapshot-full-link");
+      if (!body || !c.gold) return;
+
+      if (activeTab === "gold") {
+        link.href = "/p/gold-silver-rate-today-in-pakistan.html";
+        const rows = c.gold.sections.gold_rates || [];
+        body.innerHTML = '<table class="data-table"><thead><tr><th>Karat</th><th>Per Tola</th><th>Per 10g</th><th>Per Gram</th></tr></thead><tbody>' +
+          rows.map(function (r) { return '<tr><td class="item-primary">' + (lang === "ur" && r.urdu ? r.urdu : r.karat) + '</td><td class="price-highlight num">' + pkr(r.per_tola) + '</td><td class="num">' + pkr(r.per_10g) + '</td><td class="num">' + pkr(r.per_gram) + '</td></tr>'; }).join("") + '</tbody></table>';
+      } else if (activeTab === "forex") {
+        link.href = "/p/dollar-currency-rate-today-in-pakistan.html";
+        const rows = (c.currency.sections.forex_rates || []).slice(0, 6);
+        body.innerHTML = '<table class="data-table"><thead><tr><th>Currency</th><th>Buying</th><th>Selling</th><th>Interbank</th></tr></thead><tbody>' +
+          rows.map(function (r) { return '<tr><td class="item-primary">' + r.code + ' — ' + (lang === "ur" && r.urdu ? r.urdu : r.name) + '</td><td class="num">' + pkr(r.buying, 2) + '</td><td class="price-highlight num">' + pkr(r.selling, 2) + '</td><td class="num">' + pkr(r.interbank, 2) + '</td></tr>'; }).join("") + '</tbody></table>';
+      } else if (activeTab === "veg") {
+        link.href = "/p/sabzi-mandi-chicken-rashan-rate-today.html";
+        const rows = (c.sabzi.sections.vegetables || []).slice(0, 6);
+        body.innerHTML = '<table class="data-table"><thead><tr><th>Item</th><th>Unit</th><th>Min</th><th>Max</th><th>Average</th></tr></thead><tbody>' +
+          rows.map(function (r) { return '<tr><td class="item-primary">' + (lang === "ur" && r.urdu ? r.urdu : r.name) + '</td><td>' + r.unit + '</td><td class="num">' + pkr(r.min_price) + '</td><td class="num">' + pkr(r.max_price) + '</td><td class="price-highlight num">' + pkr(r.avg_price) + '</td></tr>'; }).join("") + '</tbody></table>';
+      } else if (activeTab === "steel") {
+        link.href = "/p/sariya-cement-construction-solar-rate.html";
+        const rows = c.sariya.sections.sariya_brands || [];
+        body.innerHTML = '<table class="data-table"><thead><tr><th>Brand</th><th>Grade</th><th>Per Ton</th><th>Per Kg</th></tr></thead><tbody>' +
+          rows.map(function (r) { return '<tr><td class="item-primary">' + r.brand + '</td><td>' + r.grade + '</td><td class="price-highlight num">' + pkr(r.price_per_ton) + '</td><td class="num">' + pkr(r.price_per_kg) + '</td></tr>'; }).join("") + '</tbody></table>';
+      } else {
+        link.href = "/p/petrol-diesel-new-car-prices-in-pakistan.html";
+        const rows = (c.cars.sections.new_cars || []).slice(0, 6);
+        body.innerHTML = '<table class="data-table"><thead><tr><th>Make</th><th>Model</th><th>Engine</th><th>Price</th></tr></thead><tbody>' +
+          rows.map(function (r) { return '<tr><td class="item-primary">' + r.make + '</td><td>' + r.model + '</td><td>' + r.engine + '</td><td class="price-highlight num">' + pkr(r.price) + '</td></tr>'; }).join("") + '</tbody></table>';
+      }
+    }
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", function () {
+      applyTheme(theme === "dark" ? "light" : "dark");
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+    });
+    document.getElementById("mobile-menu-btn").addEventListener("click", function () {
+      document.getElementById("main-nav").classList.toggle("open");
+    });
+    document.querySelectorAll("[data-tab]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-tab]").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        activeTab = b.getAttribute("data-tab");
+        renderDynamic();
+      });
+    });
+
+    const topBtn = document.getElementById("dpr-goto-top");
+    window.addEventListener("scroll", function () {
+      topBtn.classList.toggle("visible", window.scrollY > 260);
+    }, { passive: true });
+    topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+    applyTheme(theme);
+    applyLang(lang);
+
+    fetch(CDN + "/data/all_rates.json").then(function (r) { return r.json(); }).then(function (d) {
+      all = d;
+      renderDynamic();
+    });
+  })();
+  //]]></script>
+</body>
+</html>
