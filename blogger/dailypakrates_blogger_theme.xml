@@ -351,9 +351,9 @@
           [
             { href: R.gold, img: "gold-banner.jpg", tag: ur ? "صرافہ بازار" : "Sarafa Bazar", t: ur ? "سونا اور چاندی کے ریٹس" : "Gold & Silver (Sona & Chandi)", d: ur ? "24، 22، 21 اور 18 قیراط سونے اور چاندی کی قیمتیں مع زکوٰۃ کیلکولیٹر۔" : "Today's 24K, 22K, 21K, and 18K gold rates per Tola & 10 Grams along with Silver prices across Karachi, Lahore, and Islamabad." },
             { href: R.currency, img: "currency-banner.jpg", tag: ur ? "اوپن مارکیٹ اور انٹربینک" : "Open Market & Interbank", t: ur ? "کرنسی ریٹس (ڈالر، ریال، درہم)" : "Currency Exchange (USD, SAR, AED)", d: ur ? "امریکی ڈالر، سعودی ریال، درہم، پاؤنڈ اور یورو کے تازہ ریٹس اور کنورٹر۔" : "Daily buying & selling PKR exchange rates for US Dollar, Saudi Riyal, UAE Dirham, British Pound, Euro, and instant currency converter." },
-            { href: R.sabzi, img: "sabzi-banner.jpg", tag: ur ? "صبح 9:00 بجے" : "Morning 9:00 AM", t: ur ? "سبزی، پھل، مرغی اور راشن" : "Sabzi, Fruits, Poultry & Rashan", d: ur ? "تازہ سبزیاں، پھل، برائلر مرغی، انڈے، آٹا، چینی، گھی اور دالیں۔" : "Fresh vegetables, seasonal fruits, broiler chicken, farm eggs, flour (atta), sugar, cooking oil, rice, and pulses." },
-            { href: R.sariya, img: "sariya-banner.jpg", tag: ur ? "روزانہ 12:00 بجے" : "Daily 12:00 PM", t: ur ? "سریا، سیمنٹ، اینٹیں اور سولر" : "Sariya, Cement, Bricks & Solar", d: ur ? "گریڈ 60 سریا، سیمنٹ، اینٹیں، ریت، بجری، ٹائلز، پینٹ، کیبلز اور سولر پینلز۔" : "Grade 60 & 40 steel bars, 50 Kg cement bags, Awal bricks, sand, crush, tiles, paint, cables & solar panels with cost estimator." },
-            { href: R.cars, img: "cars-banner.jpg", tag: ur ? "سرکاری ریٹس" : "Official Rates", t: ur ? "پیٹرول، ڈیزل اور نئی گاڑیاں" : "Petrol, Diesel & New Car Prices", d: ur ? "پیٹرول اور ڈیزل ریٹس، سفر کا خرچ کیلکولیٹر اور نئی گاڑیوں کی ریٹ لسٹ۔" : "Official fuel prices per liter, trip fuel cost calculator, and latest Suzuki, Toyota, and Honda ex-factory car price lists." },
+            { href: R.sabzi, img: "sabzi-banner.jpg", tag: ur ? "صبح 9:00 بجے" : "Morning 9:00 AM", t: ur ? "سبزی، راشن اور غلہ منڈی" : "Sabzi, Rashan & Kissan Mandi", d: ur ? "تازہ سبزیاں، پھل، برائلر مرغی، انڈے، آٹا، چینی، دالیں، گندم، کپاس اور یوریا/ڈی اے پی کھاد۔" : "Fresh vegetables, fruits, broiler chicken, eggs, flour, sugar, pulses, plus Wheat, Cotton, Maize & Urea/DAP fertilizer rates." },
+            { href: R.sariya, img: "sariya-banner.jpg", tag: ur ? "روزانہ 12:00 بجے" : "Daily 12:00 PM", t: ur ? "سریا، سیمنٹ، سولر اور کوئلہ" : "Sariya, Cement, Solar & Coal", d: ur ? "گریڈ 60 سریا، سیمنٹ، اینٹیں، ریت، بجری، ٹائلز، پینٹ، کیبلز، سولر پینلز، کوئلہ اور کیمیکل۔" : "Grade 60 & 40 steel bars, cement bags, bricks, sand, crush, tiles, paint, cables, solar panels, plus Coal, Biomass & Chemicals." },
+            { href: R.cars, img: "cars-banner.jpg", tag: ur ? "سرکاری ریٹس" : "Official Rates", t: ur ? "پیٹرول، LPG، گاڑیاں اور بائیکس" : "Petrol, LPG, Cars & Motorbikes", d: ur ? "پیٹرول، ڈیزل اور LPG سلنڈر ریٹس، سفر کا خرچ کیلکولیٹر اور نئی گاڑیوں و موٹر سائیکلز کی قیمتیں۔" : "Official Petrol, Diesel & OGRA LPG cylinder rates, trip fuel calculator, plus Suzuki, Toyota, Honda & Yamaha cars and bikes." },
             { href: R.sabzi, img: "fruits-card.jpg", tag: ur ? "موسمی پھل" : "Seasonal Fruits", t: ur ? "پھل اور گھریلو ضروریات" : "Seasonal Fruits & Kitchen Essentials", d: ur ? "کینو، سیب، کیلا، امرود اور انار کی آج کی تازہ قیمتیں۔" : "Check daily vegetable, seasonal fruit, broiler chicken, farm eggs, flour, sugar, cooking oil, and daal prices across Pakistan." }
           ].map(function (x) {
             return '<a class="cat-card" href="' + x.href + '"><div class="cat-img-wrap"><img src="' + IMG + '/' + x.img + '" alt="' + x.t + '" loading="lazy" /><span class="cat-pill">' + x.tag + '</span></div><div class="cat-body"><h3>' + x.t + '</h3><p>' + x.d + '</p><span class="cat-link">' + T[lang].view_rates + '</span></div></a>';
@@ -714,14 +714,37 @@
               '<div class="card"><h3 style="margin:0 0 8px;">Advertising &amp; Partnerships</h3><p style="margin:0;color:var(--slate-600);font-size:0.9rem;">Steel dealers, builders, jewellers, and automotive brands can reach thousands of daily Pakistani buyers through DailyPakRates.</p></div>' +
             '</div>' +
             '<div class="card"><form id="b-cform" style="display:grid;gap:14px;">' +
-              '<div class="form-grid"><div class="field"><label>Your Name</label><input class="input" required="required" type="text" /></div><div class="field"><label>Email Address</label><input class="input" required="required" type="email" /></div></div>' +
-              '<div class="form-grid"><div class="field"><label>City (e.g. Lahore, Karachi, Islamabad)</label><input class="input" type="text" /></div><div class="field"><label>Subject</label><select class="select"><option value="rate">Report a Local Price</option><option value="category">Suggest a New Market Rate</option><option value="business">Advertising / Partnership</option><option value="other">General Inquiry</option></select></div></div>' +
-              '<div class="field"><label>Your Message or Local Rate Update</label><textarea class="input" required="required" rows="5"></textarea></div>' +
-              '<div><button class="btn btn-dark" type="submit">Send Message</button></div>' +
-              '<div class="toast" id="b-ctoast">Thank you! Your message has been received by the DailyPakRates market desk.</div>' +
+              '<div class="form-grid"><div class="field"><label>Your Name</label><input id="bc-name" class="input" required="required" type="text" /></div><div class="field"><label>Email Address</label><input id="bc-email" class="input" required="required" type="email" /></div></div>' +
+              '<div class="form-grid"><div class="field"><label>City (e.g. Lahore, Karachi, Islamabad)</label><input id="bc-city" class="input" type="text" /></div><div class="field"><label>Subject</label><select id="bc-topic" class="select"><option value="Report a Local Price">Report a Local Price</option><option value="Suggest a New Market Rate">Suggest a New Market Rate</option><option value="Advertising / Partnership">Advertising / Partnership</option><option value="General Inquiry">General Inquiry</option></select></div></div>' +
+              '<div class="field"><label>Your Message or Local Rate Update</label><textarea id="bc-msg" class="input" required="required" rows="5"></textarea></div>' +
+              '<div><button id="bc-btn" class="btn btn-dark" type="submit">Send Message</button></div>' +
+              '<div class="toast" id="b-ctoast">Thank you! Your message has been sent to the DailyPakRates market desk.</div>' +
             '</form></div>' +
           '</div></div></main>';
-        document.getElementById("b-cform").addEventListener("submit", function (e) { e.preventDefault(); document.getElementById("b-ctoast").classList.add("show"); this.reset(); });
+        document.getElementById("b-cform").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var form = this, btn = document.getElementById("bc-btn"), toast = document.getElementById("b-ctoast");
+          var name = document.getElementById("bc-name").value.trim();
+          var email = document.getElementById("bc-email").value.trim();
+          var city = document.getElementById("bc-city").value.trim();
+          var topic = document.getElementById("bc-topic").value;
+          var msg = document.getElementById("bc-msg").value.trim();
+          if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+          fetch("https://formsubmit.co/ajax/ahsanriaz.studio@gmail.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ name: name, email: email, city: city || "Not specified", subject: "DailyPakRates: " + topic, message: msg, _captcha: "false" })
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            toast.classList.add("show");
+            form.reset();
+          }).catch(function () {
+            window.location.href = "mailto:ahsanriaz.studio@gmail.com?subject=" + encodeURIComponent("DailyPakRates: " + topic) + "&body=" + encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nCity: " + city + "\n\n" + msg);
+            toast.classList.add("show");
+          }).finally(function () {
+            if (btn) { btn.disabled = false; btn.textContent = "Send Message"; }
+          });
+        });
       } else if (kind === "privacy") {
         root.innerHTML = heroHtml("hero-market.jpg", "Legal & User Privacy", "Privacy Policy", "How DailyPakRates handles cookies, language preferences, analytics, and third-party advertising.", true) +
           '<main class="section"><div class="container"><div class="card" style="display:grid;gap:18px;line-height:1.8;">' +
