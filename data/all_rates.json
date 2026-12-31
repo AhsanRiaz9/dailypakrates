@@ -7,7 +7,7 @@
       "category": "gold",
       "title": "Today Gold & Silver (Chandi) Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:25:17+05:00",
+      "last_updated": "2026-12-31T15:36:16+05:00",
       "source": "All Pakistan Gems and Jewellers Sarafa Association (APGJSA)",
       "sections": {
         "gold_rates": [
@@ -75,6 +75,7 @@
             "city": "Peshawar Sarafa Bazar",
             "urdu": "پشاور صرافہ بازار",
             "gold_24k_tola": 390500,
+            "gold_26k_tola": 368947,
             "gold_22k_tola": 357956,
             "silver_tola": 4604
           },
@@ -92,7 +93,7 @@
       "category": "currency",
       "title": "Today Currency Exchange Rates in Pakistan (PKR)",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:25:18+05:00",
+      "last_updated": "2026-12-31T15:36:16+05:00",
       "source": "Forex Association of Pakistan (Open Market) & State Bank of Pakistan (Interbank)",
       "sections": {
         "forex_rates": [
@@ -175,7 +176,7 @@
       "category": "sabzi",
       "title": "Today Sabzi Mandi, Fruit & Chicken Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:25:37+05:00",
+      "last_updated": "2026-12-31T15:37:01+05:00",
       "city": "Lahore / Major Cities",
       "source": "Punjab Sahulat Bazaars Authority (PSBA) & Market Committee Lahore",
       "sections": {
@@ -467,7 +468,7 @@
       "category": "sariya",
       "title": "Today Construction, Sariya, Cement & Solar Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:25:59+05:00",
+      "last_updated": "2026-12-31T15:37:20+05:00",
       "source": "Pakistan Bureau of Statistics (PBS), Steel Mills & Solar Market Dealers",
       "sections": {
         "sariya_brands": [
@@ -852,7 +853,7 @@
       "category": "cars",
       "title": "Today Petrol, Diesel & New Car Prices in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:26:17+05:00",
+      "last_updated": "2026-12-31T15:37:38+05:00",
       "source": "OGRA / PSO Official Rates & Ex-Factory Automaker Price Lists",
       "sections": {
         "fuel_prices": [
@@ -866,7 +867,7 @@
             "name": "High-Speed Diesel (HSD)",
             "unit": "Per Liter",
             "price": 311.0,
-            "change": -2.0
+            "change": 0.0
           },
           {
             "name": "Kerosene Oil (SKO)",

@@ -2,7 +2,7 @@
   "category": "cars",
   "title": "Today Petrol, Diesel & New Car Prices in Pakistan",
   "currency": "PKR",
-  "last_updated": "2026-12-31T15:26:17+05:00",
+  "last_updated": "2026-12-31T15:37:38+05:00",
   "source": "OGRA / PSO Official Rates & Ex-Factory Automaker Price Lists",
   "sections": {
     "fuel_prices": [
@@ -16,7 +16,7 @@
         "name": "High-Speed Diesel (HSD)",
         "unit": "Per Liter",
         "price": 311.0,
-        "change": -2.0
+        "change": 0.0
       },
       {
         "name": "Kerosene Oil (SKO)",
