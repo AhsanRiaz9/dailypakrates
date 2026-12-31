@@ -255,7 +255,37 @@ def update_currency_free() -> bool:
     }
     save_json_atomic(path, payload)
     logger.info("[currency] Updated %d currencies via free Forex API (0 Gemini quota used).", len(updated_rows))
+    log_category_summary("currency", payload["sections"])
     return True
+
+
+def log_category_summary(category: str, sections: dict[str, Any]) -> None:
+    """Print a clean, readable summary of the latest updated PKR prices."""
+    logger.info("--- [%s] LATEST UPDATED RATES ---", category.upper())
+    if category == "gold":
+        for g in sections.get("gold_rates", []):
+            logger.info("  %s: Rs. %s / Tola | Rs. %s / 10g", g.get("karat"), f"{g.get('per_tola', 0):,}", f"{g.get('per_10g', 0):,}")
+        for s in sections.get("silver_rates", []):
+            logger.info("  %s: Rs. %s / Tola", s.get("name"), f"{s.get('per_tola', 0):,}")
+    elif category == "currency":
+        for c in sections.get("forex_rates", []):
+            logger.info("  %s (%s): Buying Rs. %.2f | Selling Rs. %.2f | Interbank Rs. %.2f", c.get("code"), c.get("name"), c.get("buying", 0), c.get("selling", 0), c.get("interbank", 0))
+    elif category == "sabzi":
+        for sec_name, rows in sections.items():
+            preview = ", ".join(f"{r.get('name')}: Rs. {r.get('avg_price')}" for r in rows[:5])
+            logger.info("  [%s] (%d items): %s", sec_name, len(rows), preview)
+    elif category == "sariya":
+        for r in sections.get("sariya_brands", [])[:4]:
+            logger.info("  [Sariya] %s: Rs. %s/Ton (Rs. %s/Kg)", r.get("brand"), f"{r.get('price_per_ton', 0):,}", r.get("price_per_kg"))
+        for r in sections.get("cement_brands", [])[:4]:
+            logger.info("  [Cement] %s: Rs. %s/Bag", r.get("brand"), f"{r.get('price', 0):,}")
+        for r in sections.get("solar_energy", [])[:3]:
+            logger.info("  [Solar]  %s: Rs. %s", r.get("material"), f"{r.get('price', 0):,}")
+    elif category == "cars":
+        for f in sections.get("fuel_prices", []):
+            logger.info("  [Fuel] %s: Rs. %.2f (%s)", f.get("name"), f.get("price", 0), f.get("unit"))
+        for c in sections.get("new_cars", [])[:5]:
+            logger.info("  [Car]  %s %s: Rs. %s", c.get("make"), c.get("model"), f"{c.get('price', 0):,}")
 
 
 # ---------------------------------------------------------------------------
@@ -426,6 +456,7 @@ def update_category(client: genai.Client | None, category: str) -> bool:
     }
     save_json_atomic(path, final_payload)
     logger.info("[%s] Saved %s successfully.", category, path.name)
+    log_category_summary(category, merged_sections)
     return True
 
 
