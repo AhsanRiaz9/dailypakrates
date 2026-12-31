@@ -1,20 +1,101 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' dir='ltr' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
-  <meta charset='UTF-8'/>
   <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
-  <title><data:view.title.escaped/></title>
+  <title><data:blog.pageTitle/></title>
   <b:include data='blog' name='all-head-content'/>
   <link href='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/logo.svg' rel='icon' type='image/svg+xml'/>
   <link href='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/css/style.css' rel='stylesheet'/>
   <b:skin><![CDATA[
-    /* Blogger Custom Theme Wrapper — Main styles loaded from DailyPakRates CDN */
+    /* DailyPakRates Custom Blogger Theme */
+    .navbar, #navbar-iframe { display: none !important; height: 0 !important; visibility: hidden !important; }
+    #main .widget:not(#Blog1) { display: none !important; }
     .blogger-page-shell { max-width: 1200px; margin: 28px auto 48px; padding: 0 20px; }
     .blogger-post-card { background: var(--bg-card, #ffffff); border: 1px solid var(--border, #e2e8f0); border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow-sm); }
     .blogger-post-title { margin: 0 0 16px; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: var(--slate-900); }
     .blogger-post-body { color: var(--slate-700); line-height: 1.8; }
     .blogger-post-body a { color: var(--emerald-700); font-weight: 600; }
+    .footer-bottom { padding-bottom: 48px !important; }
+
+    /* Dark Mode support inside embedded Blogger market widgets */
+    html[data-theme="dark"] .dpr-g-wrap,
+    html[data-theme="dark"] .dpr-fx-wrap,
+    html[data-theme="dark"] .dpr-wrap,
+    html[data-theme="dark"] .dpr-s-wrap,
+    html[data-theme="dark"] .dpr-c-wrap,
+    html[data-theme="dark"] .dpr-g-calc,
+    html[data-theme="dark"] .dpr-c-controls {
+      background: #121c24 !important;
+      border-color: #22303c !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .dpr-g-cards,
+    html[data-theme="dark"] .dpr-fx-calc,
+    html[data-theme="dark"] .dpr-controls,
+    html[data-theme="dark"] .dpr-s-controls,
+    html[data-theme="dark"] .dpr-c-fuel-grid,
+    html[data-theme="dark"] .dpr-g-foot,
+    html[data-theme="dark"] .dpr-fx-foot,
+    html[data-theme="dark"] .dpr-footer,
+    html[data-theme="dark"] .dpr-s-footer,
+    html[data-theme="dark"] .dpr-c-footer {
+      background: #152029 !important;
+      border-color: #22303c !important;
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] .dpr-g-card,
+    html[data-theme="dark"] .dpr-s-card,
+    html[data-theme="dark"] .dpr-c-card,
+    html[data-theme="dark"] .dpr-c-fuel-card {
+      background: #0f171e !important;
+      border-color: #22303c !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .dpr-g-tbl th,
+    html[data-theme="dark"] .dpr-fx-tbl th,
+    html[data-theme="dark"] .dpr-table th,
+    html[data-theme="dark"] .dpr-s-table th {
+      background: #16222c !important;
+      color: #cbd5e1 !important;
+      border-color: #22303c !important;
+    }
+    html[data-theme="dark"] .dpr-g-tbl td,
+    html[data-theme="dark"] .dpr-fx-tbl td,
+    html[data-theme="dark"] .dpr-table td,
+    html[data-theme="dark"] .dpr-s-table td {
+      border-color: #1e2c38 !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .dpr-g-cprice,
+    html[data-theme="dark"] .dpr-g-price,
+    html[data-theme="dark"] .dpr-fx-price,
+    html[data-theme="dark"] .dpr-price,
+    html[data-theme="dark"] .dpr-s-price,
+    html[data-theme="dark"] .dpr-s-cprice,
+    html[data-theme="dark"] .dpr-c-fuel-price,
+    html[data-theme="dark"] .dpr-c-cprice {
+      color: #34d399 !important;
+    }
+    html[data-theme="dark"] .dpr-g-field input,
+    html[data-theme="dark"] .dpr-g-field select,
+    html[data-theme="dark"] .dpr-fx-field input,
+    html[data-theme="dark"] .dpr-fx-field select,
+    html[data-theme="dark"] .dpr-search,
+    html[data-theme="dark"] .dpr-s-search,
+    html[data-theme="dark"] .dpr-c-search,
+    html[data-theme="dark"] .dpr-tab,
+    html[data-theme="dark"] .dpr-s-tab {
+      background: #0b1116 !important;
+      border-color: #2a3a47 !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .dpr-tab.active,
+    html[data-theme="dark"] .dpr-s-tab.active {
+      background: #059669 !important;
+      border-color: #059669 !important;
+      color: #022c22 !important;
+    }
     @media (max-width: 640px) { .blogger-post-card { padding: 18px 14px; } }
   ]]></b:skin>
 </head>
@@ -63,7 +144,7 @@
   </header>
 
   <!-- HOMEPAGE VIEW: Full Custom DailyPakRates Dashboard -->
-  <b:if cond='data:view.isHomepage'>
+  <b:if cond='data:blog.url == data:blog.homepageUrl'>
     <section class='hero' style='background-image: url(https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/hero-market.jpg);'>
       <div class='container'>
         <div class='hero-content'>
@@ -73,7 +154,7 @@
           </div>
           <h1 class='hero-title' data-i18n='home_title'>Today&#39;s Live Market Rates in Pakistan</h1>
           <p class='hero-subtitle' data-i18n='home_subtitle'>
-            Check daily Gold &amp; Silver prices, USD &amp; Riyal exchange rates, Sabzi Mandi, Fruits, Rashan, Sariya, Cement, Solar, Petrol, and New Car prices — all in one reliable place.
+            Check daily Gold &amp; Silver prices, USD &amp; Riyal exchange rates, Sabzi Mandi, Fruits, Rashan, Sariya, Cement, Solar, Petrol, and New Car prices &#8212; all in one reliable place.
           </p>
           <div class='hero-cta-row'>
             <a class='btn btn-primary' data-i18n='cta_gold' href='/p/gold-silver-rate-today-in-pakistan.html'>Gold &amp; Silver Rates</a>
@@ -100,7 +181,7 @@
           <a class='kpi-card' href='/p/petrol-diesel-new-car-prices-in-pakistan.html'>
             <div class='kpi-label' data-i18n='kpi_petrol'>Petrol (Super)</div>
             <div class='kpi-value num' id='kpi-petrol-val'>--</div>
-            <div class='kpi-meta' data-i18n='per_liter'>Per Liter • Official</div>
+            <div class='kpi-meta' data-i18n='per_liter'>Per Liter &#8226; Official</div>
           </a>
           <a class='kpi-card' href='/p/sariya-cement-construction-solar-rate.html'>
             <div class='kpi-label' data-i18n='kpi_sariya'>Amreli Sariya (G60)</div>
@@ -223,12 +304,12 @@
     </section>
   </b:if>
 
-  <!-- BLOGGER MAIN SECTION (Renders Individual Pages / Posts Cleanly) -->
+  <!-- BLOGGER MAIN SECTION -->
   <main class='blogger-page-shell'>
-    <b:section class='main' id='main' maxwidgets='1' name='Main Content' showaddelement='no'>
-      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+    <b:section class='main' id='main' showaddelement='yes'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'>
         <b:includable id='main'>
-          <b:if cond='!data:view.isHomepage'>
+          <b:if cond='data:blog.url != data:blog.homepageUrl'>
             <b:loop values='data:posts' var='post'>
               <article class='blogger-post-card'>
                 <h1 class='blogger-post-title'><data:post.title/></h1>
@@ -249,7 +330,7 @@
           <div class='footer-brand'>
             <img alt='DailyPakRates' height='34' src='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/logo.svg' style='border-radius:9px;' width='34'/> DailyPakRates
           </div>
-          <p data-i18n='footer_about' style='margin:0; font-size:0.9rem; line-height:1.7;'>DailyPakRates brings you daily Gold, Silver, Currency, Sabzi Mandi, Rashan, Construction, Solar, Petrol, and Car prices across Pakistan — clear, fast, and free.</p>
+          <p data-i18n='footer_about' style='margin:0; font-size:0.9rem; line-height:1.7;'>DailyPakRates brings you daily Gold, Silver, Currency, Sabzi Mandi, Rashan, Construction, Solar, Petrol, and Car prices across Pakistan &#8212; clear, fast, and free.</p>
         </div>
         <div class='footer-col'>
           <h4 data-i18n='footer_markets'>Daily Rates</h4>
