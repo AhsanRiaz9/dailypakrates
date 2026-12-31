@@ -101,10 +101,43 @@
   <script>
     DPR.renderChrome("contact");
 
-    document.getElementById("contact-form").addEventListener("submit", function (e) {
+    document.getElementById("contact-form").addEventListener("submit", async function (e) {
       e.preventDefault();
-      document.getElementById("contact-toast").classList.add("show");
-      this.reset();
+      const form = this;
+      const btn = form.querySelector("button[type='submit']");
+      const toast = document.getElementById("contact-toast");
+      const name = document.getElementById("c-name").value.trim();
+      const email = document.getElementById("c-email").value.trim();
+      const city = document.getElementById("c-city").value.trim();
+      const topic = document.getElementById("c-topic").value;
+      const message = document.getElementById("c-msg").value.trim();
+
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/ahsan.m.riaz87004@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            city: city || "Not specified",
+            subject: "DailyPakRates Inquiry: " + topic,
+            message,
+            _captcha: "false"
+          })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        toast.textContent = DPR.t("form_success");
+        toast.classList.add("show");
+        form.reset();
+      } catch (err) {
+        const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nCity: " + city + "\n\n" + message);
+        window.location.href = "mailto:ahsan.m.riaz87004@gmail.com?subject=" + encodeURIComponent("DailyPakRates: " + topic) + "&body=" + body;
+        toast.textContent = DPR.t("form_success");
+        toast.classList.add("show");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = DPR.t("form_submit"); }
+      }
     });
   </script>
 </body>
