@@ -1,89 +1,89 @@
 {
   "site": "DailyPakRates",
   "currency": "PKR",
-  "last_updated": "2026-12-31T15:20:37+05:00",
+  "last_updated": "2026-12-31T15:31:32+05:00",
   "categories": {
     "gold": {
       "category": "gold",
       "title": "Today Gold & Silver (Chandi) Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:20:37+05:00",
+      "last_updated": "2026-12-31T15:25:17+05:00",
       "source": "All Pakistan Gems and Jewellers Sarafa Association (APGJSA)",
       "sections": {
         "gold_rates": [
           {
             "karat": "24K Gold (Pure)",
             "urdu": "24 قیراط خالص سونا",
-            "per_tola": 391000,
-            "per_10g": 335219,
-            "per_gram": 33522
+            "per_tola": 390500,
+            "per_10g": 334791,
+            "per_gram": 33479
           },
           {
             "karat": "22K Gold",
             "urdu": "22 قیراط سونا",
-            "per_tola": 358414,
-            "per_10g": 307282,
-            "per_gram": 30728
+            "per_tola": 357956,
+            "per_10g": 306890,
+            "per_gram": 30689
           },
           {
             "karat": "21K Gold",
             "urdu": "21 قیراط سونا",
-            "per_tola": 342125,
-            "per_10g": 293317,
-            "per_gram": 29332
+            "per_tola": 341688,
+            "per_10g": 292942,
+            "per_gram": 29294
           },
           {
             "karat": "18K Gold",
             "urdu": "18 قیراط سونا",
-            "per_tola": 293250,
-            "per_10g": 251415,
-            "per_gram": 25141
+            "per_tola": 292875,
+            "per_10g": 251093,
+            "per_gram": 25109
           }
         ],
         "silver_rates": [
           {
             "name": "Silver (Chandi) 24K",
             "urdu": "خالص چاندی",
-            "per_tola": 6774,
-            "per_10g": 5808,
-            "per_gram": 581
+            "per_tola": 4604,
+            "per_10g": 3947,
+            "per_gram": 395
           }
         ],
         "city_rates": [
           {
             "city": "Karachi Sarafa Bazar",
             "urdu": "کراچی صرافہ بازار",
-            "gold_24k_tola": 391000,
-            "gold_22k_tola": 358414,
-            "silver_tola": 6774
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
+            "silver_tola": 4604
           },
           {
             "city": "Lahore Sarafa Bazar",
             "urdu": "لاہور صرافہ بازار",
-            "gold_24k_tola": 391000,
-            "gold_22k_tola": 358414,
-            "silver_tola": 6774
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
+            "silver_tola": 4604
           },
           {
             "city": "Islamabad / Rawalpindi",
             "urdu": "اسلام آباد / راولپنڈی",
-            "gold_24k_tola": 391000,
-            "gold_22k_tola": 358414,
-            "silver_tola": 6774
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
+            "silver_tola": 4604
           },
           {
             "city": "Peshawar Sarafa Bazar",
             "urdu": "پشاور صرافہ بازار",
-            "gold_24k_tola": 391000,
-            "gold_22k_tola": 358414,
-            "silver_tola": 6774
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
+            "silver_tola": 4604
           },
           {
             "city": "Quetta Sarafa Bazar",
             "urdu": "کوئٹہ صرافہ بازار",
-            "gold_24k_tola": 391000,
-            "gold_22k_tola": 358414,
-            "silver_tola": 6774
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
+            "silver_tola": 4604
           }
         ]
       }
@@ -92,7 +92,7 @@
       "category": "currency",
       "title": "Today Currency Exchange Rates in Pakistan (PKR)",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:20:17+05:00",
+      "last_updated": "2026-12-31T15:25:18+05:00",
       "source": "Forex Association of Pakistan (Open Market) & State Bank of Pakistan (Interbank)",
       "sections": {
         "forex_rates": [
@@ -175,7 +175,7 @@
       "category": "sabzi",
       "title": "Today Sabzi Mandi, Fruit & Chicken Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:15:49+05:00",
+      "last_updated": "2026-12-31T15:25:37+05:00",
       "city": "Lahore / Major Cities",
       "source": "Punjab Sahulat Bazaars Authority (PSBA) & Market Committee Lahore",
       "sections": {
@@ -308,17 +308,17 @@
             "name": "Live Broiler Chicken (Wholesale)",
             "urdu": "زندہ برائلر تھوک",
             "unit": "1 Kg",
-            "min_price": 325,
+            "min_price": 330,
             "max_price": 340,
-            "avg_price": 333
+            "avg_price": 335
           },
           {
             "name": "Live Broiler Chicken (Retail)",
             "urdu": "زندہ برائلر پرچون",
             "unit": "1 Kg",
             "min_price": 330,
-            "max_price": 345,
-            "avg_price": 338
+            "max_price": 340,
+            "avg_price": 335
           },
           {
             "name": "Chicken Meat (Gosht)",
@@ -332,9 +332,9 @@
             "name": "Farm Eggs (Anday)",
             "urdu": "فارمی انڈے",
             "unit": "1 Dozen",
-            "min_price": 325,
-            "max_price": 345,
-            "avg_price": 335
+            "min_price": 274,
+            "max_price": 274,
+            "avg_price": 274
           }
         ],
         "grocery_rashan": [
@@ -401,7 +401,7 @@
       "category": "sariya",
       "title": "Today Construction, Sariya, Cement & Solar Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:16:11+05:00",
+      "last_updated": "2026-12-31T15:25:59+05:00",
       "source": "Pakistan Bureau of Statistics (PBS), Steel Mills & Solar Market Dealers",
       "sections": {
         "sariya_brands": [
@@ -655,7 +655,7 @@
             "material": "Longi Hi-MO X7 (585W N-Type Bifacial)",
             "urdu": "لونجی سولر پینل (585 واٹ)",
             "category": "Solar Panel",
-            "unit": "Rs. 41.24 / Watt (585W)",
+            "unit": "Rs. 41.25 / Watt (585W)",
             "price": 24131
           },
           {
@@ -714,7 +714,7 @@
       "category": "cars",
       "title": "Today Petrol, Diesel & New Car Prices in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:16:26+05:00",
+      "last_updated": "2026-12-31T15:26:17+05:00",
       "source": "OGRA / PSO Official Rates & Ex-Factory Automaker Price Lists",
       "sections": {
         "fuel_prices": [
@@ -722,25 +722,25 @@
             "name": "Petrol (Super)",
             "unit": "Per Liter",
             "price": 306.0,
-            "change": "1.00"
+            "change": 0.0
           },
           {
             "name": "High-Speed Diesel (HSD)",
             "unit": "Per Liter",
-            "price": 313.0,
-            "change": "-1.00"
+            "price": 311.0,
+            "change": -2.0
           },
           {
             "name": "Kerosene Oil (SKO)",
             "unit": "Per Liter",
             "price": 229.16,
-            "change": "0.00"
+            "change": 0.0
           },
           {
             "name": "Light Diesel Oil (LDO)",
             "unit": "Per Liter",
             "price": 183.55,
-            "change": "0.00"
+            "change": 0.0
           }
         ],
         "new_cars": [

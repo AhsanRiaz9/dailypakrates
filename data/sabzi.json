@@ -2,7 +2,7 @@
   "category": "sabzi",
   "title": "Today Sabzi Mandi, Fruit & Chicken Rates in Pakistan",
   "currency": "PKR",
-  "last_updated": "2026-12-31T15:15:49+05:00",
+  "last_updated": "2026-12-31T15:25:37+05:00",
   "city": "Lahore / Major Cities",
   "source": "Punjab Sahulat Bazaars Authority (PSBA) & Market Committee Lahore",
   "sections": {
@@ -135,17 +135,17 @@
         "name": "Live Broiler Chicken (Wholesale)",
         "urdu": "زندہ برائلر تھوک",
         "unit": "1 Kg",
-        "min_price": 325,
+        "min_price": 330,
         "max_price": 340,
-        "avg_price": 333
+        "avg_price": 335
       },
       {
         "name": "Live Broiler Chicken (Retail)",
         "urdu": "زندہ برائلر پرچون",
         "unit": "1 Kg",
         "min_price": 330,
-        "max_price": 345,
-        "avg_price": 338
+        "max_price": 340,
+        "avg_price": 335
       },
       {
         "name": "Chicken Meat (Gosht)",
@@ -159,9 +159,9 @@
         "name": "Farm Eggs (Anday)",
         "urdu": "فارمی انڈے",
         "unit": "1 Dozen",
-        "min_price": 325,
-        "max_price": 345,
-        "avg_price": 335
+        "min_price": 274,
+        "max_price": 274,
+        "avg_price": 274
       }
     ],
     "grocery_rashan": [

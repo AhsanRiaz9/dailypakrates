@@ -140,8 +140,9 @@ Your job is to extract and update commodity, construction, produce, fuel, and au
 STRICT RULES:
 1. OUTPUT FORMAT: Return ONLY raw, valid RFC 8259 JSON. Do not include markdown code fences (```json), explanations, greetings, or trailing text.
 2. SCHEMA PRESERVATION: Keep the exact JSON structure, keys, data types, and Urdu translations provided in the user's input template. Only update numerical values clearly found in the scraped text. If an item's price is not present in the scraped text, keep its existing template value unchanged.
-3. SOURCE PRIORITY: Sources are tagged [PRIORITY 1] (most authoritative/official) through [PRIORITY 5] (mirror). Whenever two sources report different prices for the same item, ALWAYS trust the higher-priority (lower number) source.
-4. ACCURACY & MATH: Ensure `per_10g` = `round((per_tola / 11.664) * 10)` and `per_gram` = `round(per_tola / 11.664)` for gold and silver. Never output zero, negative, or fabricated numbers."""
+3. SOURCE PRIORITY: Sources are tagged [PRIORITY 1] (most authoritative/official) through [PRIORITY 10] (mirror). Whenever two sources report different prices for the same item, ALWAYS trust the higher-priority (lower number) source.
+4. ACCURACY & MATH: Ensure `per_10g` = `round((per_tola / 11.664) * 10)` and `per_gram` = `round(per_tola / 11.664)` for gold and silver. Never output zero, negative, or fabricated numbers.
+5. NO CATEGORY CONFUSION: NEVER put High-Octane (HOBC) price into Petrol (Super), NEVER swap Petrol (Super) with High-Speed Diesel (HSD), and NEVER confuse international silver/10g rates with APGJSA Silver per Tola. Keep fuel `change` as a numeric float (e.g., 0.0, 1.0, -2.0)."""
 
 PRICE_BOUNDS: dict[str, tuple[float, float]] = {
     "gold_tola": (100_000, 1_500_000),
@@ -361,20 +362,40 @@ def log_category_summary(category: str, sections: dict[str, Any]) -> None:
 # ---------------------------------------------------------------------------
 
 
-def validate_gold(sections: dict[str, Any]) -> dict[str, Any]:
+def within_spike(new_val: float, old_val: float | None, max_pct: float = 0.20) -> bool:
+    """Reject sudden single-run scraping outliers (e.g. HOBC confused with Petrol, or wrong silver unit)."""
+    if not isinstance(old_val, (int, float)) or old_val <= 0:
+        return True
+    return abs(new_val - old_val) / old_val <= max_pct
+
+
+def validate_gold(sections: dict[str, Any], existing_sections: dict[str, Any] | None = None) -> dict[str, Any]:
+    prev_gold = {i.get("karat"): i for i in (existing_sections or {}).get("gold_rates", [])}
+    prev_silver = {i.get("name"): i for i in (existing_sections or {}).get("silver_rates", [])}
+
     valid_gold = []
     for item in sections.get("gold_rates", []):
         tola = item.get("per_tola")
-        if in_bounds(tola, "gold_tola"):
+        old_item = prev_gold.get(item.get("karat"))
+        old_tola = old_item.get("per_tola") if old_item else None
+        if in_bounds(tola, "gold_tola") and within_spike(float(tola), old_tola, max_pct=0.15):
             t = round(tola)
             valid_gold.append({**item, "per_tola": t, "per_10g": round((t / 11.664) * 10), "per_gram": round(t / 11.664)})
+        elif old_item:
+            logger.warning("[gold] Spike/outlier rejected for %s (%s vs prev %s); keeping previous.", item.get("karat"), tola, old_tola)
+            valid_gold.append(old_item)
 
     valid_silver = []
     for item in sections.get("silver_rates", []):
         tola = item.get("per_tola")
-        if in_bounds(tola, "silver_tola"):
+        old_item = prev_silver.get(item.get("name"))
+        old_tola = old_item.get("per_tola") if old_item else None
+        if in_bounds(tola, "silver_tola") and within_spike(float(tola), old_tola, max_pct=0.20):
             t = round(tola)
             valid_silver.append({**item, "per_tola": t, "per_10g": round((t / 11.664) * 10), "per_gram": round(t / 11.664)})
+        elif old_item:
+            logger.warning("[gold] Spike/outlier rejected for %s (%s vs prev %s); keeping previous.", item.get("name"), tola, old_tola)
+            valid_silver.append(old_item)
 
     valid_cities = []
     g24_nat = valid_gold[0]["per_tola"] if valid_gold else None
@@ -390,7 +411,7 @@ def validate_gold(sections: dict[str, Any]) -> dict[str, Any]:
     return {"gold_rates": valid_gold, "silver_rates": valid_silver, "city_rates": valid_cities}
 
 
-def validate_sabzi(sections: dict[str, Any]) -> dict[str, Any]:
+def validate_sabzi(sections: dict[str, Any], existing_sections: dict[str, Any] | None = None) -> dict[str, Any]:
     out: dict[str, list[dict[str, Any]]] = {}
     for sec in ("vegetables", "fruits", "chicken_eggs", "grocery_rashan"):
         valid = []
@@ -407,7 +428,7 @@ def validate_sabzi(sections: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def validate_sariya(sections: dict[str, Any]) -> dict[str, Any]:
+def validate_sariya(sections: dict[str, Any], existing_sections: dict[str, Any] | None = None) -> dict[str, Any]:
     valid_sariya = []
     for item in sections.get("sariya_brands", []):
         ton, kg = item.get("price_per_ton"), item.get("price_per_kg")
@@ -416,7 +437,8 @@ def validate_sariya(sections: dict[str, Any]) -> dict[str, Any]:
         elif in_bounds(kg, "sariya_per_kg") and not in_bounds(ton, "sariya_per_ton"):
             ton = round(kg * 1000)
         if in_bounds(ton, "sariya_per_ton") and in_bounds(kg, "sariya_per_kg"):
-            valid_sariya.append({**item, "price_per_ton": round(ton), "price_per_kg": round(kg)})
+            kg_clean = round(kg)
+            valid_sariya.append({**item, "price_per_ton": kg_clean * 1000, "price_per_kg": kg_clean})
 
     return {
         "sariya_brands": valid_sariya,
@@ -427,11 +449,39 @@ def validate_sariya(sections: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def validate_cars(sections: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "fuel_prices": [{**i, "price": round(float(i["price"]), 2), "change": str(i.get("change", "0.00"))} for i in sections.get("fuel_prices", []) if in_bounds(i.get("price"), "fuel")],
-        "new_cars": [{**i, "price": round(i["price"])} for i in sections.get("new_cars", []) if in_bounds(i.get("price"), "new_cars")],
-    }
+def validate_cars(sections: dict[str, Any], existing_sections: dict[str, Any] | None = None) -> dict[str, Any]:
+    prev_fuel = {i.get("name"): i for i in (existing_sections or {}).get("fuel_prices", [])}
+    prev_cars = {(i.get("make"), i.get("model")): i for i in (existing_sections or {}).get("new_cars", [])}
+
+    valid_fuels = []
+    for item in sections.get("fuel_prices", []):
+        price = item.get("price")
+        old_item = prev_fuel.get(item.get("name"))
+        old_price = old_item.get("price") if old_item else None
+        if in_bounds(price, "fuel") and within_spike(float(price), old_price, max_pct=0.15):
+            new_p = round(float(price), 2)
+            raw_chg = item.get("change", 0.0)
+            try:
+                chg = round(float(raw_chg), 2)
+            except (TypeError, ValueError):
+                chg = round(new_p - float(old_price), 2) if old_price else 0.0
+            valid_fuels.append({**item, "price": new_p, "change": chg})
+        elif old_item:
+            logger.warning("[cars] Fuel spike/outlier rejected for %s (%s vs prev %s); keeping previous.", item.get("name"), price, old_price)
+            valid_fuels.append(old_item)
+
+    valid_cars = []
+    for item in sections.get("new_cars", []):
+        price = item.get("price")
+        old_item = prev_cars.get((item.get("make"), item.get("model")))
+        old_price = old_item.get("price") if old_item else None
+        if in_bounds(price, "new_cars") and within_spike(float(price), old_price, max_pct=0.20):
+            valid_cars.append({**item, "price": round(price)})
+        elif old_item:
+            logger.warning("[cars] Car spike/outlier rejected for %s %s (%s vs prev %s); keeping previous.", item.get("make"), item.get("model"), price, old_price)
+            valid_cars.append(old_item)
+
+    return {"fuel_prices": valid_fuels, "new_cars": valid_cars}
 
 
 VALIDATORS = {
@@ -503,7 +553,7 @@ def update_category(client: genai.Client | None, category: str) -> dict[str, Any
         logger.warning("[%s] Gemini extraction failed; preserving previous rates.", category)
         return {"category": category, "status": "PRESERVED", "items": prev_total, "sources": src_summary, "method": "Zero-Overwrite"}
 
-    validated = VALIDATORS[category](updated_obj["sections"])
+    validated = VALIDATORS[category](updated_obj["sections"], existing_sections)
     merged_sections: dict[str, Any] = dict(existing_sections)
     updated_any = False
     for sec_key, new_items in validated.items():
