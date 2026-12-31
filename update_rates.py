@@ -70,18 +70,20 @@ SOURCES: dict[str, list[dict[str, str]]] = {
         {"name": "Gold.pk Today Rate", "url": "https://gold.pk/"},
     ],
     "sabzi": [
-        {"name": "Hamariweb Vegetables", "url": "https://hamariweb.com/finance/vegetable_prices/"},
-        {"name": "Hamariweb Fruits", "url": "https://hamariweb.com/finance/fruit_prices/"},
-        {"name": "Hamariweb Poultry", "url": "https://hamariweb.com/finance/poultry_rates/"},
+        {"name": "PoultryBaba Today Broiler & Egg Rates", "url": "https://poultrybaba.com/"},
+        {"name": "Hamariweb Finance Market Rates", "url": "https://hamariweb.com/finance/"},
+        {"name": "UrduPoint Business Market Rates", "url": "https://www.urdupoint.com/business/"},
     ],
     "sariya": [
-        {"name": "Hamariweb Steel Rates", "url": "https://hamariweb.com/finance/steel_rates/"},
-        {"name": "Zameen Steel Rates", "url": "https://www.zameen.com/blog/steel-rates-pakistan.html"},
-        {"name": "Zameen Cement Rates", "url": "https://www.zameen.com/blog/cement-prices-pakistan.html"},
+        {"name": "Planet Builders Steel & Cement Rates", "url": "https://planetbuilderss.com/"},
+        {"name": "PakDevelop Steel & Construction Rates", "url": "https://pakdevelop.com/"},
+        {"name": "SolarPanelPrices.pk Today Rates", "url": "https://solarpanelprices.pk/"},
+        {"name": "SolarCitizen Pakistan Solar Rates", "url": "https://solarcitizen.com.pk/"},
     ],
     "cars": [
-        {"name": "Hamariweb Petrol Price", "url": "https://hamariweb.com/finance/petrol_price_in_pakistan/"},
-        {"name": "PakWheels Car Prices", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
+        {"name": "PakWheels Fuel Prices", "url": "https://www.pakwheels.com/fuel-prices/"},
+        {"name": "PakFuel Today Official Rates", "url": "https://pakfuel.today/"},
+        {"name": "PakWheels New Car Prices", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
     ],
 }
 

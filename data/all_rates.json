@@ -1,13 +1,13 @@
 {
   "site": "DailyPakRates",
   "currency": "PKR",
-  "last_updated": "2026-12-31T15:02:59+05:00",
+  "last_updated": "2026-12-31T15:16:26+05:00",
   "categories": {
     "gold": {
       "category": "gold",
       "title": "Today Gold & Silver (Chandi) Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:02:59+05:00",
+      "last_updated": "2026-12-31T15:12:20+05:00",
       "source": "All Pakistan Gems and Jewellers Sarafa Association (APGJSA)",
       "sections": {
         "gold_rates": [
@@ -92,7 +92,7 @@
       "category": "currency",
       "title": "Today Currency Exchange Rates in Pakistan (PKR)",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:02:42+05:00",
+      "last_updated": "2026-12-31T15:12:20+05:00",
       "source": "Forex Association of Pakistan (Open Market) & State Bank of Pakistan (Interbank)",
       "sections": {
         "forex_rates": [
@@ -175,7 +175,7 @@
       "category": "sabzi",
       "title": "Today Sabzi Mandi, Fruit & Chicken Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T09:00:00+05:00",
+      "last_updated": "2026-12-31T15:15:49+05:00",
       "city": "Lahore / Major Cities",
       "source": "Punjab Sahulat Bazaars Authority (PSBA) & Market Committee Lahore",
       "sections": {
@@ -308,17 +308,17 @@
             "name": "Live Broiler Chicken (Wholesale)",
             "urdu": "زندہ برائلر تھوک",
             "unit": "1 Kg",
-            "min_price": 360,
-            "max_price": 375,
-            "avg_price": 368
+            "min_price": 325,
+            "max_price": 340,
+            "avg_price": 333
           },
           {
             "name": "Live Broiler Chicken (Retail)",
             "urdu": "زندہ برائلر پرچون",
             "unit": "1 Kg",
-            "min_price": 375,
-            "max_price": 390,
-            "avg_price": 382
+            "min_price": 330,
+            "max_price": 345,
+            "avg_price": 338
           },
           {
             "name": "Chicken Meat (Gosht)",
@@ -401,7 +401,7 @@
       "category": "sariya",
       "title": "Today Construction, Sariya, Cement & Solar Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T11:30:00+05:00",
+      "last_updated": "2026-12-31T15:16:11+05:00",
       "source": "Pakistan Bureau of Statistics (PBS), Steel Mills & Solar Market Dealers",
       "sections": {
         "sariya_brands": [
@@ -655,7 +655,7 @@
             "material": "Longi Hi-MO X7 (585W N-Type Bifacial)",
             "urdu": "لونجی سولر پینل (585 واٹ)",
             "category": "Solar Panel",
-            "unit": "Rs. 41.25 / Watt (585W)",
+            "unit": "Rs. 41.24 / Watt (585W)",
             "price": 24131
           },
           {
@@ -714,7 +714,7 @@
       "category": "cars",
       "title": "Today Petrol, Diesel & New Car Prices in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T11:30:00+05:00",
+      "last_updated": "2026-12-31T15:16:26+05:00",
       "source": "OGRA / PSO Official Rates & Ex-Factory Automaker Price Lists",
       "sections": {
         "fuel_prices": [
