@@ -2,7 +2,7 @@
   "category": "sabzi",
   "title": "Today Sabzi Mandi, Fruit & Chicken Rates in Pakistan",
   "currency": "PKR",
-  "last_updated": "2026-12-31T15:37:01+05:00",
+  "last_updated": "2026-12-31T16:51:09+05:00",
   "city": "Lahore / Major Cities",
   "source": "Punjab Sahulat Bazaars Authority (PSBA) & Market Committee Lahore",
   "sections": {
@@ -170,8 +170,8 @@
         "urdu": "آٹا 20 کلو تھیلا",
         "unit": "20 Kg Bag",
         "min_price": 1750,
-        "max_price": 1900,
-        "avg_price": 1825
+        "max_price": 2951,
+        "avg_price": 2951
       },
       {
         "name": "Sugar (Cheeni)",
@@ -179,7 +179,7 @@
         "unit": "1 Kg",
         "min_price": 135,
         "max_price": 148,
-        "avg_price": 142
+        "avg_price": 141
       },
       {
         "name": "Cooking Oil / Banaspati Ghee",
@@ -227,41 +227,41 @@
         "name": "Wheat (Gandum)",
         "urdu": "گندم (فی من)",
         "unit": "40 Kg",
-        "min_price": 3700,
-        "max_price": 4300,
-        "avg_price": 4000
+        "min_price": 3363,
+        "max_price": 5640,
+        "avg_price": 4551
       },
       {
         "name": "Cotton (Kapas / Phutti)",
         "urdu": "کپاس / پھٹی",
         "unit": "40 Kg",
-        "min_price": 7800,
-        "max_price": 8800,
-        "avg_price": 8300
+        "min_price": 7650,
+        "max_price": 9250,
+        "avg_price": 8468
       },
       {
         "name": "Maize (Makai / Corn)",
         "urdu": "مکئی",
         "unit": "40 Kg",
-        "min_price": 2400,
-        "max_price": 2900,
-        "avg_price": 2650
+        "min_price": 2240,
+        "max_price": 3680,
+        "avg_price": 2842
       },
       {
         "name": "Paddy (Dhan / Super Kernel)",
         "urdu": "دھان (سپر کرنل)",
         "unit": "40 Kg",
-        "min_price": 4200,
-        "max_price": 4900,
-        "avg_price": 4550
+        "min_price": 10000,
+        "max_price": 13400,
+        "avg_price": 11700
       },
       {
         "name": "Sugarcane (Ganna)",
         "urdu": "گنا",
         "unit": "40 Kg",
-        "min_price": 425,
-        "max_price": 475,
-        "avg_price": 450
+        "min_price": 400,
+        "max_price": 425,
+        "avg_price": 425
       },
       {
         "name": "Sona Urea Fertilizer (FFC)",
@@ -275,9 +275,9 @@
         "name": "DAP Fertilizer (Engro / FFC)",
         "urdu": "ڈی اے پی کھاد",
         "unit": "50 Kg Bag",
-        "min_price": 16200,
-        "max_price": 17000,
-        "avg_price": 16600
+        "min_price": 16000,
+        "max_price": 16000,
+        "avg_price": 16000
       },
       {
         "name": "Nitrophos (NP) Fertilizer",

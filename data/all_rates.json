@@ -1,43 +1,43 @@
 {
   "site": "DailyPakRates",
   "currency": "PKR",
-  "last_updated": "2026-12-31T16:36:35+05:00",
+  "last_updated": "2026-12-31T16:51:49+05:00",
   "categories": {
     "gold": {
       "category": "gold",
       "title": "Today Gold & Silver (Chandi) Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:36:16+05:00",
+      "last_updated": "2026-12-31T16:50:22+05:00",
       "source": "All Pakistan Gems and Jewellers Sarafa Association (APGJSA)",
       "sections": {
         "gold_rates": [
           {
             "karat": "24K Gold (Pure)",
             "urdu": "24 قیراط خالص سونا",
-            "per_tola": 390500,
-            "per_10g": 334791,
-            "per_gram": 33479
+            "per_tola": 390300,
+            "per_10g": 334619,
+            "per_gram": 33462
           },
           {
             "karat": "22K Gold",
             "urdu": "22 قیراط سونا",
-            "per_tola": 357956,
-            "per_10g": 306890,
-            "per_gram": 30689
+            "per_tola": 357772,
+            "per_10g": 306732,
+            "per_gram": 30673
           },
           {
             "karat": "21K Gold",
             "urdu": "21 قیراط سونا",
-            "per_tola": 341688,
-            "per_10g": 292942,
-            "per_gram": 29294
+            "per_tola": 341513,
+            "per_10g": 292792,
+            "per_gram": 29279
           },
           {
             "karat": "18K Gold",
             "urdu": "18 قیراط سونا",
-            "per_tola": 292875,
-            "per_10g": 251093,
-            "per_gram": 25109
+            "per_tola": 292725,
+            "per_10g": 250965,
+            "per_gram": 25096
           }
         ],
         "silver_rates": [
@@ -53,37 +53,37 @@
           {
             "city": "Karachi Sarafa Bazar",
             "urdu": "کراچی صرافہ بازار",
-            "gold_24k_tola": 390500,
-            "gold_22k_tola": 357956,
+            "gold_24k_tola": 390300,
+            "gold_22k_tola": 357772,
             "silver_tola": 4604
           },
           {
             "city": "Lahore Sarafa Bazar",
             "urdu": "لاہور صرافہ بازار",
-            "gold_24k_tola": 390500,
-            "gold_22k_tola": 357956,
+            "gold_24k_tola": 390300,
+            "gold_22k_tola": 357772,
             "silver_tola": 4604
           },
           {
             "city": "Islamabad / Rawalpindi",
             "urdu": "اسلام آباد / راولپنڈی",
-            "gold_24k_tola": 390500,
-            "gold_22k_tola": 357956,
+            "gold_24k_tola": 390300,
+            "gold_22k_tola": 357772,
             "silver_tola": 4604
           },
           {
             "city": "Peshawar Sarafa Bazar",
             "urdu": "پشاور صرافہ بازار",
-            "gold_24k_tola": 390500,
+            "gold_24k_tola": 390300,
             "gold_26k_tola": 368947,
-            "gold_22k_tola": 357956,
+            "gold_22k_tola": 357772,
             "silver_tola": 4604
           },
           {
             "city": "Quetta Sarafa Bazar",
             "urdu": "کوئٹہ صرافہ بازار",
-            "gold_24k_tola": 390500,
-            "gold_22k_tola": 357956,
+            "gold_24k_tola": 390300,
+            "gold_22k_tola": 357772,
             "silver_tola": 4604
           }
         ]
@@ -176,7 +176,7 @@
       "category": "sabzi",
       "title": "Today Sabzi Mandi, Fruit & Chicken Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:37:01+05:00",
+      "last_updated": "2026-12-31T16:51:09+05:00",
       "city": "Lahore / Major Cities",
       "source": "Punjab Sahulat Bazaars Authority (PSBA) & Market Committee Lahore",
       "sections": {
@@ -344,8 +344,8 @@
             "urdu": "آٹا 20 کلو تھیلا",
             "unit": "20 Kg Bag",
             "min_price": 1750,
-            "max_price": 1900,
-            "avg_price": 1825
+            "max_price": 2951,
+            "avg_price": 2951
           },
           {
             "name": "Sugar (Cheeni)",
@@ -353,7 +353,7 @@
             "unit": "1 Kg",
             "min_price": 135,
             "max_price": 148,
-            "avg_price": 142
+            "avg_price": 141
           },
           {
             "name": "Cooking Oil / Banaspati Ghee",
@@ -401,41 +401,41 @@
             "name": "Wheat (Gandum)",
             "urdu": "گندم (فی من)",
             "unit": "40 Kg",
-            "min_price": 3700,
-            "max_price": 4300,
-            "avg_price": 4000
+            "min_price": 3363,
+            "max_price": 5640,
+            "avg_price": 4551
           },
           {
             "name": "Cotton (Kapas / Phutti)",
             "urdu": "کپاس / پھٹی",
             "unit": "40 Kg",
-            "min_price": 7800,
-            "max_price": 8800,
-            "avg_price": 8300
+            "min_price": 7650,
+            "max_price": 9250,
+            "avg_price": 8468
           },
           {
             "name": "Maize (Makai / Corn)",
             "urdu": "مکئی",
             "unit": "40 Kg",
-            "min_price": 2400,
-            "max_price": 2900,
-            "avg_price": 2650
+            "min_price": 2240,
+            "max_price": 3680,
+            "avg_price": 2842
           },
           {
             "name": "Paddy (Dhan / Super Kernel)",
             "urdu": "دھان (سپر کرنل)",
             "unit": "40 Kg",
-            "min_price": 4200,
-            "max_price": 4900,
-            "avg_price": 4550
+            "min_price": 10000,
+            "max_price": 13400,
+            "avg_price": 11700
           },
           {
             "name": "Sugarcane (Ganna)",
             "urdu": "گنا",
             "unit": "40 Kg",
-            "min_price": 425,
-            "max_price": 475,
-            "avg_price": 450
+            "min_price": 400,
+            "max_price": 425,
+            "avg_price": 425
           },
           {
             "name": "Sona Urea Fertilizer (FFC)",
@@ -449,9 +449,9 @@
             "name": "DAP Fertilizer (Engro / FFC)",
             "urdu": "ڈی اے پی کھاد",
             "unit": "50 Kg Bag",
-            "min_price": 16200,
-            "max_price": 17000,
-            "avg_price": 16600
+            "min_price": 16000,
+            "max_price": 16000,
+            "avg_price": 16000
           },
           {
             "name": "Nitrophos (NP) Fertilizer",
@@ -468,7 +468,7 @@
       "category": "sariya",
       "title": "Today Construction, Sariya, Cement & Solar Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:37:20+05:00",
+      "last_updated": "2026-12-31T16:51:30+05:00",
       "source": "Pakistan Bureau of Statistics (PBS), Steel Mills & Solar Market Dealers",
       "sections": {
         "sariya_brands": [
@@ -722,7 +722,7 @@
             "material": "Longi Hi-MO X7 (585W N-Type Bifacial)",
             "urdu": "لونجی سولر پینل (585 واٹ)",
             "category": "Solar Panel",
-            "unit": "Rs. 41.25 / Watt (585W)",
+            "unit": "Rs. 41.24 / Watt (585W)",
             "price": 24131
           },
           {
@@ -743,8 +743,8 @@
             "material": "JA Solar DeepBlue 4.0 (590W N-Type)",
             "urdu": "جے اے سولر پینل (590 واٹ)",
             "category": "Solar Panel",
-            "unit": "Rs. 42.00 / Watt (590W)",
-            "price": 24780
+            "unit": "Rs. 40.50 / Watt (590W)",
+            "price": 23895
           },
           {
             "material": "Inverex Nitrox 6kW Hybrid Inverter",
