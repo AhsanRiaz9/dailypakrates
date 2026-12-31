@@ -64,7 +64,7 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-MAX_HEALTHY_SOURCES = 3
+MAX_HEALTHY_SOURCES = 4
 
 # 10 Priority-ranked fallback sources per category (P1 = Most Official/Accurate -> P10 = Mirror)
 SOURCES: dict[str, list[dict[str, Any]]] = {
@@ -92,23 +92,23 @@ SOURCES: dict[str, list[dict[str, Any]]] = {
     "sabzi": [
         {"priority": 1, "name": "PSBA Punjab Sahulat Bazaars", "url": "https://psba.gop.pk/"},
         {"priority": 2, "name": "PoultryBaba Broiler & Eggs", "url": "https://poultrybaba.com/"},
-        {"priority": 3, "name": "Hamariweb Finance Markets", "url": "https://hamariweb.com/finance/"},
-        {"priority": 4, "name": "UrduPoint Business Rates", "url": "https://www.urdupoint.com/business/"},
-        {"priority": 5, "name": "AMIS Punjab Official", "url": "http://www.amis.pk/ViewPrices.aspx?searchType=0&commodityId=1"},
-        {"priority": 6, "name": "PoultryBaba Lahore Rate", "url": "https://poultrybaba.com/lahore-chicken-rate-today/"},
-        {"priority": 7, "name": "Pakistan Bureau of Statistics", "url": "https://www.pbs.gov.pk/"},
-        {"priority": 8, "name": "Utility Stores Corporation", "url": "https://usc.org.pk/"},
-        {"priority": 9, "name": "Geo Business Markets", "url": "https://www.geo.tv/category/business"},
-        {"priority": 10, "name": "Dawn Business Markets", "url": "https://www.dawn.com/business"},
+        {"priority": 3, "name": "AgroMaster Kissan Mandi", "url": "https://agromaster.pk/"},
+        {"priority": 4, "name": "KisanKaPakistan Fertilizers", "url": "https://kisankapakistan.com.pk/"},
+        {"priority": 5, "name": "ZaratGhar Galla Mandi", "url": "https://zaratghar.com/"},
+        {"priority": 6, "name": "Hamariweb Finance Markets", "url": "https://hamariweb.com/finance/"},
+        {"priority": 7, "name": "AMIS Punjab Official", "url": "http://www.amis.pk/ViewPrices.aspx?searchType=0&commodityId=1"},
+        {"priority": 8, "name": "UrduPoint Business Rates", "url": "https://www.urdupoint.com/business/"},
+        {"priority": 9, "name": "Pakistan Bureau of Statistics", "url": "https://www.pbs.gov.pk/"},
+        {"priority": 10, "name": "Utility Stores Corporation", "url": "https://usc.org.pk/"},
     ],
     "sariya": [
         {"priority": 1, "name": "PlanetBuilders Steel & Cement", "url": "https://planetbuilderss.com/"},
-        {"priority": 2, "name": "PakDevelop Steel & Construction", "url": "https://pakdevelop.com/"},
-        {"priority": 3, "name": "Milkiyat Construction Rates", "url": "https://milkiyat.com/"},
-        {"priority": 4, "name": "SolarPanelPrices.pk", "url": "https://solarpanelprices.pk/"},
-        {"priority": 5, "name": "SolarCitizen Pakistan", "url": "https://solarcitizen.com.pk/"},
-        {"priority": 6, "name": "ElectSun Solar Engineering", "url": "https://electsunengineering.com/"},
-        {"priority": 7, "name": "Zameen Construction Blog", "url": "https://www.zameen.com/blog/"},
+        {"priority": 2, "name": "Zarea Commodities (Coal/Biomass/Chem)", "url": "https://zarea.com/"},
+        {"priority": 3, "name": "SolarPanelPrices.pk", "url": "https://solarpanelprices.pk/"},
+        {"priority": 4, "name": "PakDevelop Steel & Construction", "url": "https://pakdevelop.com/"},
+        {"priority": 5, "name": "Milkiyat Construction Rates", "url": "https://milkiyat.com/"},
+        {"priority": 6, "name": "SolarCitizen Pakistan", "url": "https://solarcitizen.com.pk/"},
+        {"priority": 7, "name": "ElectSun Solar Engineering", "url": "https://electsunengineering.com/"},
         {"priority": 8, "name": "Amreli Steels Official", "url": "https://www.amrelisteels.com/"},
         {"priority": 9, "name": "Mughal Steel Official", "url": "https://www.mughalsteel.com/"},
         {"priority": 10, "name": "Hamariweb Finance", "url": "https://hamariweb.com/finance/"},
@@ -116,14 +116,14 @@ SOURCES: dict[str, list[dict[str, Any]]] = {
     "cars": [
         {"priority": 1, "name": "PSO Official Fuel Prices", "url": "https://www.psopk.com/"},
         {"priority": 2, "name": "PakWheels Fuel Prices", "url": "https://www.pakwheels.com/fuel-prices/"},
-        {"priority": 3, "name": "PakFuel.today OGRA", "url": "https://pakfuel.today/"},
-        {"priority": 4, "name": "PakWheels New Car Pricelist", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
-        {"priority": 5, "name": "Pak Suzuki Official", "url": "https://suzukipakistan.com/"},
-        {"priority": 6, "name": "Toyota Indus Official", "url": "https://toyota-indus.com/"},
-        {"priority": 7, "name": "OGRA Official Portal", "url": "https://www.ogra.org.pk/"},
-        {"priority": 8, "name": "ProPakistani Auto", "url": "https://propakistani.pk/category/others/auto/"},
-        {"priority": 9, "name": "UrduPoint Auto & Fuel", "url": "https://www.urdupoint.com/business/"},
-        {"priority": 10, "name": "Hamariweb Finance", "url": "https://hamariweb.com/finance/"},
+        {"priority": 3, "name": "LPGShop OGRA LPG Rates", "url": "https://lpgshop.pk/"},
+        {"priority": 4, "name": "PakWheels New Bikes", "url": "https://www.pakwheels.com/bikes/"},
+        {"priority": 5, "name": "Atlas Honda Official Bikes", "url": "https://www.atlashonda.com.pk/"},
+        {"priority": 6, "name": "PakWheels New Car Pricelist", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
+        {"priority": 7, "name": "PakFuel.today OGRA", "url": "https://pakfuel.today/"},
+        {"priority": 8, "name": "Pak Suzuki Official", "url": "https://suzukipakistan.com/"},
+        {"priority": 9, "name": "Toyota Indus Official", "url": "https://toyota-indus.com/"},
+        {"priority": 10, "name": "ProPakistani Auto", "url": "https://propakistani.pk/category/others/auto/"},
     ],
 }
 
@@ -152,14 +152,17 @@ PRICE_BOUNDS: dict[str, tuple[float, float]] = {
     "fruits": (30, 5_000),
     "chicken_eggs": (150, 2_500),
     "grocery_rashan": (80, 10_000),
+    "kissan_mandi": (200, 40_000),
     "sariya_per_ton": (120_000, 650_000),
     "sariya_per_kg": (120, 650),
     "cement": (700, 4_000),
     "grey_structure": (20, 50_000),
     "finishing_sanitary": (50, 150_000),
     "solar_energy": (5_000, 1_500_000),
-    "fuel": (90, 700),
+    "industrial_commodities": (30, 150_000),
+    "fuel": (90, 25_000),
     "new_cars": (1_200_000, 60_000_000),
+    "motorbikes": (100_000, 1_500_000),
 }
 
 logging.basicConfig(
@@ -451,7 +454,7 @@ def validate_gold(sections: dict[str, Any], existing_sections: dict[str, Any] | 
 
 def validate_sabzi(sections: dict[str, Any], existing_sections: dict[str, Any] | None = None) -> dict[str, Any]:
     out: dict[str, list[dict[str, Any]]] = {}
-    for sec in ("vegetables", "fruits", "chicken_eggs", "grocery_rashan"):
+    for sec in ("vegetables", "fruits", "chicken_eggs", "grocery_rashan", "kissan_mandi"):
         valid = []
         for item in sections.get(sec, []):
             mn, mx, avg = item.get("min_price"), item.get("max_price"), item.get("avg_price")
@@ -484,12 +487,14 @@ def validate_sariya(sections: dict[str, Any], existing_sections: dict[str, Any] 
         "grey_structure": [{**i, "price": round(i["price"])} for i in sections.get("grey_structure", []) if in_bounds(i.get("price"), "grey_structure")],
         "finishing_sanitary": [{**i, "price": round(i["price"])} for i in sections.get("finishing_sanitary", []) if in_bounds(i.get("price"), "finishing_sanitary")],
         "solar_energy": [{**i, "price": round(i["price"])} for i in sections.get("solar_energy", []) if in_bounds(i.get("price"), "solar_energy")],
+        "industrial_commodities": [{**i, "price": round(i["price"])} for i in sections.get("industrial_commodities", []) if in_bounds(i.get("price"), "industrial_commodities")],
     }
 
 
 def validate_cars(sections: dict[str, Any], existing_sections: dict[str, Any] | None = None) -> dict[str, Any]:
     prev_fuel = {i.get("name"): i for i in (existing_sections or {}).get("fuel_prices", [])}
     prev_cars = {(i.get("make"), i.get("model")): i for i in (existing_sections or {}).get("new_cars", [])}
+    prev_bikes = {(i.get("make"), i.get("model")): i for i in (existing_sections or {}).get("motorbikes", [])}
 
     valid_fuels = []
     for item in sections.get("fuel_prices", []):
@@ -519,7 +524,18 @@ def validate_cars(sections: dict[str, Any], existing_sections: dict[str, Any] | 
             logger.warning("[cars] Car spike/outlier rejected for %s %s (%s vs prev %s); keeping previous.", item.get("make"), item.get("model"), price, old_price)
             valid_cars.append(old_item)
 
-    return {"fuel_prices": valid_fuels, "new_cars": valid_cars}
+    valid_bikes = []
+    for item in sections.get("motorbikes", []):
+        price = item.get("price")
+        old_item = prev_bikes.get((item.get("make"), item.get("model")))
+        old_price = old_item.get("price") if old_item else None
+        if in_bounds(price, "motorbikes") and within_spike(float(price), old_price, max_pct=0.20):
+            valid_bikes.append({**item, "price": round(price)})
+        elif old_item:
+            logger.warning("[cars] Bike spike/outlier rejected for %s %s (%s vs prev %s); keeping previous.", item.get("make"), item.get("model"), price, old_price)
+            valid_bikes.append(old_item)
+
+    return {"fuel_prices": valid_fuels, "new_cars": valid_cars, "motorbikes": valid_bikes}
 
 
 VALIDATORS = {

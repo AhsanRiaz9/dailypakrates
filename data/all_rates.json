@@ -1,7 +1,7 @@
 {
   "site": "DailyPakRates",
   "currency": "PKR",
-  "last_updated": "2026-12-31T15:37:38+05:00",
+  "last_updated": "2026-12-31T16:36:35+05:00",
   "categories": {
     "gold": {
       "category": "gold",
@@ -395,6 +395,72 @@
             "max_price": 220,
             "avg_price": 210
           }
+        ],
+        "kissan_mandi": [
+          {
+            "name": "Wheat (Gandum)",
+            "urdu": "گندم (فی من)",
+            "unit": "40 Kg",
+            "min_price": 3700,
+            "max_price": 4300,
+            "avg_price": 4000
+          },
+          {
+            "name": "Cotton (Kapas / Phutti)",
+            "urdu": "کپاس / پھٹی",
+            "unit": "40 Kg",
+            "min_price": 7800,
+            "max_price": 8800,
+            "avg_price": 8300
+          },
+          {
+            "name": "Maize (Makai / Corn)",
+            "urdu": "مکئی",
+            "unit": "40 Kg",
+            "min_price": 2400,
+            "max_price": 2900,
+            "avg_price": 2650
+          },
+          {
+            "name": "Paddy (Dhan / Super Kernel)",
+            "urdu": "دھان (سپر کرنل)",
+            "unit": "40 Kg",
+            "min_price": 4200,
+            "max_price": 4900,
+            "avg_price": 4550
+          },
+          {
+            "name": "Sugarcane (Ganna)",
+            "urdu": "گنا",
+            "unit": "40 Kg",
+            "min_price": 425,
+            "max_price": 475,
+            "avg_price": 450
+          },
+          {
+            "name": "Sona Urea Fertilizer (FFC)",
+            "urdu": "سونا یوریا کھاد",
+            "unit": "50 Kg Bag",
+            "min_price": 4450,
+            "max_price": 4750,
+            "avg_price": 4600
+          },
+          {
+            "name": "DAP Fertilizer (Engro / FFC)",
+            "urdu": "ڈی اے پی کھاد",
+            "unit": "50 Kg Bag",
+            "min_price": 16200,
+            "max_price": 17000,
+            "avg_price": 16600
+          },
+          {
+            "name": "Nitrophos (NP) Fertilizer",
+            "urdu": "نائٹروفاس کھاد",
+            "unit": "50 Kg Bag",
+            "min_price": 8200,
+            "max_price": 8800,
+            "avg_price": 8500
+          }
         ]
       }
     },
@@ -708,6 +774,78 @@
             "unit": "Per Battery",
             "price": 50500
           }
+        ],
+        "industrial_commodities": [
+          {
+            "material": "Imported South African Coal (RB2)",
+            "urdu": "درآمد شدہ ساؤتھ افریقن کوئلہ",
+            "category": "Coal",
+            "unit": "Per Metric Ton",
+            "price": 42000
+          },
+          {
+            "material": "Local Duki / Balochistan Coal",
+            "urdu": "مقامی دکی / بلوچستان کوئلہ",
+            "category": "Coal",
+            "unit": "Per Metric Ton",
+            "price": 34000
+          },
+          {
+            "material": "Afghan / Darra Industrial Coal",
+            "urdu": "افغان / درہ کوئلہ",
+            "category": "Coal",
+            "unit": "Per Metric Ton",
+            "price": 36500
+          },
+          {
+            "material": "Rice Husk (Phak) Biomass",
+            "urdu": "چاول کا چھلکا (بائیو ماس)",
+            "category": "Agriculture Biomass",
+            "unit": "Per Metric Ton",
+            "price": 14500
+          },
+          {
+            "material": "Wood Pellets / Sawdust Fuel",
+            "urdu": "لکڑی کے پیلٹس / برادہ",
+            "category": "Agriculture Biomass",
+            "unit": "Per Metric Ton",
+            "price": 28000
+          },
+          {
+            "material": "Corn Cob / Cotton Stalks Biomass",
+            "urdu": "مکئی کا تکا / کپاس کی چھڑیاں",
+            "category": "Agriculture Biomass",
+            "unit": "Per Metric Ton",
+            "price": 16500
+          },
+          {
+            "material": "Caustic Soda Flakes (98%)",
+            "urdu": "کاسٹک سوڈا فلیکس",
+            "category": "Chemicals",
+            "unit": "Per Kg",
+            "price": 245
+          },
+          {
+            "material": "Soda Ash Light (Industrial)",
+            "urdu": "سوڈا ایش لائٹ",
+            "category": "Chemicals",
+            "unit": "50 Kg Bag",
+            "price": 7600
+          },
+          {
+            "material": "PVC Resin (SG-5 Grade)",
+            "urdu": "پی وی سی ریزن",
+            "category": "Chemicals",
+            "unit": "Per Kg",
+            "price": 295
+          },
+          {
+            "material": "Sulfuric Acid (Commercial 98%)",
+            "urdu": "سلفیورک ایسڈ (کمرشل)",
+            "category": "Chemicals",
+            "unit": "Per Kg",
+            "price": 68
+          }
         ]
       }
     },
@@ -741,6 +879,18 @@
             "name": "Light Diesel Oil (LDO)",
             "unit": "Per Liter",
             "price": 183.55,
+            "change": 0.0
+          },
+          {
+            "name": "LPG Domestic Cylinder (11.8 Kg)",
+            "unit": "11.8 Kg Cylinder (OGRA)",
+            "price": 3296.0,
+            "change": 0.0
+          },
+          {
+            "name": "LPG Commercial Cylinder (45.4 Kg)",
+            "unit": "45.4 Kg Cylinder (OGRA)",
+            "price": 12682.0,
             "change": 0.0
           }
         ],
@@ -814,6 +964,71 @@
             "engine": "1500cc Turbo",
             "transmission": "Automatic",
             "price": 8834000
+          }
+        ],
+        "motorbikes": [
+          {
+            "make": "Honda",
+            "model": "CD 70",
+            "engine": "70cc",
+            "transmission": "4-Speed Manual",
+            "price": 159900
+          },
+          {
+            "make": "Honda",
+            "model": "CD 70 Dream",
+            "engine": "70cc",
+            "transmission": "4-Speed Manual",
+            "price": 170900
+          },
+          {
+            "make": "Honda",
+            "model": "Pridor",
+            "engine": "100cc",
+            "transmission": "4-Speed Manual",
+            "price": 211900
+          },
+          {
+            "make": "Honda",
+            "model": "CG 125",
+            "engine": "125cc",
+            "transmission": "4-Speed Manual",
+            "price": 238500
+          },
+          {
+            "make": "Honda",
+            "model": "CG 125S (Self-Start)",
+            "engine": "125cc",
+            "transmission": "5-Speed Manual",
+            "price": 286900
+          },
+          {
+            "make": "Yamaha",
+            "model": "YBR 125",
+            "engine": "125cc",
+            "transmission": "5-Speed Manual",
+            "price": 466000
+          },
+          {
+            "make": "Yamaha",
+            "model": "YBR 125G",
+            "engine": "125cc",
+            "transmission": "5-Speed Manual",
+            "price": 485000
+          },
+          {
+            "make": "Suzuki",
+            "model": "GD 110S",
+            "engine": "110cc",
+            "transmission": "4-Speed Manual",
+            "price": 359000
+          },
+          {
+            "make": "Suzuki",
+            "model": "GS 150",
+            "engine": "150cc",
+            "transmission": "5-Speed Manual",
+            "price": 389000
           }
         ]
       }
