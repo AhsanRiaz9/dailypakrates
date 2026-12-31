@@ -2,6 +2,7 @@ name: DailyPakRates Automated Market Update
 
 on:
   schedule:
+    # --- Targeted Pakistani Market Opening/Closing Runs ---
     # 1. 9:00 AM PKT (04:00 UTC) — Sabzi Mandi, Fruits, Chicken & Rashan
     - cron: '0 4 * * *'
     # 2. 12:00 PM PKT (07:00 UTC) — Sariya, Cement, Construction & Solar
@@ -10,11 +11,21 @@ on:
     - cron: '45 8 * * *'
     # 4. 5:30 PM PKT (12:30 UTC) — Gold, Silver & Currency (Market Closing Rate)
     - cron: '30 12 * * *'
-    # 5. 5:00 AM PKT (00:00 UTC) on 1st & 12:30 AM PKT (19:30 UTC on 15th) on 16th — Fortnightly Petrol/Diesel
+    # 5. Fortnightly Petrol/Diesel (1st & 16th PKT) + Weekly Car Check (Monday)
     - cron: '0 0 1 * *'
     - cron: '30 19 15 * *'
-    # 6. 10:00 AM PKT (05:00 UTC) Every Monday — Weekly Car Price Check
     - cron: '0 5 * * 1'
+
+    # --- 4x Daily Full-Category ("all") Randomized Sweeps (24h Coverage) ---
+    # A. ~10:15 AM PKT (05:15 UTC) — Morning Full Sweep (All 5 Categories)
+    - cron: '15 5 * * *'
+    # B. ~3:20 PM PKT (10:20 UTC) — Afternoon Full Sweep (All 5 Categories)
+    - cron: '20 10 * * *'
+    # C. ~8:40 PM PKT (15:40 UTC) — Evening Full Sweep (All 5 Categories)
+    - cron: '40 15 * * *'
+    # D. ~2:10 AM PKT (21:10 UTC) — Night Full Sweep (All 5 Categories)
+    - cron: '10 21 * * *'
+
   workflow_dispatch:
     inputs:
       category:
@@ -34,10 +45,21 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: dailypakrates-market-update
+  cancel-in-progress: false
+
 jobs:
   update-rates:
     runs-on: ubuntu-latest
     steps:
+      - name: Randomize scheduled run timing (natural jitter)
+        if: github.event_name == 'schedule'
+        run: |
+          JITTER=$(( (RANDOM % 450) + 30 ))
+          echo "Applying random jitter delay of ${JITTER}s so runs stay natural..."
+          sleep "$JITTER"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -64,10 +86,11 @@ jobs:
           elif [ "${{ github.event.schedule }}" = "0 0 1 * *" ] || [ "${{ github.event.schedule }}" = "30 19 15 * *" ] || [ "${{ github.event.schedule }}" = "0 5 * * 1" ]; then
             echo "category=cars" >> "$GITHUB_OUTPUT"
           else
+            # Covers all 4 daily full-category sweeps (10:15 AM, 3:20 PM, 8:40 PM, 2:10 AM PKT)
             echo "category=all" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Fetch live Pakistani market rates (Gemini + Google Search Grounding)
+      - name: Fetch live Pakistani market rates (10-Source Fallback + Free Gemini AI)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           UPDATE_CATEGORY: ${{ steps.target.outputs.category }}
