@@ -83,7 +83,7 @@
     const mode = document.getElementById("dpr-fx-mode").value;
     const rate = c[mode] || c.selling;
     document.getElementById("dpr-fx-total").textContent = pkr(amt * rate);
-    document.getElementById("dpr-fx-note").textContent = amt.toLocaleString("en-PK") + " " + c.code + " × " + pkr(rate);
+    document.getElementById("dpr-fx-note").textContent = amt.toLocaleString("en-PK") + " " + c.code + " x " + pkr(rate);
   }
 
   fetch(DATA_URL).then(r => r.json()).then(d => {
