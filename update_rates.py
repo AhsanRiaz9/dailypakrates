@@ -64,7 +64,7 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-MAX_HEALTHY_SOURCES = 3
+MAX_HEALTHY_SOURCES = 4
 
 # 10 Priority-ranked fallback sources per category (P1 = Most Official/Accurate -> P10 = Mirror)
 SOURCES: dict[str, list[dict[str, Any]]] = {
@@ -92,23 +92,23 @@ SOURCES: dict[str, list[dict[str, Any]]] = {
     "sabzi": [
         {"priority": 1, "name": "PSBA Punjab Sahulat Bazaars", "url": "https://psba.gop.pk/"},
         {"priority": 2, "name": "PoultryBaba Broiler & Eggs", "url": "https://poultrybaba.com/"},
-        {"priority": 3, "name": "Hamariweb Finance Markets", "url": "https://hamariweb.com/finance/"},
-        {"priority": 4, "name": "UrduPoint Business Rates", "url": "https://www.urdupoint.com/business/"},
-        {"priority": 5, "name": "AMIS Punjab Official", "url": "http://www.amis.pk/ViewPrices.aspx?searchType=0&commodityId=1"},
-        {"priority": 6, "name": "PoultryBaba Lahore Rate", "url": "https://poultrybaba.com/lahore-chicken-rate-today/"},
-        {"priority": 7, "name": "Pakistan Bureau of Statistics", "url": "https://www.pbs.gov.pk/"},
-        {"priority": 8, "name": "Utility Stores Corporation", "url": "https://usc.org.pk/"},
-        {"priority": 9, "name": "Geo Business Markets", "url": "https://www.geo.tv/category/business"},
-        {"priority": 10, "name": "Dawn Business Markets", "url": "https://www.dawn.com/business"},
+        {"priority": 3, "name": "AgroMaster Kissan Mandi", "url": "https://agromaster.pk/"},
+        {"priority": 4, "name": "KisanKaPakistan Fertilizers", "url": "https://kisankapakistan.com.pk/"},
+        {"priority": 5, "name": "ZaratGhar Galla Mandi", "url": "https://zaratghar.com/"},
+        {"priority": 6, "name": "Hamariweb Finance Markets", "url": "https://hamariweb.com/finance/"},
+        {"priority": 7, "name": "AMIS Punjab Official", "url": "http://www.amis.pk/ViewPrices.aspx?searchType=0&commodityId=1"},
+        {"priority": 8, "name": "UrduPoint Business Rates", "url": "https://www.urdupoint.com/business/"},
+        {"priority": 9, "name": "Pakistan Bureau of Statistics", "url": "https://www.pbs.gov.pk/"},
+        {"priority": 10, "name": "Utility Stores Corporation", "url": "https://usc.org.pk/"},
     ],
     "sariya": [
         {"priority": 1, "name": "PlanetBuilders Steel & Cement", "url": "https://planetbuilderss.com/"},
-        {"priority": 2, "name": "PakDevelop Steel & Construction", "url": "https://pakdevelop.com/"},
-        {"priority": 3, "name": "Milkiyat Construction Rates", "url": "https://milkiyat.com/"},
-        {"priority": 4, "name": "SolarPanelPrices.pk", "url": "https://solarpanelprices.pk/"},
-        {"priority": 5, "name": "SolarCitizen Pakistan", "url": "https://solarcitizen.com.pk/"},
-        {"priority": 6, "name": "ElectSun Solar Engineering", "url": "https://electsunengineering.com/"},
-        {"priority": 7, "name": "Zameen Construction Blog", "url": "https://www.zameen.com/blog/"},
+        {"priority": 2, "name": "Zarea Commodities (Coal/Biomass/Chem)", "url": "https://zarea.com/"},
+        {"priority": 3, "name": "SolarPanelPrices.pk", "url": "https://solarpanelprices.pk/"},
+        {"priority": 4, "name": "PakDevelop Steel & Construction", "url": "https://pakdevelop.com/"},
+        {"priority": 5, "name": "Milkiyat Construction Rates", "url": "https://milkiyat.com/"},
+        {"priority": 6, "name": "SolarCitizen Pakistan", "url": "https://solarcitizen.com.pk/"},
+        {"priority": 7, "name": "ElectSun Solar Engineering", "url": "https://electsunengineering.com/"},
         {"priority": 8, "name": "Amreli Steels Official", "url": "https://www.amrelisteels.com/"},
         {"priority": 9, "name": "Mughal Steel Official", "url": "https://www.mughalsteel.com/"},
         {"priority": 10, "name": "Hamariweb Finance", "url": "https://hamariweb.com/finance/"},
@@ -116,14 +116,14 @@ SOURCES: dict[str, list[dict[str, Any]]] = {
     "cars": [
         {"priority": 1, "name": "PSO Official Fuel Prices", "url": "https://www.psopk.com/"},
         {"priority": 2, "name": "PakWheels Fuel Prices", "url": "https://www.pakwheels.com/fuel-prices/"},
-        {"priority": 3, "name": "PakFuel.today OGRA", "url": "https://pakfuel.today/"},
-        {"priority": 4, "name": "PakWheels New Car Pricelist", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
-        {"priority": 5, "name": "Pak Suzuki Official", "url": "https://suzukipakistan.com/"},
-        {"priority": 6, "name": "Toyota Indus Official", "url": "https://toyota-indus.com/"},
-        {"priority": 7, "name": "OGRA Official Portal", "url": "https://www.ogra.org.pk/"},
-        {"priority": 8, "name": "ProPakistani Auto", "url": "https://propakistani.pk/category/others/auto/"},
-        {"priority": 9, "name": "UrduPoint Auto & Fuel", "url": "https://www.urdupoint.com/business/"},
-        {"priority": 10, "name": "Hamariweb Finance", "url": "https://hamariweb.com/finance/"},
+        {"priority": 3, "name": "LPGShop OGRA LPG Rates", "url": "https://lpgshop.pk/"},
+        {"priority": 4, "name": "PakWheels New Bikes", "url": "https://www.pakwheels.com/bikes/"},
+        {"priority": 5, "name": "Atlas Honda Official Bikes", "url": "https://www.atlashonda.com.pk/"},
+        {"priority": 6, "name": "PakWheels New Car Pricelist", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
+        {"priority": 7, "name": "PakFuel.today OGRA", "url": "https://pakfuel.today/"},
+        {"priority": 8, "name": "Pak Suzuki Official", "url": "https://suzukipakistan.com/"},
+        {"priority": 9, "name": "Toyota Indus Official", "url": "https://toyota-indus.com/"},
+        {"priority": 10, "name": "ProPakistani Auto", "url": "https://propakistani.pk/category/others/auto/"},
     ],
 }
 
