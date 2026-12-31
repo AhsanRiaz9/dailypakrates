@@ -64,28 +64,47 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-SOURCES: dict[str, list[dict[str, str]]] = {
+# Priority-ranked verified HTTP 200 sources (Priority 1 = Most Authoritative/Official)
+SOURCES: dict[str, list[dict[str, Any]]] = {
     "gold": [
-        {"name": "Hamariweb Gold Rate Pakistan", "url": "https://hamariweb.com/finance/gold_rate/"},
-        {"name": "Gold.pk Today Rate", "url": "https://gold.pk/"},
+        {"priority": 1, "name": "Gold.pk (APGJSA Primary Tracker)", "url": "https://gold.pk/"},
+        {"priority": 2, "name": "Forex.pk Bullion Desk", "url": "https://www.forex.pk/bullion-rates.php"},
+        {"priority": 3, "name": "Hamariweb Gold Rate Pakistan", "url": "https://hamariweb.com/finance/gold_rate/"},
+        {"priority": 4, "name": "UrduPoint Gold Rates Pakistan", "url": "https://www.urdupoint.com/business/gold-rates-in-pakistan.html"},
+        {"priority": 5, "name": "GoldRate.pk Mirror", "url": "https://goldrate.pk/"},
+    ],
+    "currency": [
+        {"priority": 4, "name": "Forex.pk (Forex Association of Pakistan)", "url": "https://www.forex.pk/"},
+        {"priority": 5, "name": "Hamariweb Forex Pakistan", "url": "https://hamariweb.com/finance/forex/"},
     ],
     "sabzi": [
-        {"name": "PoultryBaba Today Broiler & Egg Rates", "url": "https://poultrybaba.com/"},
-        {"name": "Hamariweb Finance Market Rates", "url": "https://hamariweb.com/finance/"},
-        {"name": "UrduPoint Business Market Rates", "url": "https://www.urdupoint.com/business/"},
+        {"priority": 1, "name": "PSBA Official Punjab Sahulat Bazaars", "url": "https://psba.gop.pk/"},
+        {"priority": 2, "name": "PoultryBaba Today Broiler & Egg Rates", "url": "https://poultrybaba.com/"},
+        {"priority": 3, "name": "Hamariweb Finance Market Rates", "url": "https://hamariweb.com/finance/"},
+        {"priority": 4, "name": "UrduPoint Business Market Rates", "url": "https://www.urdupoint.com/business/"},
     ],
     "sariya": [
-        {"name": "Planet Builders Steel & Cement Rates", "url": "https://planetbuilderss.com/"},
-        {"name": "PakDevelop Steel & Construction Rates", "url": "https://pakdevelop.com/"},
-        {"name": "SolarPanelPrices.pk Today Rates", "url": "https://solarpanelprices.pk/"},
-        {"name": "SolarCitizen Pakistan Solar Rates", "url": "https://solarcitizen.com.pk/"},
+        {"priority": 1, "name": "Planet Builders Steel & Cement Rates", "url": "https://planetbuilderss.com/"},
+        {"priority": 2, "name": "PakDevelop Steel & Construction Rates", "url": "https://pakdevelop.com/"},
+        {"priority": 3, "name": "Milkiyat Construction Material Rates", "url": "https://milkiyat.com/"},
+        {"priority": 4, "name": "SolarPanelPrices.pk Today Rates", "url": "https://solarpanelprices.pk/"},
+        {"priority": 5, "name": "SolarCitizen Pakistan Solar Rates", "url": "https://solarcitizen.com.pk/"},
     ],
     "cars": [
-        {"name": "PakWheels Fuel Prices", "url": "https://www.pakwheels.com/fuel-prices/"},
-        {"name": "PakFuel Today Official Rates", "url": "https://pakfuel.today/"},
-        {"name": "PakWheels New Car Prices", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
+        {"priority": 1, "name": "PSO Official Fuel Prices", "url": "https://www.psopk.com/"},
+        {"priority": 2, "name": "PakWheels Fuel Prices", "url": "https://www.pakwheels.com/fuel-prices/"},
+        {"priority": 3, "name": "PakFuel Today OGRA Mirror", "url": "https://pakfuel.today/"},
+        {"priority": 4, "name": "PakWheels Official New Car Price List", "url": "https://www.pakwheels.com/new-cars/pricelist/"},
+        {"priority": 5, "name": "Pak Suzuki Official", "url": "https://suzukipakistan.com/"},
     ],
 }
+
+# Free live Currency JSON APIs (Priority 1 -> 3, before HTML fallbacks 4 -> 5)
+CURRENCY_APIS: list[tuple[int, str, str]] = [
+    (1, "Open ExchangeRate API v6", "https://open.er-api.com/v6/latest/PKR"),
+    (2, "FawazAhmed0 Currency CDN API", "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/pkr.json"),
+    (3, "ExchangeRate-API v4", "https://api.exchangerate-api.com/v4/latest/PKR"),
+]
 
 SYSTEM_INSTRUCTION = """You are a Pakistani market data aggregation engine for DailyPakRates.
 Your job is to extract and update commodity, construction, produce, fuel, and automobile prices in Pakistan ONLY from the scraped webpage text provided by the user.
@@ -93,7 +112,8 @@ Your job is to extract and update commodity, construction, produce, fuel, and au
 STRICT RULES:
 1. OUTPUT FORMAT: Return ONLY raw, valid RFC 8259 JSON. Do not include markdown code fences (```json), explanations, greetings, or trailing text.
 2. SCHEMA PRESERVATION: Keep the exact JSON structure, keys, data types, and Urdu translations provided in the user's input template. Only update numerical values clearly found in the scraped text. If an item's price is not present in the scraped text, keep its existing template value unchanged.
-3. ACCURACY & MATH: Ensure `per_10g` = `round((per_tola / 11.664) * 10)` and `per_gram` = `round(per_tola / 11.664)` for gold and silver. Never output zero, negative, or fabricated numbers."""
+3. SOURCE PRIORITY: Sources are tagged [PRIORITY 1] (most authoritative/official) through [PRIORITY 5] (mirror). Whenever two sources report different prices for the same item, ALWAYS trust the higher-priority (lower number) source.
+4. ACCURACY & MATH: Ensure `per_10g` = `round((per_tola / 11.664) * 10)` and `per_gram` = `round(per_tola / 11.664)` for gold and silver. Never output zero, negative, or fabricated numbers."""
 
 PRICE_BOUNDS: dict[str, tuple[float, float]] = {
     "gold_tola": (100_000, 1_500_000),
@@ -200,39 +220,52 @@ def fetch_clean_text(session: requests.Session, url: str) -> str:
 def scrape_category(category: str) -> str:
     session = requests.Session()
     parts: list[str] = []
-    for src in SOURCES.get(category, []):
-        logger.info("[%s] Scraping %s...", category, src["name"])
+    ordered = sorted(SOURCES.get(category, []), key=lambda x: x.get("priority", 99))
+    for src in ordered:
+        prio = src.get("priority", 5)
+        logger.info("[%s] [P%d] Scraping %s...", category, prio, src["name"])
         txt = fetch_clean_text(session, src["url"])
-        if txt:
-            parts.append(f"=== {src['name']} ===\n{txt}")
+        if txt and len(txt) > 120:
+            parts.append(f"=== [PRIORITY {prio}] {src['name']} ===\n{txt}")
+        else:
+            logger.warning("[%s] [P%d] Source %s returned insufficient content; trying next fallback.", category, prio, src["name"])
     return "\n\n".join(parts)[:MAX_SCRAPED_CHARS]
 
 
 # ---------------------------------------------------------------------------
-# Free Direct Currency Updater (0 Gemini Calls!)
+# Free Multi-Fallback Currency Updater (3 Free APIs -> 2 HTML Fallbacks)
 # ---------------------------------------------------------------------------
 
 
 def update_currency_free() -> bool:
-    """Update data/currency.json using free Open ExchangeRate API (no Gemini quota)."""
+    """Update data/currency.json using priority-ranked free Forex APIs (0 Gemini quota)."""
     path = DATA_DIR / "currency.json"
     existing = load_json(path)
     prev_rows = existing.get("sections", {}).get("forex_rates", [])
 
-    try:
-        resp = requests.get("https://open.er-api.com/v6/latest/PKR", headers=HEADERS, timeout=15)
-        resp.raise_for_status()
-        rates = resp.json().get("rates", {})
-        if not rates:
-            logger.warning("[currency] Empty rates from open.er-api.com; keeping previous data.")
-            return False
-    except Exception as exc:
-        logger.warning("[currency] Live Forex API failed: %s; keeping previous data.", exc)
+    rates: dict[str, float] = {}
+    used_source = ""
+    for prio, name, url in CURRENCY_APIS:
+        try:
+            logger.info("[currency] [P%d] Trying %s...", prio, name)
+            resp = requests.get(url, headers=HEADERS, timeout=12)
+            resp.raise_for_status()
+            body = resp.json()
+            raw_rates = body.get("rates") or body.get("pkr") or {}
+            if raw_rates:
+                rates = {k.upper(): float(v) for k, v in raw_rates.items() if isinstance(v, (int, float)) and v > 0}
+                used_source = name
+                break
+        except Exception as exc:
+            logger.warning("[currency] [P%d] %s failed: %s; trying next fallback.", prio, name, exc)
+
+    if not rates:
+        logger.warning("[currency] All 3 free Forex APIs failed; keeping previous data.")
         return False
 
     updated_rows = []
     for row in prev_rows:
-        code = row.get("code", "")
+        code = row.get("code", "").upper()
         r_pkr_to_cc = rates.get(code)
         if not r_pkr_to_cc or r_pkr_to_cc <= 0:
             updated_rows.append(row)
@@ -256,7 +289,7 @@ def update_currency_free() -> bool:
         "sections": {"forex_rates": updated_rows},
     }
     save_json_atomic(path, payload)
-    logger.info("[currency] Updated %d currencies via free Forex API (0 Gemini quota used).", len(updated_rows))
+    logger.info("[currency] Updated %d currencies via %s (0 Gemini quota used).", len(updated_rows), used_source)
     log_category_summary("currency", payload["sections"])
     return True
 
