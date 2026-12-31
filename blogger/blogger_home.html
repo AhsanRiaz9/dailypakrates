@@ -1,0 +1,106 @@
+<!-- DailyPakRates — Live Homepage Dashboard for Blogger -->
+<!-- Paste this in Blogger: Posts -> + NEW POST -> HTML View (<>) -> Publish -->
+<div id="dpr-home-blogger" class="dpr-h-wrap">
+  <style>
+    .dpr-h-wrap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #0f172a; }
+    .dpr-h-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .dpr-h-kpi { background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #047857; border-radius: 12px; padding: 14px 16px; text-decoration: none; color: inherit; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .dpr-h-klabel { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; }
+    .dpr-h-kval { font-size: 1.35rem; font-weight: 800; color: #064e3b; margin: 5px 0 3px; }
+    .dpr-h-ksub { font-size: 0.76rem; color: #059669; font-weight: 600; }
+    .dpr-h-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .dpr-h-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.18s ease; }
+    .dpr-h-card:hover { transform: translateY(-3px); }
+    .dpr-h-card img { width: 100%; height: 145px; object-fit: cover; display: block; }
+    .dpr-h-cbody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .dpr-h-cbody h3 { margin: 0; font-size: 1.02rem; font-weight: 800; color: #0f172a; }
+    .dpr-h-cbody p { margin: 0; font-size: 0.85rem; color: #475569; line-height: 1.5; flex: 1; }
+    .dpr-h-cta { font-size: 0.85rem; font-weight: 700; color: #047857; margin-top: 6px; }
+  </style>
+
+  <!-- 4 Live KPI Cards -->
+  <div class="dpr-h-kpis">
+    <a class="dpr-h-kpi" href="/p/gold-silver-rate-today-in-pakistan.html">
+      <div class="dpr-h-klabel">24K Gold (Per Tola)</div>
+      <div id="dpr-hk-gold" class="dpr-h-kval">--</div>
+      <div class="dpr-h-ksub">Sarafa Bazar Rate</div>
+    </a>
+    <a class="dpr-h-kpi" href="/p/dollar-currency-rate-today-in-pakistan.html">
+      <div class="dpr-h-klabel">US Dollar (USD)</div>
+      <div id="dpr-hk-usd" class="dpr-h-kval">--</div>
+      <div class="dpr-h-ksub">Open Market Selling</div>
+    </a>
+    <a class="dpr-h-kpi" href="/p/petrol-diesel-new-car-prices-in-pakistan.html">
+      <div class="dpr-h-klabel">Petrol (Super)</div>
+      <div id="dpr-hk-petrol" class="dpr-h-kval">--</div>
+      <div class="dpr-h-ksub">Per Liter • Official</div>
+    </a>
+    <a class="dpr-h-kpi" href="/p/sariya-cement-construction-solar-rate.html">
+      <div class="dpr-h-klabel">Amreli Sariya (G60)</div>
+      <div id="dpr-hk-sariya" class="dpr-h-kval">--</div>
+      <div class="dpr-h-ksub">Per Metric Ton</div>
+    </a>
+  </div>
+
+  <!-- 5 Visual Market Category Cards -->
+  <div class="dpr-h-grid">
+    <a class="dpr-h-card" href="/p/gold-silver-rate-today-in-pakistan.html">
+      <img src="https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/gold-banner.jpg" alt="Gold & Silver Rates in Pakistan" loading="lazy" />
+      <div class="dpr-h-cbody">
+        <h3>Gold &amp; Silver (Sona &amp; Chandi)</h3>
+        <p>Live 24K, 22K, 21K &amp; 18K gold per Tola and Silver rates with Zakat calculator.</p>
+        <span class="dpr-h-cta">Check Today's Rates →</span>
+      </div>
+    </a>
+    <a class="dpr-h-card" href="/p/dollar-currency-rate-today-in-pakistan.html">
+      <img src="https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/currency-banner.jpg" alt="USD, SAR & AED Currency Rates in Pakistan" loading="lazy" />
+      <div class="dpr-h-cbody">
+        <h3>Currency Exchange (USD, SAR, AED)</h3>
+        <p>Daily Open Market &amp; Interbank buying/selling rates with instant PKR converter.</p>
+        <span class="dpr-h-cta">Check Today's Rates →</span>
+      </div>
+    </a>
+    <a class="dpr-h-card" href="/p/sabzi-mandi-chicken-rashan-rate-today.html">
+      <img src="https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/sabzi-banner.jpg" alt="Sabzi Mandi, Fruits, Chicken & Rashan Rates" loading="lazy" />
+      <div class="dpr-h-cbody">
+        <h3>Sabzi, Fruits, Chicken &amp; Rashan</h3>
+        <p>Fresh vegetables, seasonal fruits, broiler chicken, eggs, atta, sugar, oil &amp; daal.</p>
+        <span class="dpr-h-cta">Check Today's Rates →</span>
+      </div>
+    </a>
+    <a class="dpr-h-card" href="/p/sariya-cement-construction-solar-rate.html">
+      <img src="https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/sariya-banner.jpg" alt="Sariya, Cement, Grey Structure & Solar Rates" loading="lazy" />
+      <div class="dpr-h-cbody">
+        <h3>Sariya, Cement, Bricks &amp; Solar</h3>
+        <p>Grade 60 steel, cement bags, bricks, sand, crush, tiles, paint, cables &amp; solar panels.</p>
+        <span class="dpr-h-cta">Check Today's Rates →</span>
+      </div>
+    </a>
+    <a class="dpr-h-card" href="/p/petrol-diesel-new-car-prices-in-pakistan.html">
+      <img src="https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/cars-banner.jpg" alt="Petrol, Diesel & New Car Prices in Pakistan" loading="lazy" />
+      <div class="dpr-h-cbody">
+        <h3>Petrol, Diesel &amp; New Car Prices</h3>
+        <p>Official OGRA fuel prices per liter and latest Suzuki, Toyota &amp; Honda ex-factory rates.</p>
+        <span class="dpr-h-cta">Check Today's Rates →</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<script>
+(function () {
+  const URL = "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/data/all_rates.json";
+  function pkr(v, dec) { return "Rs. " + Number(v || 0).toLocaleString("en-PK", { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); }
+  fetch(URL).then(r => r.json()).then(d => {
+    const c = d.categories || {};
+    const g = c.gold?.sections?.gold_rates?.[0];
+    const u = c.currency?.sections?.forex_rates?.[0];
+    const p = c.cars?.sections?.fuel_prices?.[0];
+    const s = c.sariya?.sections?.sariya_brands?.[0];
+    if (g) document.getElementById("dpr-hk-gold").textContent = pkr(g.per_tola, 0);
+    if (u) document.getElementById("dpr-hk-usd").textContent = pkr(u.selling, 2);
+    if (p) document.getElementById("dpr-hk-petrol").textContent = pkr(p.price, 2);
+    if (s) document.getElementById("dpr-hk-sariya").textContent = pkr(s.price_per_ton, 0);
+  });
+})();
+</script>
