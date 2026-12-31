@@ -152,6 +152,7 @@
       pill_fruits: "Fruits",
       pill_poultry: "Chicken & Eggs",
       pill_rashan: "Daily Rashan",
+      pill_kissan: "Kissan & Fertilizer",
 
       // Sariya Page
       sariya_eyebrow: "Complete House Construction & Solar Rates",
@@ -160,6 +161,7 @@
       tab_grey_struct: "Eent, Rait, Bajri & Blocks",
       tab_finishing: "Tiles, Paint & Cables",
       tab_solar: "Solar & Energy",
+      tab_industrial: "Coal, Biomass & Chemicals",
       th_category: "Category",
       calc_const_title: "Construction Cost Estimator",
       calc_const_desc: "Estimate your Sariya and Cement budget instantly using today's market rates.",
@@ -181,6 +183,8 @@
       est_trip: "Estimated Fuel Cost",
       all_makes: "All Makes",
       all_trans: "All Transmissions",
+      tab_new_cars: "New Cars",
+      tab_bikes: "Motorbikes",
 
       // About Page (100% consumer-facing)
       about_eyebrow: "Pakistan's Everyday Market Companion",
@@ -351,6 +355,7 @@
       pill_fruits: "پھل",
       pill_poultry: "مرغی اور انڈے",
       pill_rashan: "روزمرہ راشن",
+      pill_kissan: "غلہ منڈی اور کھاد",
 
       // Sariya Page
       sariya_eyebrow: "گھر کی تعمیر اور سولر کے مکمل ریٹس",
@@ -359,6 +364,7 @@
       tab_grey_struct: "اینٹیں، ریت، بجری اور بلاکس",
       tab_finishing: "ٹائلز، پینٹ اور کیبلز",
       tab_solar: "سولر پینلز اور انورٹر",
+      tab_industrial: "کوئلہ، بائیو ماس اور کیمیکل",
       th_category: "کیٹیگری",
       calc_const_title: "تعمیراتی لاگت کیلکولیٹر",
       calc_const_desc: "آج کے ریٹس کے مطابق اپنے سریا اور سیمنٹ کے کل خرچ کا فوری اندازہ لگائیں۔",
@@ -380,6 +386,8 @@
       est_trip: "اندازاً ایندھن کا خرچ",
       all_makes: "تمام کمپنیاں",
       all_trans: "تمام ٹرانسمیشن",
+      tab_new_cars: "نئی گاڑیاں",
+      tab_bikes: "موٹر سائیکلز",
 
       // About Page
       about_eyebrow: "پاکستان کا روزمرہ مارکیٹ رہنما",
@@ -698,6 +706,24 @@
     // Gold & Silver (exact individual match)
     if (s.includes("silver") || s.includes("chandi")) return `${IMG_BASE}/items/silver-bar.jpg`;
     if (s.includes("gold") || fallbackCat === "gold") return `${IMG_BASE}/items/gold-bar.jpg`;
+
+    // Industrial Commodities (Coal, Biomass, Chemicals)
+    if (s.includes("coal") || s.includes("koyla")) return `${IMG_BASE}/items/coal.jpg`;
+    if (s.includes("biomass") || s.includes("husk") || s.includes("pellet") || s.includes("corn cob")) return `${IMG_BASE}/items/biomass.jpg`;
+    if (s.includes("caustic") || s.includes("soda ash") || s.includes("pvc") || s.includes("sulfuric") || s.includes("chemical")) return `${IMG_BASE}/items/chemicals.jpg`;
+
+    // Motorbikes
+    if (s.includes("cd 70") || s.includes("pridor")) return `${IMG_BASE}/items/bike-cd70.jpg`;
+    if (s.includes("cg 125")) return `${IMG_BASE}/items/bike-cg125.jpg`;
+    if (s.includes("ybr") || s.includes("yamaha")) return `${IMG_BASE}/items/bike-ybr125.jpg`;
+    if (s.includes("gd 110") || s.includes("gs 150")) return `${IMG_BASE}/items/bike-suzuki.jpg`;
+
+    // Kissan Mandi & Fertilizers
+    if (s.includes("wheat") || s.includes("gandum") || s.includes("paddy") || s.includes("dhan")) return `${IMG_BASE}/items/wheat-grain.jpg`;
+    if (s.includes("cotton") || s.includes("kapas")) return `${IMG_BASE}/items/cotton.jpg`;
+    if (s.includes("maize") || s.includes("makai") || s.includes("corn")) return `${IMG_BASE}/items/maize.jpg`;
+    if (s.includes("urea") || s.includes("dap") || s.includes("nitrophos") || s.includes("fertilizer")) return `${IMG_BASE}/items/fertilizer.jpg`;
+    if (s.includes("sugarcane") || s.includes("ganna")) return `${IMG_BASE}/items/sugar.jpg`;
 
     // Individual Cars
     if (s.includes("alto")) return `${IMG_BASE}/items/suzuki-alto.jpg`;

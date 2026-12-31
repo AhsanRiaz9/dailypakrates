@@ -221,6 +221,72 @@
         "max_price": 220,
         "avg_price": 210
       }
+    ],
+    "kissan_mandi": [
+      {
+        "name": "Wheat (Gandum)",
+        "urdu": "گندم (فی من)",
+        "unit": "40 Kg",
+        "min_price": 3700,
+        "max_price": 4300,
+        "avg_price": 4000
+      },
+      {
+        "name": "Cotton (Kapas / Phutti)",
+        "urdu": "کپاس / پھٹی",
+        "unit": "40 Kg",
+        "min_price": 7800,
+        "max_price": 8800,
+        "avg_price": 8300
+      },
+      {
+        "name": "Maize (Makai / Corn)",
+        "urdu": "مکئی",
+        "unit": "40 Kg",
+        "min_price": 2400,
+        "max_price": 2900,
+        "avg_price": 2650
+      },
+      {
+        "name": "Paddy (Dhan / Super Kernel)",
+        "urdu": "دھان (سپر کرنل)",
+        "unit": "40 Kg",
+        "min_price": 4200,
+        "max_price": 4900,
+        "avg_price": 4550
+      },
+      {
+        "name": "Sugarcane (Ganna)",
+        "urdu": "گنا",
+        "unit": "40 Kg",
+        "min_price": 425,
+        "max_price": 475,
+        "avg_price": 450
+      },
+      {
+        "name": "Sona Urea Fertilizer (FFC)",
+        "urdu": "سونا یوریا کھاد",
+        "unit": "50 Kg Bag",
+        "min_price": 4450,
+        "max_price": 4750,
+        "avg_price": 4600
+      },
+      {
+        "name": "DAP Fertilizer (Engro / FFC)",
+        "urdu": "ڈی اے پی کھاد",
+        "unit": "50 Kg Bag",
+        "min_price": 16200,
+        "max_price": 17000,
+        "avg_price": 16600
+      },
+      {
+        "name": "Nitrophos (NP) Fertilizer",
+        "urdu": "نائٹروفاس کھاد",
+        "unit": "50 Kg Bag",
+        "min_price": 8200,
+        "max_price": 8800,
+        "avg_price": 8500
+      }
     ]
   }
 }

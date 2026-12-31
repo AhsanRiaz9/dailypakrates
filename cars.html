@@ -65,14 +65,19 @@
         </div>
       </div>
 
-      <!-- New Car Prices Table -->
+      <!-- New Cars & Motorbikes Prices Panel -->
       <div class="panel">
         <div class="panel-toolbar">
+          <div class="pill-group" id="vehicle-type-pills">
+            <button type="button" class="pill-btn active" data-vtype="new_cars" data-i18n="tab_new_cars">New Cars</button>
+            <button type="button" class="pill-btn" data-vtype="motorbikes" data-i18n="tab_bikes">Motorbikes</button>
+          </div>
           <div class="pill-group" id="make-pills">
             <button type="button" class="pill-btn active" data-make="all" data-i18n="all_makes">All Makes</button>
             <button type="button" class="pill-btn" data-make="Suzuki">Suzuki</button>
             <button type="button" class="pill-btn" data-make="Toyota">Toyota</button>
             <button type="button" class="pill-btn" data-make="Honda">Honda</button>
+            <button type="button" class="pill-btn" data-make="Yamaha">Yamaha</button>
           </div>
           <div class="filter-inputs">
             <select id="trans-filter" class="select">
@@ -114,8 +119,15 @@
     DPR.renderChrome("cars");
 
     let carsData = null;
+    let activeVehicleType = "new_cars";
     let activeMake = "all";
     let carsView = "cards";
+
+    function getLiquidFuels() {
+      return (carsData?.sections?.fuel_prices || []).filter((f) =>
+        (f.unit || "").toLowerCase().includes("liter")
+      );
+    }
 
     function renderFuelCards() {
       const fuels = carsData?.sections?.fuel_prices || [];
@@ -129,8 +141,9 @@
         )
         .join("");
 
+      const liquidFuels = getLiquidFuels();
       const fuelSel = document.getElementById("calc-fuel-type");
-      fuelSel.innerHTML = fuels
+      fuelSel.innerHTML = liquidFuels
         .map((f, idx) => `<option value="${idx}">${f.name} (${DPR.formatPKR(f.price, 2)}/L)</option>`)
         .join("");
 
@@ -138,7 +151,7 @@
     }
 
     function updateFuelCalc() {
-      const fuels = carsData?.sections?.fuel_prices || [];
+      const fuels = getLiquidFuels();
       const f = fuels[Number(document.getElementById("calc-fuel-type").value || 0)];
       if (!f) return;
       const dist = Math.max(0, Number(document.getElementById("calc-distance").value || 0));
@@ -158,9 +171,10 @@
       const q = (document.getElementById("cars-search").value || "").trim().toLowerCase();
       const trans = document.getElementById("trans-filter").value;
 
-      const rows = (carsData.sections.new_cars || []).filter((c) => {
+      const list = carsData.sections[activeVehicleType] || [];
+      const rows = list.filter((c) => {
         if (activeMake !== "all" && c.make !== activeMake) return false;
-        if (trans !== "all" && c.transmission !== trans) return false;
+        if (trans !== "all" && !(c.transmission || "").toLowerCase().includes(trans.toLowerCase())) return false;
         if (!q) return true;
         return (
           (c.make || "").toLowerCase().includes(q) ||
@@ -225,6 +239,17 @@
         document.querySelectorAll("[data-cars-view]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         carsView = btn.getAttribute("data-cars-view");
+        renderCarsTable();
+      });
+    });
+
+    document.querySelectorAll("[data-vtype]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-vtype]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeVehicleType = btn.getAttribute("data-vtype");
+        activeMake = "all";
+        document.querySelectorAll("[data-make]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-make") === "all"));
         renderCarsTable();
       });
     });

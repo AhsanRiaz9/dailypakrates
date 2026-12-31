@@ -29,6 +29,18 @@
         "unit": "Per Liter",
         "price": 183.55,
         "change": 0.0
+      },
+      {
+        "name": "LPG Domestic Cylinder (11.8 Kg)",
+        "unit": "11.8 Kg Cylinder (OGRA)",
+        "price": 3296.0,
+        "change": 0.0
+      },
+      {
+        "name": "LPG Commercial Cylinder (45.4 Kg)",
+        "unit": "45.4 Kg Cylinder (OGRA)",
+        "price": 12682.0,
+        "change": 0.0
       }
     ],
     "new_cars": [
@@ -101,6 +113,71 @@
         "engine": "1500cc Turbo",
         "transmission": "Automatic",
         "price": 8834000
+      }
+    ],
+    "motorbikes": [
+      {
+        "make": "Honda",
+        "model": "CD 70",
+        "engine": "70cc",
+        "transmission": "4-Speed Manual",
+        "price": 159900
+      },
+      {
+        "make": "Honda",
+        "model": "CD 70 Dream",
+        "engine": "70cc",
+        "transmission": "4-Speed Manual",
+        "price": 170900
+      },
+      {
+        "make": "Honda",
+        "model": "Pridor",
+        "engine": "100cc",
+        "transmission": "4-Speed Manual",
+        "price": 211900
+      },
+      {
+        "make": "Honda",
+        "model": "CG 125",
+        "engine": "125cc",
+        "transmission": "4-Speed Manual",
+        "price": 238500
+      },
+      {
+        "make": "Honda",
+        "model": "CG 125S (Self-Start)",
+        "engine": "125cc",
+        "transmission": "5-Speed Manual",
+        "price": 286900
+      },
+      {
+        "make": "Yamaha",
+        "model": "YBR 125",
+        "engine": "125cc",
+        "transmission": "5-Speed Manual",
+        "price": 466000
+      },
+      {
+        "make": "Yamaha",
+        "model": "YBR 125G",
+        "engine": "125cc",
+        "transmission": "5-Speed Manual",
+        "price": 485000
+      },
+      {
+        "make": "Suzuki",
+        "model": "GD 110S",
+        "engine": "110cc",
+        "transmission": "4-Speed Manual",
+        "price": 359000
+      },
+      {
+        "make": "Suzuki",
+        "model": "GS 150",
+        "engine": "150cc",
+        "transmission": "5-Speed Manual",
+        "price": 389000
       }
     ]
   }

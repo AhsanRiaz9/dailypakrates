@@ -152,14 +152,17 @@ PRICE_BOUNDS: dict[str, tuple[float, float]] = {
     "fruits": (30, 5_000),
     "chicken_eggs": (150, 2_500),
     "grocery_rashan": (80, 10_000),
+    "kissan_mandi": (200, 40_000),
     "sariya_per_ton": (120_000, 650_000),
     "sariya_per_kg": (120, 650),
     "cement": (700, 4_000),
     "grey_structure": (20, 50_000),
     "finishing_sanitary": (50, 150_000),
     "solar_energy": (5_000, 1_500_000),
-    "fuel": (90, 700),
+    "industrial_commodities": (30, 150_000),
+    "fuel": (90, 25_000),
     "new_cars": (1_200_000, 60_000_000),
+    "motorbikes": (100_000, 1_500_000),
 }
 
 logging.basicConfig(
@@ -451,7 +454,7 @@ def validate_gold(sections: dict[str, Any], existing_sections: dict[str, Any] | 
 
 def validate_sabzi(sections: dict[str, Any], existing_sections: dict[str, Any] | None = None) -> dict[str, Any]:
     out: dict[str, list[dict[str, Any]]] = {}
-    for sec in ("vegetables", "fruits", "chicken_eggs", "grocery_rashan"):
+    for sec in ("vegetables", "fruits", "chicken_eggs", "grocery_rashan", "kissan_mandi"):
         valid = []
         for item in sections.get(sec, []):
             mn, mx, avg = item.get("min_price"), item.get("max_price"), item.get("avg_price")
@@ -484,12 +487,14 @@ def validate_sariya(sections: dict[str, Any], existing_sections: dict[str, Any] 
         "grey_structure": [{**i, "price": round(i["price"])} for i in sections.get("grey_structure", []) if in_bounds(i.get("price"), "grey_structure")],
         "finishing_sanitary": [{**i, "price": round(i["price"])} for i in sections.get("finishing_sanitary", []) if in_bounds(i.get("price"), "finishing_sanitary")],
         "solar_energy": [{**i, "price": round(i["price"])} for i in sections.get("solar_energy", []) if in_bounds(i.get("price"), "solar_energy")],
+        "industrial_commodities": [{**i, "price": round(i["price"])} for i in sections.get("industrial_commodities", []) if in_bounds(i.get("price"), "industrial_commodities")],
     }
 
 
 def validate_cars(sections: dict[str, Any], existing_sections: dict[str, Any] | None = None) -> dict[str, Any]:
     prev_fuel = {i.get("name"): i for i in (existing_sections or {}).get("fuel_prices", [])}
     prev_cars = {(i.get("make"), i.get("model")): i for i in (existing_sections or {}).get("new_cars", [])}
+    prev_bikes = {(i.get("make"), i.get("model")): i for i in (existing_sections or {}).get("motorbikes", [])}
 
     valid_fuels = []
     for item in sections.get("fuel_prices", []):
@@ -519,7 +524,18 @@ def validate_cars(sections: dict[str, Any], existing_sections: dict[str, Any] | 
             logger.warning("[cars] Car spike/outlier rejected for %s %s (%s vs prev %s); keeping previous.", item.get("make"), item.get("model"), price, old_price)
             valid_cars.append(old_item)
 
-    return {"fuel_prices": valid_fuels, "new_cars": valid_cars}
+    valid_bikes = []
+    for item in sections.get("motorbikes", []):
+        price = item.get("price")
+        old_item = prev_bikes.get((item.get("make"), item.get("model")))
+        old_price = old_item.get("price") if old_item else None
+        if in_bounds(price, "motorbikes") and within_spike(float(price), old_price, max_pct=0.20):
+            valid_bikes.append({**item, "price": round(price)})
+        elif old_item:
+            logger.warning("[cars] Bike spike/outlier rejected for %s %s (%s vs prev %s); keeping previous.", item.get("make"), item.get("model"), price, old_price)
+            valid_bikes.append(old_item)
+
+    return {"fuel_prices": valid_fuels, "new_cars": valid_cars, "motorbikes": valid_bikes}
 
 
 VALIDATORS = {

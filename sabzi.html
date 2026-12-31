@@ -62,6 +62,7 @@
             <button type="button" class="pill-btn" data-sec="fruits" data-i18n="pill_fruits">Fruits</button>
             <button type="button" class="pill-btn" data-sec="chicken_eggs" data-i18n="pill_poultry">Chicken &amp; Eggs</button>
             <button type="button" class="pill-btn" data-sec="grocery_rashan" data-i18n="pill_rashan">Daily Rashan</button>
+            <button type="button" class="pill-btn" data-sec="kissan_mandi" data-i18n="pill_kissan">Kissan &amp; Fertilizer</button>
           </div>
           <div class="filter-inputs">
             <input type="search" id="sabzi-search" class="input" data-i18n-placeholder="search_placeholder" placeholder="Search items or brands..." />
@@ -122,7 +123,7 @@
       let rows = [];
       const keys =
         currentSec === "all"
-          ? ["vegetables", "fruits", "chicken_eggs", "grocery_rashan"]
+          ? ["vegetables", "fruits", "chicken_eggs", "grocery_rashan", "kissan_mandi"]
           : [currentSec];
       keys.forEach((k) => {
         (sabziData.sections[k] || []).forEach((item) => rows.push({ ...item, _cat: k }));
