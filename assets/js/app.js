@@ -707,6 +707,10 @@
     if (s.includes("silver") || s.includes("chandi")) return `${IMG_BASE}/items/silver-bar.jpg`;
     if (s.includes("gold") || fallbackCat === "gold") return `${IMG_BASE}/items/gold-bar.jpg`;
 
+    // Fuel & LPG Cylinders
+    if (s.includes("lpg") || s.includes("cylinder")) return `${IMG_BASE}/items/lpg-cylinder.jpg`;
+    if (s.includes("petrol") || s.includes("diesel") || s.includes("kerosene")) return `${IMG_BASE}/items/fuel-pump.jpg`;
+
     // Industrial Commodities (Coal, Biomass, Chemicals)
     if (s.includes("coal") || s.includes("koyla")) return `${IMG_BASE}/items/coal.jpg`;
     if (s.includes("biomass") || s.includes("husk") || s.includes("pellet") || s.includes("corn cob")) return `${IMG_BASE}/items/biomass.jpg`;

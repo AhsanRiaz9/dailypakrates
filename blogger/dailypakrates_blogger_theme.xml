@@ -215,6 +215,8 @@
       if (s.includes("steel") || s.includes("sariya")) return IMG + "/items/steel-rebar.jpg";
       if (s.includes("silver") || s.includes("chandi")) return IMG + "/items/silver-bar.jpg";
       if (s.includes("gold") || cat === "gold") return IMG + "/items/gold-bar.jpg";
+      if (s.includes("lpg") || s.includes("cylinder")) return IMG + "/items/lpg-cylinder.jpg";
+      if (s.includes("petrol") || s.includes("diesel") || s.includes("kerosene")) return IMG + "/items/fuel-pump.jpg";
       if (s.includes("coal") || s.includes("koyla")) return IMG + "/items/coal.jpg";
       if (s.includes("biomass") || s.includes("husk") || s.includes("pellet") || s.includes("corn cob")) return IMG + "/items/biomass.jpg";
       if (s.includes("caustic") || s.includes("soda ash") || s.includes("pvc") || s.includes("sulfuric") || s.includes("chemical")) return IMG + "/items/chemicals.jpg";
@@ -626,7 +628,7 @@
       root.innerHTML =
         heroHtml("cars-banner.jpg", ur ? "سرکاری فیول ریٹس اور آٹو ریٹ لسٹ" : "Official Fuel Notifications & Automaker Lists", ur ? "پاکستان میں پیٹرول، ڈیزل، LPG اور نئی گاڑیوں/بائیکس کی قیمتیں" : "Petrol, Diesel, LPG & New Car / Bike Prices in Pakistan", ur ? "فی لیٹر پیٹرول اور ڈیزل کی سرکاری قیمتیں، LPG سلنڈر ریٹ، سفر کا خرچ کیلکولیٹر اور سوزوکی، ٹویوٹا، ہونڈا و یاماہا کی نئی ریٹ لسٹ۔" : "Today's official per-liter fuel rates, OGRA LPG cylinder prices, trip fuel calculator, and latest ex-factory prices for Cars & Motorbikes.", true) +
         '<main class="section"><div class="container">' +
-          '<div class="fuel-grid">' + fuels.map(function (f) { return '<div class="fuel-card"><div class="fuel-card-name">' + f.name + '</div><div class="fuel-card-price num">' + pkr(f.price, 2) + '</div><div class="fuel-card-unit">' + f.unit + '</div></div>'; }).join("") + '</div>' +
+          '<div class="fuel-grid">' + fuels.map(function (f) { return '<div class="fuel-card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img src="' + itemImg(f.name, "cars") + '" alt="' + f.name + '" width="38" height="38" style="width:38px;height:38px;border-radius:8px;object-fit:cover;flex-shrink:0;" loading="lazy" /><div class="fuel-card-name" style="margin:0;">' + f.name + '</div></div><div class="fuel-card-price num">' + pkr(f.price, 2) + '</div><div class="fuel-card-unit">' + f.unit + '</div></div>'; }).join("") + '</div>' +
           '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'سفر کے پیٹرول خرچ کا کیلکولیٹر' : 'Trip Fuel Cost Calculator') + '</h2><p class="section-desc" style="margin-bottom:16px;">' + (ur ? 'آج کے پیٹرول اور ڈیزل ریٹس کے مطابق اپنے سفر کے ایندھن کا خرچ معلوم کریں۔' : "Estimate your exact travel fuel budget using today's Petrol & Diesel prices.") + '</p><div class="form-grid">' +
             '<div class="field"><label>Fuel Type</label><select id="f-type" class="select">' + liquidFuels.map(function (f, i) { return '<option value="' + i + '">' + f.name + ' (' + pkr(f.price, 2) + '/L)</option>'; }).join("") + '</select></div>' +
             '<div class="field"><label>Trip Distance (KM)</label><input id="f-dist" type="number" class="input num" value="380" min="1" step="10" /></div>' +
