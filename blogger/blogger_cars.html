@@ -1,0 +1,261 @@
+<!-- DailyPakRates — Petrol, Diesel & New Car Prices Widget for Blogger -->
+<!-- Paste this snippet in Blogger HTML View (<>) and replace AhsanRiaz9 below. -->
+<div id="dpr-cars-widget" class="dpr-c-wrap">
+  <style>
+    .dpr-c-wrap {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      max-width: 900px;
+      margin: 16px auto;
+      color: #1f2937;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    .dpr-c-header {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #ffffff;
+      padding: 18px 20px;
+    }
+    .dpr-c-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .dpr-c-meta {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dpr-c-fuel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      padding: 16px 18px;
+      background: #fef2f2;
+      border-bottom: 1px solid #fecaca;
+    }
+    .dpr-c-fuel-card {
+      background: #ffffff;
+      border: 1px solid #fee2e2;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .dpr-c-fuel-name {
+      font-size: 0.82rem;
+      color: #6b7280;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .dpr-c-fuel-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #991b1b;
+    }
+    .dpr-c-fuel-unit {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+    .dpr-c-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dpr-c-subtitle {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #111827;
+    }
+    .dpr-c-search {
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 210px;
+      flex: 1;
+      max-width: 280px;
+    }
+    .dpr-c-table-wrap {
+      overflow-x: auto;
+    }
+    .dpr-c-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .dpr-c-table th {
+      background: #f3f4f6;
+      color: #374151;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 600;
+      border-bottom: 2px solid #e5e7eb;
+      white-space: nowrap;
+    }
+    .dpr-c-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .dpr-c-table tbody tr:hover {
+      background: #fef2f2;
+    }
+    .dpr-c-price {
+      font-weight: 700;
+      color: #991b1b;
+      white-space: nowrap;
+    }
+    .dpr-c-status {
+      padding: 28px 18px;
+      text-align: center;
+      color: #6b7280;
+    }
+    .dpr-c-footer {
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      color: #6b7280;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+    }
+  </style>
+
+  <div class="dpr-c-header">
+    <h2 id="dpr-cars-title">Today Petrol, Diesel &amp; New Car Prices in Pakistan</h2>
+    <div class="dpr-c-meta">
+      <span id="dpr-cars-updated">Loading latest rates...</span>
+      <span id="dpr-cars-source"></span>
+    </div>
+  </div>
+
+  <div id="dpr-fuel-grid" class="dpr-c-fuel-grid">
+    <div class="dpr-c-status">Loading fuel prices...</div>
+  </div>
+
+  <div class="dpr-c-controls">
+    <div class="dpr-c-subtitle">New Car Prices in Pakistan (Ex-Factory)</div>
+    <input type="search" id="dpr-cars-search" class="dpr-c-search" placeholder="Search car (e.g. Alto, Civic)..." />
+  </div>
+
+  <div class="dpr-c-table-wrap">
+    <div id="dpr-cars-body" class="dpr-c-status">Fetching latest car prices...</div>
+  </div>
+
+  <div class="dpr-c-footer">
+    Note: Fuel prices follow official OGRA/Ministry of Finance notifications. Car prices are Ex-Factory PKR (excluding freight &amp; WHT).
+  </div>
+</div>
+
+<script>
+(function () {
+  // Replace AhsanRiaz9 with your GitHub username
+  const IS_LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const DATA_URL = IS_LOCAL
+    ? "/data/cars.json"
+    : "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/data/cars.json";
+
+  const fuelGrid = document.getElementById("dpr-fuel-grid");
+  const bodyEl = document.getElementById("dpr-cars-body");
+  const titleEl = document.getElementById("dpr-cars-title");
+  const updatedEl = document.getElementById("dpr-cars-updated");
+  const sourceEl = document.getElementById("dpr-cars-source");
+  const searchInput = document.getElementById("dpr-cars-search");
+
+  let dataset = null;
+
+  function formatPKR(val, decimals) {
+    return "Rs. " + Number(val || 0).toLocaleString("en-PK", {
+      minimumFractionDigits: decimals || 0,
+      maximumFractionDigits: decimals || 0
+    });
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "Updated Today";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "Updated: " + iso;
+    return "Updated: " + d.toLocaleString("en-PK", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Asia/Karachi"
+    }) + " PKT";
+  }
+
+  function renderFuel() {
+    const fuels = (dataset && dataset.sections && dataset.sections.fuel_prices) || [];
+    if (!fuels.length) {
+      fuelGrid.innerHTML = '<div class="dpr-c-status">Fuel prices unavailable.</div>';
+      return;
+    }
+    fuelGrid.innerHTML = fuels.map(function (f) {
+      return '<div class="dpr-c-fuel-card">' +
+        '<div class="dpr-c-fuel-name">' + f.name + '</div>' +
+        '<div class="dpr-c-fuel-price">' + formatPKR(f.price, 2) + '</div>' +
+        '<div class="dpr-c-fuel-unit">' + (f.unit || 'Per Liter') + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderCars() {
+    if (!dataset || !dataset.sections) return;
+    const query = (searchInput.value || "").trim().toLowerCase();
+    const rows = (dataset.sections.new_cars || []).filter(function (c) {
+      if (!query) return true;
+      return (c.make || "").toLowerCase().includes(query) ||
+             (c.model || "").toLowerCase().includes(query) ||
+             (c.engine || "").toLowerCase().includes(query);
+    });
+
+    if (!rows.length) {
+      bodyEl.innerHTML = '<div class="dpr-c-status">No matching car models found.</div>';
+      return;
+    }
+
+    let html = '<table class="dpr-c-table"><thead><tr>' +
+      '<th>Make</th><th>Model / Variant</th><th>Engine</th><th>Transmission</th><th>Ex-Factory Price</th>' +
+      '</tr></thead><tbody>';
+
+    rows.forEach(function (c) {
+      html += '<tr>' +
+        '<td><strong>' + c.make + '</strong></td>' +
+        '<td>' + c.model + '</td>' +
+        '<td>' + (c.engine || '-') + '</td>' +
+        '<td>' + (c.transmission || '-') + '</td>' +
+        '<td class="dpr-c-price">' + formatPKR(c.price, 0) + '</td>' +
+      '</tr>';
+    });
+
+    html += '</tbody></table>';
+    bodyEl.innerHTML = html;
+  }
+
+  searchInput.addEventListener("input", renderCars);
+
+  fetch(DATA_URL)
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      dataset = data;
+      if (data.title) titleEl.textContent = data.title;
+      updatedEl.textContent = formatDate(data.last_updated);
+      if (data.source) sourceEl.textContent = "Source: " + data.source;
+      renderFuel();
+      renderCars();
+    })
+    .catch(function () {
+      fuelGrid.innerHTML = "";
+      bodyEl.innerHTML = '<div class="dpr-c-status">Unable to load live fuel &amp; car prices right now. Please refresh.</div>';
+      updatedEl.textContent = "Connection error";
+    });
+})();
+</script>

@@ -1,0 +1,85 @@
+{
+  "category": "gold",
+  "title": "Today Gold & Silver (Chandi) Rates in Pakistan",
+  "currency": "PKR",
+  "last_updated": "2026-12-31T12:00:00+05:00",
+  "source": "All Pakistan Gems and Jewellers Sarafa Association (APGJSA)",
+  "sections": {
+    "gold_rates": [
+      {
+        "karat": "24K Gold (Pure)",
+        "urdu": "24 قیراط خالص سونا",
+        "per_tola": 389500,
+        "per_10g": 333940,
+        "per_gram": 33394
+      },
+      {
+        "karat": "22K Gold",
+        "urdu": "22 قیراط سونا",
+        "per_tola": 357038,
+        "per_10g": 306112,
+        "per_gram": 30611
+      },
+      {
+        "karat": "21K Gold",
+        "urdu": "21 قیراط سونا",
+        "per_tola": 340809,
+        "per_10g": 292198,
+        "per_gram": 29220
+      },
+      {
+        "karat": "18K Gold",
+        "urdu": "18 قیراط سونا",
+        "per_tola": 292122,
+        "per_10g": 250455,
+        "per_gram": 25046
+      }
+    ],
+    "silver_rates": [
+      {
+        "name": "Silver (Chandi) 24K",
+        "urdu": "خالص چاندی",
+        "per_tola": 4604,
+        "per_10g": 3947,
+        "per_gram": 395
+      }
+    ],
+    "city_rates": [
+      {
+        "city": "Karachi Sarafa Bazar",
+        "urdu": "کراچی صرافہ بازار",
+        "gold_24k_tola": 389500,
+        "gold_22k_tola": 357038,
+        "silver_tola": 4604
+      },
+      {
+        "city": "Lahore Sarafa Bazar",
+        "urdu": "لاہور صرافہ بازار",
+        "gold_24k_tola": 389500,
+        "gold_22k_tola": 357038,
+        "silver_tola": 4604
+      },
+      {
+        "city": "Islamabad / Rawalpindi",
+        "urdu": "اسلام آباد / راولپنڈی",
+        "gold_24k_tola": 389500,
+        "gold_22k_tola": 357038,
+        "silver_tola": 4604
+      },
+      {
+        "city": "Peshawar Sarafa Bazar",
+        "urdu": "پشاور صرافہ بازار",
+        "gold_24k_tola": 389500,
+        "gold_22k_tola": 357038,
+        "silver_tola": 4604
+      },
+      {
+        "city": "Quetta Sarafa Bazar",
+        "urdu": "کوئٹہ صرافہ بازار",
+        "gold_24k_tola": 389500,
+        "gold_22k_tola": 357038,
+        "silver_tola": 4604
+      }
+    ]
+  }
+}

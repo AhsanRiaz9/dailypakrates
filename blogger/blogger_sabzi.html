@@ -1,0 +1,289 @@
+<!-- DailyPakRates — Sabzi Mandi, Fruit & Chicken Rates Widget for Blogger -->
+<!-- Paste this snippet in Blogger HTML View (<>) and replace AhsanRiaz9 below. -->
+<div id="dpr-sabzi-widget" class="dpr-wrap">
+  <style>
+    .dpr-wrap {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      max-width: 900px;
+      margin: 16px auto;
+      color: #1f2937;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    .dpr-header {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      padding: 18px 20px;
+    }
+    .dpr-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .dpr-meta {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dpr-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dpr-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dpr-tab {
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #374151;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dpr-tab.active {
+      background: #047857;
+      color: #ffffff;
+      border-color: #047857;
+    }
+    .dpr-search {
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 210px;
+      flex: 1;
+      max-width: 280px;
+    }
+    .dpr-table-wrap {
+      overflow-x: auto;
+    }
+    .dpr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .dpr-table th {
+      background: #f3f4f6;
+      color: #374151;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 600;
+      border-bottom: 2px solid #e5e7eb;
+      white-space: nowrap;
+    }
+    .dpr-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: middle;
+    }
+    .dpr-table tbody tr:hover {
+      background: #f0fdf4;
+    }
+    .dpr-item-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dpr-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #e5e7eb;
+      flex-shrink: 0;
+    }
+    .dpr-urdu {
+      display: block;
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+    .dpr-price {
+      font-weight: 700;
+      color: #065f46;
+      white-space: nowrap;
+    }
+    .dpr-status {
+      padding: 28px 18px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+    .dpr-footer {
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      color: #6b7280;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+    }
+  </style>
+
+  <div class="dpr-header">
+    <h2 id="dpr-sabzi-title">Today Sabzi Mandi, Fruit &amp; Chicken Rates in Pakistan</h2>
+    <div class="dpr-meta">
+      <span id="dpr-sabzi-updated">Loading latest rates...</span>
+      <span id="dpr-sabzi-source"></span>
+    </div>
+  </div>
+
+  <div class="dpr-controls">
+    <div class="dpr-tabs" role="tablist">
+      <button type="button" class="dpr-tab active" data-sec="vegetables">Vegetables (Sabzi)</button>
+      <button type="button" class="dpr-tab" data-sec="fruits">Fruits</button>
+      <button type="button" class="dpr-tab" data-sec="chicken_eggs">Chicken &amp; Eggs</button>
+    </div>
+    <input type="search" id="dpr-sabzi-search" class="dpr-search" placeholder="Search item (e.g. Aloo, Tomato)..." />
+  </div>
+
+  <div class="dpr-table-wrap">
+    <div id="dpr-sabzi-body" class="dpr-status">Fetching today's market rates...</div>
+  </div>
+
+  <div class="dpr-footer">
+    Note: Prices are in Pakistani Rupees (PKR) and may vary slightly by city and local retail market.
+  </div>
+</div>
+
+<script>
+(function () {
+  // Replace AhsanRiaz9 with your GitHub username
+  const IS_LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const CDN_ROOT = "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main";
+  const DATA_URL = IS_LOCAL ? "/data/sabzi.json" : (CDN_ROOT + "/data/sabzi.json");
+  const IMG_BASE = IS_LOCAL ? "/assets/images" : (CDN_ROOT + "/assets/images");
+
+  function getThumb(name) {
+    const s = (name || "").toLowerCase();
+    if (s.includes("potato") || s.includes("aloo")) return IMG_BASE + "/items/potato.jpg";
+    if (s.includes("onion") || s.includes("piyaz")) return IMG_BASE + "/items/onion.jpg";
+    if (s.includes("tomato") || s.includes("tamatar")) return IMG_BASE + "/items/tomato.jpg";
+    if (s.includes("garlic")) return IMG_BASE + "/items/garlic-ginger.jpg";
+    if (s.includes("ginger")) return IMG_BASE + "/items/ginger.jpg";
+    if (s.includes("chili")) return IMG_BASE + "/items/chili.jpg";
+    if (s.includes("cauliflower")) return IMG_BASE + "/items/cauliflower.jpg";
+    if (s.includes("pea")) return IMG_BASE + "/items/peas.jpg";
+    if (s.includes("spinach")) return IMG_BASE + "/items/spinach.jpg";
+    if (s.includes("carrot")) return IMG_BASE + "/items/carrot.jpg";
+    if (s.includes("apple")) return IMG_BASE + "/items/apple-fruit.jpg";
+    if (s.includes("banana")) return IMG_BASE + "/items/banana.jpg";
+    if (s.includes("kinnow")) return IMG_BASE + "/items/kinnow.jpg";
+    if (s.includes("guava")) return IMG_BASE + "/items/guava.jpg";
+    if (s.includes("pomegranate")) return IMG_BASE + "/items/pomegranate.jpg";
+    if (s.includes("chicken meat")) return IMG_BASE + "/items/chicken-meat.jpg";
+    if (s.includes("chicken") || s.includes("broiler")) return IMG_BASE + "/items/chicken.jpg";
+    if (s.includes("egg")) return IMG_BASE + "/items/eggs.jpg";
+    if (s.includes("flour") || s.includes("atta")) return IMG_BASE + "/items/flour.jpg";
+    if (s.includes("sugar")) return IMG_BASE + "/items/sugar.jpg";
+    if (s.includes("oil")) return IMG_BASE + "/items/oil.jpg";
+    if (s.includes("rice")) return IMG_BASE + "/items/rice.jpg";
+    if (s.includes("daal")) return IMG_BASE + "/items/daal.jpg";
+    if (s.includes("milk")) return IMG_BASE + "/items/milk.jpg";
+    return IMG_BASE + "/sabzi-banner.jpg";
+  }
+
+  const root = document.getElementById("dpr-sabzi-widget");
+  const bodyEl = document.getElementById("dpr-sabzi-body");
+  const titleEl = document.getElementById("dpr-sabzi-title");
+  const updatedEl = document.getElementById("dpr-sabzi-updated");
+  const sourceEl = document.getElementById("dpr-sabzi-source");
+  const searchInput = document.getElementById("dpr-sabzi-search");
+  const tabs = root.querySelectorAll(".dpr-tab");
+
+  let dataset = null;
+  let activeSection = "vegetables";
+
+  function formatPKR(val) {
+    return "Rs. " + Number(val || 0).toLocaleString("en-PK");
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "Updated Today";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "Updated: " + iso;
+    return "Updated: " + d.toLocaleString("en-PK", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Asia/Karachi"
+    }) + " PKT";
+  }
+
+  function render() {
+    if (!dataset || !dataset.sections) return;
+    const query = (searchInput.value || "").trim().toLowerCase();
+    const rows = (dataset.sections[activeSection] || []).filter(function (item) {
+      if (!query) return true;
+      return (item.name || "").toLowerCase().includes(query) ||
+             (item.urdu || "").toLowerCase().includes(query);
+    });
+
+    if (!rows.length) {
+      bodyEl.innerHTML = '<div class="dpr-status">No matching items found.</div>';
+      return;
+    }
+
+    let html = '<table class="dpr-table"><thead><tr>' +
+      '<th>Item</th><th>Unit</th><th>Min Price</th><th>Max Price</th><th>Average</th>' +
+      '</tr></thead><tbody>';
+
+    rows.forEach(function (item) {
+      html += '<tr>' +
+        '<td><div class="dpr-item-cell"><img class="dpr-thumb" src="' + getThumb(item.name) + '" alt="' + item.name + '" loading="lazy" /><div><strong>' + item.name + '</strong>' +
+          (item.urdu ? '<span class="dpr-urdu">' + item.urdu + '</span>' : '') +
+        '</div></div></td>' +
+        '<td>' + (item.unit || '1 Kg') + '</td>' +
+        '<td>' + formatPKR(item.min_price) + '</td>' +
+        '<td>' + formatPKR(item.max_price) + '</td>' +
+        '<td class="dpr-price">' + formatPKR(item.avg_price) + '</td>' +
+      '</tr>';
+    });
+
+    html += '</tbody></table>';
+    bodyEl.innerHTML = html;
+  }
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tabs.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeSection = btn.getAttribute("data-sec");
+      render();
+    });
+  });
+
+  searchInput.addEventListener("input", render);
+
+  fetch(DATA_URL)
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      dataset = data;
+      if (data.title) titleEl.textContent = data.title;
+      updatedEl.textContent = formatDate(data.last_updated);
+      if (data.source) sourceEl.textContent = "Source: " + data.source;
+      render();
+    })
+    .catch(function () {
+      bodyEl.innerHTML = '<div class="dpr-status">Unable to load live rates right now. Please refresh in a moment.</div>';
+      updatedEl.textContent = "Connection error";
+    });
+})();
+</script>

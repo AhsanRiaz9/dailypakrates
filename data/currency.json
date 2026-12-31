@@ -1,0 +1,83 @@
+{
+  "category": "currency",
+  "title": "Today Currency Exchange Rates in Pakistan (PKR)",
+  "currency": "PKR",
+  "last_updated": "2026-12-31T12:00:00+05:00",
+  "source": "Forex Association of Pakistan (Open Market) & State Bank of Pakistan (Interbank)",
+  "sections": {
+    "forex_rates": [
+      {
+        "code": "USD",
+        "name": "US Dollar",
+        "urdu": "امریکی ڈالر",
+        "buying": 277.1,
+        "selling": 278.9,
+        "interbank": 276.45
+      },
+      {
+        "code": "SAR",
+        "name": "Saudi Riyal",
+        "urdu": "سعودی ریال",
+        "buying": 75.1,
+        "selling": 75.8,
+        "interbank": 73.68
+      },
+      {
+        "code": "AED",
+        "name": "UAE Dirham",
+        "urdu": "اماراتی درہم",
+        "buying": 76.75,
+        "selling": 77.6,
+        "interbank": 75.29
+      },
+      {
+        "code": "GBP",
+        "name": "British Pound",
+        "urdu": "برطانوی پاؤنڈ",
+        "buying": 357.12,
+        "selling": 365.01,
+        "interbank": 353.22
+      },
+      {
+        "code": "EUR",
+        "name": "Euro",
+        "urdu": "یورو",
+        "buying": 297.85,
+        "selling": 304.7,
+        "interbank": 293.64
+      },
+      {
+        "code": "CAD",
+        "name": "Canadian Dollar",
+        "urdu": "کینیڈین ڈالر",
+        "buying": 193.47,
+        "selling": 199.47,
+        "interbank": 192.5
+      },
+      {
+        "code": "AUD",
+        "name": "Australian Dollar",
+        "urdu": "آسٹریلین ڈالر",
+        "buying": 187.3,
+        "selling": 194.4,
+        "interbank": 179.46
+      },
+      {
+        "code": "QAR",
+        "name": "Qatari Riyal",
+        "urdu": "قطری ریال",
+        "buying": 75.67,
+        "selling": 78.68,
+        "interbank": 75.9
+      },
+      {
+        "code": "KWD",
+        "name": "Kuwaiti Dinar",
+        "urdu": "کویتی دینار",
+        "buying": 884.55,
+        "selling": 895.6,
+        "interbank": 897.5
+      }
+    ]
+  }
+}

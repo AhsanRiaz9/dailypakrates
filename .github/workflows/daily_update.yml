@@ -1,0 +1,87 @@
+name: DailyPakRates Automated Market Update
+
+on:
+  schedule:
+    # 1. 9:00 AM PKT (04:00 UTC) — Sabzi Mandi, Fruits, Chicken & Rashan
+    - cron: '0 4 * * *'
+    # 2. 12:00 PM PKT (07:00 UTC) — Sariya, Cement, Construction & Solar
+    - cron: '0 7 * * *'
+    # 3. 1:45 PM PKT (08:45 UTC) — Gold, Silver & Currency (APGJSA Afternoon Session)
+    - cron: '45 8 * * *'
+    # 4. 5:30 PM PKT (12:30 UTC) — Gold, Silver & Currency (Market Closing Rate)
+    - cron: '30 12 * * *'
+    # 5. 5:00 AM PKT (00:00 UTC) on 1st & 12:30 AM PKT (19:30 UTC on 15th) on 16th — Fortnightly Petrol/Diesel
+    - cron: '0 0 1 * *'
+    - cron: '30 19 15 * *'
+    # 6. 10:00 AM PKT (05:00 UTC) Every Monday — Weekly Car Price Check
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      category:
+        description: 'Market category to update'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - gold
+          - currency
+          - gold,currency
+          - sabzi
+          - sariya
+          - cars
+
+permissions:
+  contents: write
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Determine target category
+        id: target
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "category=${{ inputs.category }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 4 * * *" ]; then
+            echo "category=sabzi" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 7 * * *" ]; then
+            echo "category=sariya" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "45 8 * * *" ] || [ "${{ github.event.schedule }}" = "30 12 * * *" ]; then
+            echo "category=gold,currency" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 0 1 * *" ] || [ "${{ github.event.schedule }}" = "30 19 15 * *" ] || [ "${{ github.event.schedule }}" = "0 5 * * 1" ]; then
+            echo "category=cars" >> "$GITHUB_OUTPUT"
+          else
+            echo "category=all" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch live Pakistani market rates (Gemini + Google Search Grounding)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          UPDATE_CATEGORY: ${{ steps.target.outputs.category }}
+        run: python update_rates.py --category "$UPDATE_CATEGORY"
+
+      - name: Commit & push updated JSON files
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.json
+          if git diff --staged --quiet; then
+            echo "No rate changes detected; skipping commit."
+          else
+            PKT_DATE=$(TZ="Asia/Karachi" date "+%Y-%m-%d %I:%M %p PKT")
+            git commit -m "chore(rates): update ${{ steps.target.outputs.category }} rates ($PKT_DATE)"
+            git push
+          fi

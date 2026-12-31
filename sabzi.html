@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabzi Mandi, Fruits, Chicken &amp; Daily Rashan Rates — DailyPakRates</title>
+  <meta name="description" content="Today's Sabzi Mandi vegetable prices, seasonal fruits, live broiler chicken, farm eggs, and daily rashan (atta, sugar, oil, rice, daal) rates across Pakistan." />
+  <link rel="canonical" href="https://dailypakrates.pk/sabzi.html" />
+  <meta property="og:title" content="Sabzi Mandi, Fruits, Chicken & Daily Rashan Rates — DailyPakRates" />
+  <meta property="og:description" content="Daily Pakistani vegetable, fruit, poultry, and grocery rashan rates updated every morning." />
+  <meta property="og:image" content="https://dailypakrates.pk/assets/images/sabzi-banner.jpg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="hero hero-compact" style="background-image: url('assets/images/sabzi-banner.jpg');">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="sabzi_eyebrow">Daily Fresh Produce &amp; Kitchen Essentials</span>
+        </div>
+        <h1 class="hero-title" data-i18n="sabzi_title">Today's Sabzi Mandi, Fruits, Chicken &amp; Rashan Rates</h1>
+        <p class="hero-subtitle" data-i18n="sabzi_subtitle">
+          Check daily vegetable, seasonal fruit, broiler chicken, farm eggs, flour, sugar, cooking oil, and daal prices across Pakistan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Visual Produce & Rashan Category Cards with Real Photography -->
+      <div class="cat-grid" style="margin-bottom: 30px;">
+        <div class="cat-card" style="cursor:pointer;" onclick="selectSabziCategory('vegetables')">
+          <div class="cat-img-wrap" style="height: 155px;">
+            <img src="assets/images/sabzi-banner.jpg" alt="Fresh Pakistani Vegetables" />
+            <span class="cat-pill" data-i18n="pill_veg">Vegetables</span>
+          </div>
+        </div>
+        <div class="cat-card" style="cursor:pointer;" onclick="selectSabziCategory('fruits')">
+          <div class="cat-img-wrap" style="height: 155px;">
+            <img src="assets/images/fruits-card.jpg" alt="Fresh Pakistani Seasonal Fruits" />
+            <span class="cat-pill" data-i18n="pill_fruits">Fruits</span>
+          </div>
+        </div>
+        <div class="cat-card" style="cursor:pointer;" onclick="selectSabziCategory('grocery_rashan')">
+          <div class="cat-img-wrap" style="height: 155px;">
+            <img src="assets/images/poultry-grocery-card.jpg" alt="Chicken, Eggs and Daily Grocery Rashan" />
+            <span class="cat-pill" data-i18n="pill_rashan">Daily Rashan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="pill-group" role="tablist">
+            <button type="button" class="pill-btn active" data-sec="all" data-i18n="pill_all">All Items</button>
+            <button type="button" class="pill-btn" data-sec="vegetables" data-i18n="pill_veg">Vegetables</button>
+            <button type="button" class="pill-btn" data-sec="fruits" data-i18n="pill_fruits">Fruits</button>
+            <button type="button" class="pill-btn" data-sec="chicken_eggs" data-i18n="pill_poultry">Chicken &amp; Eggs</button>
+            <button type="button" class="pill-btn" data-sec="grocery_rashan" data-i18n="pill_rashan">Daily Rashan</button>
+          </div>
+          <div class="filter-inputs">
+            <input type="search" id="sabzi-search" class="input" data-i18n-placeholder="search_placeholder" placeholder="Search items or brands..." />
+            <select id="sabzi-sort" class="select">
+              <option value="default" data-i18n="sort_default">Sort: Default</option>
+              <option value="low" data-i18n="sort_low">Price: Low to High</option>
+              <option value="high" data-i18n="sort_high">Price: High to Low</option>
+            </select>
+            <div class="view-toggle" role="group" aria-label="View Mode">
+              <button type="button" class="view-btn active" data-sabzi-view="table">Table</button>
+              <button type="button" class="view-btn" data-sabzi-view="cards">Cards</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <div id="sabzi-table-body" class="table-empty" data-i18n="loading">Loading today's rates...</div>
+        </div>
+
+        <div class="panel-footer">
+          <span id="sabzi-updated"></span>
+          <span id="sabzi-source"></span>
+        </div>
+      </div>
+
+      <!-- Helpful Consumer Guide -->
+      <article class="card" style="margin-top:34px; display:grid; gap:14px; line-height:1.8;">
+        <h2 class="section-title" style="font-size:1.3rem; margin:0;">Wholesale Sabzi Mandi vs. Retail Kitchen Rates</h2>
+        <p style="margin:0; color:var(--slate-700);">Every morning around 8:00 AM PKT, provincial Market Committees issue official wholesale and retail rate bands for essential vegetables, seasonal fruits, and poultry. Prices shown above reflect typical Grade-A market ranges so families can check fair prices before shopping for potatoes, onions, tomatoes, live broiler chicken, farm eggs, wheat flour (atta), sugar, and pulses.</p>
+        <p style="margin:0; color:var(--slate-700);">Seasonal arrivals from Punjab, Sindh, and Balochistan often cause rapid price changes in tomatoes, onions, and kinnow. Comparing today's <a href="cars.html" style="color:var(--emerald-700); font-weight:700;">Diesel &amp; Petrol Prices</a> also helps explain inter-city farm transport shifts. Need other household benchmarks? Check <a href="gold.html" style="color:var(--emerald-700); font-weight:700;">Gold &amp; Silver Rates</a> or <a href="sariya.html" style="color:var(--emerald-700); font-weight:700;">Construction &amp; Solar Rates</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    DPR.renderChrome("sabzi");
+
+    let sabziData = null;
+    let currentSec = location.hash === "#fruits" ? "fruits" : "all";
+    let sabziView = "table";
+
+    function selectSabziCategory(sec) {
+      currentSec = sec;
+      document.querySelectorAll("[data-sec]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-sec") === sec);
+      });
+      renderSabzi();
+    }
+
+    function renderSabzi() {
+      if (!sabziData || !sabziData.sections) return;
+      const q = (document.getElementById("sabzi-search").value || "").trim().toLowerCase();
+      const sort = document.getElementById("sabzi-sort").value;
+
+      let rows = [];
+      const keys =
+        currentSec === "all"
+          ? ["vegetables", "fruits", "chicken_eggs", "grocery_rashan"]
+          : [currentSec];
+      keys.forEach((k) => {
+        (sabziData.sections[k] || []).forEach((item) => rows.push({ ...item, _cat: k }));
+      });
+
+      if (q) {
+        rows = rows.filter(
+          (r) =>
+            (r.name || "").toLowerCase().includes(q) ||
+            (r.urdu || "").toLowerCase().includes(q)
+        );
+      }
+
+      if (sort === "low") rows.sort((a, b) => a.avg_price - b.avg_price);
+      if (sort === "high") rows.sort((a, b) => b.avg_price - a.avg_price);
+
+      const mount = document.getElementById("sabzi-table-body");
+      if (!rows.length) {
+        mount.innerHTML = `<div class="table-empty">${DPR.t("no_results")}</div>`;
+        return;
+      }
+
+      const isUr = DPR.getLang() === "ur";
+      if (sabziView === "cards") {
+        mount.innerHTML = `<div class="product-grid">${rows
+          .map((r) => {
+            const title = isUr && r.urdu ? r.urdu : r.name;
+            const sub = isUr ? r.name : r.urdu || "";
+            return `<div class="product-card">
+              <div class="product-card-img">
+                <img src="${DPR.getItemImage(r.name, r._cat)}" alt="${title}" loading="lazy" />
+                <span class="product-card-badge">${r.unit || "1 Kg"}</span>
+              </div>
+              <div class="product-card-body">
+                <div class="product-card-title">${title}</div>
+                ${sub ? `<div class="product-card-sub">${sub}</div>` : ""}
+                <div class="product-card-footer">
+                  <span class="badge badge-slate num">${DPR.formatPKR(r.min_price)} – ${DPR.formatPKR(r.max_price)}</span>
+                  <span class="product-card-price num">${DPR.formatPKR(r.avg_price)}</span>
+                </div>
+              </div>
+            </div>`;
+          })
+          .join("")}</div>`;
+      } else {
+        mount.innerHTML = `<table class="data-table"><thead><tr>
+          <th>${DPR.t("th_item")}</th>
+          <th>${DPR.t("th_unit")}</th>
+          <th>${DPR.t("th_min")}</th>
+          <th>${DPR.t("th_max")}</th>
+          <th>${DPR.t("th_avg")}</th>
+        </tr></thead><tbody>${rows
+          .map(
+            (r) => `<tr>
+            <td>${DPR.renderItemCell(isUr && r.urdu ? r.urdu : r.name, isUr ? r.name : r.urdu || "", r.name, r._cat)}</td>
+            <td><span class="badge badge-slate">${r.unit || "1 Kg"}</span></td>
+            <td class="num">${DPR.formatPKR(r.min_price)}</td>
+            <td class="num">${DPR.formatPKR(r.max_price)}</td>
+            <td class="price-highlight num">${DPR.formatPKR(r.avg_price)}</td>
+          </tr>`
+          )
+          .join("")}</tbody></table>`;
+      }
+
+      document.getElementById("sabzi-updated").textContent =
+        DPR.t("updated_label") + " " + DPR.formatPKT(sabziData.last_updated);
+      document.getElementById("sabzi-source").textContent =
+        DPR.t("source_label") + " " + (sabziData.source || "Market Committee");
+    }
+
+    document.querySelectorAll("[data-sabzi-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sabzi-view]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        sabziView = btn.getAttribute("data-sabzi-view");
+        renderSabzi();
+      });
+    });
+
+    document.querySelectorAll("[data-sec]").forEach((btn) => {
+      btn.addEventListener("click", () => selectSabziCategory(btn.getAttribute("data-sec")));
+    });
+
+    document.getElementById("sabzi-search").addEventListener("input", renderSabzi);
+    document.getElementById("sabzi-sort").addEventListener("change", renderSabzi);
+
+    DPR.loadCategory("sabzi").then((data) => {
+      sabziData = data;
+      selectSabziCategory(currentSec);
+    });
+
+    window.addEventListener("dpr:langchange", renderSabzi);
+  </script>
+</body>
+</html>

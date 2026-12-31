@@ -1,0 +1,259 @@
+<!-- DailyPakRates — Sariya (Steel) & Cement Rates Widget for Blogger -->
+<!-- Paste this snippet in Blogger HTML View (<>) and replace AhsanRiaz9 below. -->
+<div id="dpr-sariya-widget" class="dpr-s-wrap">
+  <style>
+    .dpr-s-wrap {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      max-width: 900px;
+      margin: 16px auto;
+      color: #1f2937;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    .dpr-s-header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #ffffff;
+      padding: 18px 20px;
+    }
+    .dpr-s-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .dpr-s-meta {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dpr-s-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dpr-s-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dpr-s-tab {
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #374151;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dpr-s-tab.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .dpr-s-search {
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 210px;
+      flex: 1;
+      max-width: 280px;
+    }
+    .dpr-s-table-wrap {
+      overflow-x: auto;
+    }
+    .dpr-s-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .dpr-s-table th {
+      background: #f3f4f6;
+      color: #374151;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 600;
+      border-bottom: 2px solid #e5e7eb;
+      white-space: nowrap;
+    }
+    .dpr-s-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .dpr-s-table tbody tr:hover {
+      background: #eff6ff;
+    }
+    .dpr-s-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .dpr-s-price {
+      font-weight: 700;
+      color: #1e3a8a;
+      white-space: nowrap;
+    }
+    .dpr-s-status {
+      padding: 28px 18px;
+      text-align: center;
+      color: #6b7280;
+    }
+    .dpr-s-footer {
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      color: #6b7280;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+    }
+  </style>
+
+  <div class="dpr-s-header">
+    <h2 id="dpr-sariya-title">Today Sariya (Steel) &amp; Cement Rates in Pakistan</h2>
+    <div class="dpr-s-meta">
+      <span id="dpr-sariya-updated">Loading latest rates...</span>
+      <span id="dpr-sariya-source"></span>
+    </div>
+  </div>
+
+  <div class="dpr-s-controls">
+    <div class="dpr-s-tabs" role="tablist">
+      <button type="button" class="dpr-s-tab active" data-sec="sariya_brands">Steel / Sariya Rates</button>
+      <button type="button" class="dpr-s-tab" data-sec="cement_brands">Cement Bag Rates</button>
+    </div>
+    <input type="search" id="dpr-sariya-search" class="dpr-s-search" placeholder="Search brand (e.g. Amreli, DG)..." />
+  </div>
+
+  <div class="dpr-s-table-wrap">
+    <div id="dpr-sariya-body" class="dpr-s-status">Fetching today's construction rates...</div>
+  </div>
+
+  <div class="dpr-s-footer">
+    Note: Steel rates are ex-mill/dealer averages per metric ton (1,000 Kg) &amp; per Kg. Cement prices are per 50 Kg OPC bag.
+  </div>
+</div>
+
+<script>
+(function () {
+  // Replace AhsanRiaz9 with your GitHub username
+  const IS_LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const DATA_URL = IS_LOCAL
+    ? "/data/sariya.json"
+    : "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/data/sariya.json";
+
+  const root = document.getElementById("dpr-sariya-widget");
+  const bodyEl = document.getElementById("dpr-sariya-body");
+  const titleEl = document.getElementById("dpr-sariya-title");
+  const updatedEl = document.getElementById("dpr-sariya-updated");
+  const sourceEl = document.getElementById("dpr-sariya-source");
+  const searchInput = document.getElementById("dpr-sariya-search");
+  const tabs = root.querySelectorAll(".dpr-s-tab");
+
+  let dataset = null;
+  let activeSection = "sariya_brands";
+
+  function formatPKR(val) {
+    return "Rs. " + Number(val || 0).toLocaleString("en-PK");
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "Updated Today";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "Updated: " + iso;
+    return "Updated: " + d.toLocaleString("en-PK", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Asia/Karachi"
+    }) + " PKT";
+  }
+
+  function render() {
+    if (!dataset || !dataset.sections) return;
+    const query = (searchInput.value || "").trim().toLowerCase();
+    const rows = (dataset.sections[activeSection] || []).filter(function (item) {
+      if (!query) return true;
+      return (item.brand || "").toLowerCase().includes(query) ||
+             (item.grade || "").toLowerCase().includes(query) ||
+             (item.region || "").toLowerCase().includes(query);
+    });
+
+    if (!rows.length) {
+      bodyEl.innerHTML = '<div class="dpr-s-status">No matching brands found.</div>';
+      return;
+    }
+
+    let html = "";
+    if (activeSection === "sariya_brands") {
+      html = '<table class="dpr-s-table"><thead><tr>' +
+        '<th>Steel Brand</th><th>Grade</th><th>Rate Per Ton</th><th>Rate Per Kg</th>' +
+        '</tr></thead><tbody>';
+      rows.forEach(function (item) {
+        html += '<tr>' +
+          '<td><strong>' + item.brand + '</strong></td>' +
+          '<td><span class="dpr-s-badge">' + (item.grade || 'Grade 60') + '</span></td>' +
+          '<td class="dpr-s-price">' + formatPKR(item.price_per_ton) + '</td>' +
+          '<td class="dpr-s-price">' + formatPKR(item.price_per_kg) + '</td>' +
+        '</tr>';
+      });
+      html += '</tbody></table>';
+    } else {
+      html = '<table class="dpr-s-table"><thead><tr>' +
+        '<th>Cement Brand</th><th>Region</th><th>Unit</th><th>Price (PKR)</th>' +
+        '</tr></thead><tbody>';
+      rows.forEach(function (item) {
+        html += '<tr>' +
+          '<td><strong>' + item.brand + '</strong></td>' +
+          '<td>' + (item.region || 'Pakistan') + '</td>' +
+          '<td>' + (item.unit || '50 Kg Bag') + '</td>' +
+          '<td class="dpr-s-price">' + formatPKR(item.price) + '</td>' +
+        '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+
+    bodyEl.innerHTML = html;
+  }
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tabs.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeSection = btn.getAttribute("data-sec");
+      render();
+    });
+  });
+
+  searchInput.addEventListener("input", render);
+
+  fetch(DATA_URL)
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      dataset = data;
+      if (data.title) titleEl.textContent = data.title;
+      updatedEl.textContent = formatDate(data.last_updated);
+      if (data.source) sourceEl.textContent = "Source: " + data.source;
+      render();
+    })
+    .catch(function () {
+      bodyEl.innerHTML = '<div class="dpr-s-status">Unable to load live construction rates right now. Please refresh.</div>';
+      updatedEl.textContent = "Connection error";
+    });
+})();
+</script>
