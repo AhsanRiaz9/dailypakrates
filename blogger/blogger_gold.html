@@ -1,0 +1,127 @@
+<!-- DailyPakRates — Gold & Silver (Chandi) Rates + Zakat Calculator for Blogger -->
+<!-- Paste directly in Blogger Page/Post HTML View (<>) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many grams are in 1 Tola of gold in Pakistan?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In Pakistan's Sarafa Bazar, 1 Tola equals 11.664 grams. Official APGJSA gold rates are quoted per Tola and per 10 Grams." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Zakat Nisab for Gold and Silver in Pakistan?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Zakat Nisab is 7.5 Tola (87.48g) of Gold or 52.5 Tola (612.36g) of Silver, calculated at 2.5% of the current market value." }
+    }
+  ]
+}
+</script>
+
+<div id="dpr-gold-blogger" class="dpr-g-wrap">
+  <style>
+    .dpr-g-wrap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; max-width: 920px; margin: 16px auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.06); color: #0f172a; }
+    .dpr-g-hero { position: relative; padding: 24px 22px; color: #fff; background: linear-gradient(110deg, rgba(2,44,34,0.92), rgba(6,78,59,0.82)), url('https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/gold-banner.jpg') center/cover; }
+    .dpr-g-hero h2 { margin: 0 0 6px; font-size: 1.35rem; color: #fff; }
+    .dpr-g-meta { font-size: 0.84rem; opacity: 0.92; display: flex; flex-wrap: wrap; gap: 12px; }
+    .dpr-g-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; padding: 16px 18px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+    .dpr-g-card { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #d97706; border-radius: 10px; padding: 12px 14px; }
+    .dpr-g-cname { font-size: 0.82rem; font-weight: 700; color: #475569; }
+    .dpr-g-cprice { font-size: 1.28rem; font-weight: 800; color: #064e3b; margin: 4px 0 2px; }
+    .dpr-g-cunit { font-size: 0.76rem; color: #64748b; }
+    .dpr-g-calc { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; padding: 18px; border-bottom: 1px solid #e2e8f0; background: #fff; }
+    .dpr-g-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .dpr-g-field label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .dpr-g-field input, .dpr-g-field select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; box-sizing: border-box; }
+    .dpr-g-res { background: linear-gradient(135deg, #022c22, #065f46); color: #fff; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; }
+    .dpr-g-res-val { font-size: 1.65rem; font-weight: 800; margin: 4px 0; }
+    .dpr-g-scroll { overflow-x: auto; }
+    .dpr-g-tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .dpr-g-tbl th { background: #f8fafc; color: #475569; text-align: left; padding: 12px 16px; font-size: 0.82rem; border-bottom: 2px solid #e2e8f0; white-space: nowrap; }
+    .dpr-g-tbl td { padding: 11px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .dpr-g-item { display: flex; align-items: center; gap: 10px; }
+    .dpr-g-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid #e2e8f0; flex-shrink: 0; }
+    .dpr-g-price { font-weight: 800; color: #065f46; white-space: nowrap; }
+    .dpr-g-foot { padding: 12px 18px; font-size: 0.8rem; color: #64748b; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+    @media (max-width: 700px) { .dpr-g-calc { grid-template-columns: 1fr; } }
+  </style>
+
+  <div class="dpr-g-hero">
+    <h2>Today Gold &amp; Silver (Chandi) Rates in Pakistan</h2>
+    <div class="dpr-g-meta">
+      <span id="dpr-g-upd">Loading today's Sarafa Bazar rates...</span>
+      <span id="dpr-g-src"></span>
+    </div>
+  </div>
+
+  <div id="dpr-g-cards" class="dpr-g-cards"></div>
+
+  <div class="dpr-g-calc">
+    <div>
+      <strong style="display:block; margin-bottom:10px; font-size:0.98rem;">Gold &amp; Zakat Value Calculator (PKR)</strong>
+      <div class="dpr-g-fields">
+        <div class="dpr-g-field"><label>Purity</label><select id="dpr-g-karat"></select></div>
+        <div class="dpr-g-field"><label>Unit</label><select id="dpr-g-unit"><option value="tola">Tola (11.664g)</option><option value="gram">Grams</option></select></div>
+        <div class="dpr-g-field"><label>Quantity</label><input type="number" id="dpr-g-qty" value="1" min="0" step="0.5" /></div>
+      </div>
+    </div>
+    <div class="dpr-g-res">
+      <span style="font-size:0.8rem; color:#a7f3d0;">Estimated Gold Value</span>
+      <div id="dpr-g-total" class="dpr-g-res-val">--</div>
+      <div id="dpr-g-zakat" style="font-size:0.84rem; color:#ecfdf5;"></div>
+    </div>
+  </div>
+
+  <div class="dpr-g-scroll"><div id="dpr-g-table" style="padding:20px; text-align:center; color:#64748b;">Loading rates...</div></div>
+  <div class="dpr-g-foot">Note: Rates follow All Pakistan Gems and Jewellers Sarafa Association (APGJSA). Local jeweller making charges (mazdoori) are separate.</div>
+</div>
+
+<script>
+(function () {
+  const IS_LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const ROOT = IS_LOCAL ? "" : "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main";
+  const DATA_URL = ROOT + "/data/gold.json";
+  const IMG_BASE = ROOT + "/assets/images/items";
+  let data = null;
+
+  function pkr(v) { return "Rs. " + Number(v || 0).toLocaleString("en-PK"); }
+
+  function calc() {
+    if (!data) return;
+    const g = data.sections.gold_rates[Number(document.getElementById("dpr-g-karat").value || 0)];
+    if (!g) return;
+    const unit = document.getElementById("dpr-g-unit").value;
+    const qty = Math.max(0, Number(document.getElementById("dpr-g-qty").value || 0));
+    const total = Math.round(qty * (unit === "tola" ? g.per_tola : g.per_gram));
+    document.getElementById("dpr-g-total").textContent = pkr(total);
+    document.getElementById("dpr-g-zakat").textContent = "Zakat (2.5%): " + pkr(Math.round(total * 0.025));
+  }
+
+  fetch(DATA_URL).then(r => r.json()).then(d => {
+    data = d;
+    document.getElementById("dpr-g-upd").textContent = "Updated: " + new Date(d.last_updated).toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }) + " PKT";
+    document.getElementById("dpr-g-src").textContent = "Source: " + (d.source || "APGJSA");
+
+    const golds = d.sections.gold_rates || [];
+    const silvers = d.sections.silver_rates || [];
+    document.getElementById("dpr-g-cards").innerHTML = [
+      ...golds.slice(0, 3).map(g => '<div class="dpr-g-card"><div class="dpr-g-cname">' + g.karat + '</div><div class="dpr-g-cprice">' + pkr(g.per_tola) + '</div><div class="dpr-g-cunit">Per Tola (11.664g)</div></div>'),
+      ...silvers.slice(0, 1).map(s => '<div class="dpr-g-card"><div class="dpr-g-cname">' + s.name + '</div><div class="dpr-g-cprice">' + pkr(s.per_tola) + '</div><div class="dpr-g-cunit">Per Tola</div></div>')
+    ].join("");
+
+    const sel = document.getElementById("dpr-g-karat");
+    sel.innerHTML = golds.map((g, i) => '<option value="' + i + '">' + g.karat + '</option>').join("");
+    ["dpr-g-karat", "dpr-g-unit", "dpr-g-qty"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calc);
+      document.getElementById(id).addEventListener("change", calc);
+    });
+    calc();
+
+    const rows = [...golds, ...silvers.map(s => ({ karat: s.name, urdu: s.urdu, per_tola: s.per_tola, per_10g: s.per_10g, per_gram: s.per_gram, isSilver: true }))];
+    document.getElementById("dpr-g-table").innerHTML = '<table class="dpr-g-tbl"><thead><tr><th>Purity / Metal</th><th>Per Tola</th><th>Per 10 Grams</th><th>Per Gram</th></tr></thead><tbody>' +
+      rows.map(m => '<tr><td><div class="dpr-g-item"><img class="dpr-g-thumb" src="' + IMG_BASE + '/' + (m.isSilver ? 'silver-bar.jpg' : 'gold-bar.jpg') + '" alt="' + m.karat + '" loading="lazy" /><div><strong>' + m.karat + '</strong><div style="font-size:0.8rem;color:#64748b;">' + (m.urdu || '') + '</div></div></div></td><td class="dpr-g-price">' + pkr(m.per_tola) + '</td><td>' + pkr(m.per_10g) + '</td><td>' + pkr(m.per_gram) + '</td></tr>').join("") +
+      '</tbody></table>';
+  });
+})();
+</script>
