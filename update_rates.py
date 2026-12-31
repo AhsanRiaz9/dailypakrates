@@ -206,11 +206,47 @@ def load_json(path: Path) -> dict[str, Any]:
         return {"sections": {}}
 
 
-def save_json_atomic(path: Path, payload: dict[str, Any]) -> None:
+def save_json_atomic(path: Path, payload: dict[str, Any], compare_key: str = "sections") -> bool:
+    """Write to a temp file, verify valid JSON, compare against original, then atomically swap.
+
+    Returns True if the original file was updated, False if data was unchanged or invalid.
+    Always cleans up the temp file in a finally block so no leftover .tmp files remain.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tmp_path.replace(path)
+    try:
+        serialized = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+        with open(tmp_path, "w", encoding="utf-8") as fh:
+            fh.write(serialized)
+            fh.flush()
+            os.fsync(fh.fileno())
+
+        # Re-read and verify temp file is 100% valid, uncorrupted JSON before touching original
+        verified = json.loads(tmp_path.read_text(encoding="utf-8"))
+        if not isinstance(verified, dict) or not verified.get(compare_key):
+            logger.error("[atomic] Temp verification failed for %s; original file untouched.", path.name)
+            return False
+
+        # Compare new data vs existing data (ignoring last_updated timestamp)
+        if path.exists():
+            existing = load_json(path)
+            if existing.get(compare_key) == verified.get(compare_key):
+                logger.info("[atomic] No data change detected for %s; skipping write & deleting temp.", path.name)
+                return False
+
+        # Atomic replace: original file is never deleted or half-written
+        tmp_path.replace(path)
+        return True
+    except Exception as exc:
+        logger.error("[atomic] Safe write aborted for %s (%s); original file preserved.", path.name, exc)
+        return False
+    finally:
+        # Always guarantee temp file cleanup if it was not atomically moved
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
 
 
 def fetch_clean_text(session: requests.Session, url: str) -> str:
@@ -322,7 +358,9 @@ def update_currency_free() -> dict[str, Any]:
         "last_updated": datetime.now(PKT).isoformat(timespec="seconds"),
         "sections": {"forex_rates": updated_rows},
     }
-    save_json_atomic(path, payload)
+    changed = save_json_atomic(path, payload, compare_key="sections")
+    if not changed:
+        return {"category": "currency", "status": "UNCHANGED", "items": len(updated_rows), "sources": used_source, "method": "Free Forex API (0 AI)"}
     logger.info("[currency] Updated %d currencies via %s (0 Gemini quota used).", len(updated_rows), used_source)
     log_category_summary("currency", payload["sections"])
     return {"category": "currency", "status": "UPDATED", "items": len(updated_rows), "sources": used_source, "method": "Free Forex API (0 AI)"}
@@ -557,10 +595,20 @@ def update_category(client: genai.Client | None, category: str) -> dict[str, Any
     merged_sections: dict[str, Any] = dict(existing_sections)
     updated_any = False
     for sec_key, new_items in validated.items():
-        if new_items:
+        prev_items = existing_sections.get(sec_key, [])
+        # Guard against partial writes / dropped items: never allow a section to shrink
+        if new_items and len(new_items) >= len(prev_items):
             merged_sections[sec_key] = new_items
             updated_any = True
-            logger.info("[%s] Updated section '%s' (%d items).", category, sec_key, len(new_items))
+            logger.info("[%s] Verified section '%s' (%d items).", category, sec_key, len(new_items))
+        elif new_items and len(new_items) < len(prev_items):
+            logger.warning(
+                "[%s] Section '%s' returned fewer items (%d < %d); preserving previous complete list.",
+                category,
+                sec_key,
+                len(new_items),
+                len(prev_items),
+            )
         else:
             logger.warning("[%s] Section '%s' empty; preserved previous rows.", category, sec_key)
 
@@ -574,10 +622,13 @@ def update_category(client: genai.Client | None, category: str) -> dict[str, Any
         "last_updated": datetime.now(PKT).isoformat(timespec="seconds"),
         "sections": merged_sections,
     }
-    save_json_atomic(path, final_payload)
+    changed = save_json_atomic(path, final_payload, compare_key="sections")
+    new_total = sum(len(v) for v in merged_sections.values() if isinstance(v, list))
+    if not changed:
+        return {"category": category, "status": "UNCHANGED", "items": new_total, "sources": src_summary, "method": used_model}
+
     logger.info("[%s] Saved %s successfully.", category, path.name)
     log_category_summary(category, merged_sections)
-    new_total = sum(len(v) for v in merged_sections.values() if isinstance(v, list))
     return {"category": category, "status": "UPDATED", "items": new_total, "sources": src_summary, "method": used_model}
 
 
@@ -619,8 +670,11 @@ def rebuild_all_rates_json() -> None:
         p = DATA_DIR / f"{cat}.json"
         if p.exists():
             combined["categories"][cat] = load_json(p)
-    save_json_atomic(DATA_DIR / "all_rates.json", combined)
-    logger.info("Rebuilt data/all_rates.json (%d categories).", len(combined["categories"]))
+    changed = save_json_atomic(DATA_DIR / "all_rates.json", combined, compare_key="categories")
+    if changed:
+        logger.info("Rebuilt data/all_rates.json (%d categories).", len(combined["categories"]))
+    else:
+        logger.info("data/all_rates.json already up-to-date (no changes).")
 
 
 def parse_args() -> argparse.Namespace:
