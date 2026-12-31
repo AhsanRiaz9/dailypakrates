@@ -10,6 +10,8 @@
   <b:skin><![CDATA[
     .navbar, #navbar-iframe, #blogger-hidden-shell { display: none !important; height: 0 !important; visibility: hidden !important; }
     .footer-bottom { padding-bottom: 52px !important; }
+    html[data-theme="dark"] .data-table tbody tr:hover { background: rgba(16, 185, 129, 0.14) !important; }
+    html[data-theme="dark"] .nav-link:hover, html[data-theme="dark"] .nav-link.active { color: #6ee7b7 !important; background: rgba(16, 185, 129, 0.16) !important; }
   ]]></b:skin>
 </head>
 <body>
