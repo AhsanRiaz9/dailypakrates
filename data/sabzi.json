@@ -1,0 +1,226 @@
+{
+  "category": "sabzi",
+  "title": "Today Sabzi Mandi, Fruit & Chicken Rates in Pakistan",
+  "currency": "PKR",
+  "last_updated": "2026-12-31T09:00:00+05:00",
+  "city": "Lahore / Major Cities",
+  "source": "Punjab Sahulat Bazaars Authority (PSBA) & Market Committee Lahore",
+  "sections": {
+    "vegetables": [
+      {
+        "name": "Potato (Aloo)",
+        "urdu": "آلو",
+        "unit": "1 Kg",
+        "min_price": 40,
+        "max_price": 48,
+        "avg_price": 43
+      },
+      {
+        "name": "Onion (Piyaz)",
+        "urdu": "پیاز",
+        "unit": "1 Kg",
+        "min_price": 72,
+        "max_price": 85,
+        "avg_price": 78
+      },
+      {
+        "name": "Tomato (Tamatar)",
+        "urdu": "ٹماٹر",
+        "unit": "1 Kg",
+        "min_price": 90,
+        "max_price": 110,
+        "avg_price": 98
+      },
+      {
+        "name": "Garlic (Lehsan Desi)",
+        "urdu": "لہسن دیسی",
+        "unit": "1 Kg",
+        "min_price": 390,
+        "max_price": 430,
+        "avg_price": 405
+      },
+      {
+        "name": "Ginger (Adrak)",
+        "urdu": "ادرک",
+        "unit": "1 Kg",
+        "min_price": 480,
+        "max_price": 540,
+        "avg_price": 510
+      },
+      {
+        "name": "Green Chili (Sabz Mirch)",
+        "urdu": "سبز مرچ",
+        "unit": "1 Kg",
+        "min_price": 120,
+        "max_price": 150,
+        "avg_price": 135
+      },
+      {
+        "name": "Cauliflower (Phool Gobhi)",
+        "urdu": "پھول گوبھی",
+        "unit": "1 Kg",
+        "min_price": 55,
+        "max_price": 75,
+        "avg_price": 65
+      },
+      {
+        "name": "Peas (Matar)",
+        "urdu": "مٹر",
+        "unit": "1 Kg",
+        "min_price": 130,
+        "max_price": 160,
+        "avg_price": 145
+      },
+      {
+        "name": "Spinach (Palak)",
+        "urdu": "پالک",
+        "unit": "1 Kg",
+        "min_price": 40,
+        "max_price": 55,
+        "avg_price": 48
+      },
+      {
+        "name": "Carrot (Gajar)",
+        "urdu": "گاجر",
+        "unit": "1 Kg",
+        "min_price": 50,
+        "max_price": 70,
+        "avg_price": 60
+      }
+    ],
+    "fruits": [
+      {
+        "name": "Apple (Kala Kulu)",
+        "urdu": "سیب کالا کولو",
+        "unit": "1 Kg",
+        "min_price": 250,
+        "max_price": 310,
+        "avg_price": 280
+      },
+      {
+        "name": "Banana (Kela)",
+        "urdu": "کیلا",
+        "unit": "1 Dozen",
+        "min_price": 130,
+        "max_price": 170,
+        "avg_price": 150
+      },
+      {
+        "name": "Kinnow (Malta)",
+        "urdu": "کینو",
+        "unit": "1 Dozen",
+        "min_price": 160,
+        "max_price": 220,
+        "avg_price": 190
+      },
+      {
+        "name": "Guava (Amrood)",
+        "urdu": "امرود",
+        "unit": "1 Kg",
+        "min_price": 120,
+        "max_price": 160,
+        "avg_price": 140
+      },
+      {
+        "name": "Pomegranate (Anar)",
+        "urdu": "انار",
+        "unit": "1 Kg",
+        "min_price": 340,
+        "max_price": 420,
+        "avg_price": 380
+      }
+    ],
+    "chicken_eggs": [
+      {
+        "name": "Live Broiler Chicken (Wholesale)",
+        "urdu": "زندہ برائلر تھوک",
+        "unit": "1 Kg",
+        "min_price": 360,
+        "max_price": 375,
+        "avg_price": 368
+      },
+      {
+        "name": "Live Broiler Chicken (Retail)",
+        "urdu": "زندہ برائلر پرچون",
+        "unit": "1 Kg",
+        "min_price": 375,
+        "max_price": 390,
+        "avg_price": 382
+      },
+      {
+        "name": "Chicken Meat (Gosht)",
+        "urdu": "چکن گوشت",
+        "unit": "1 Kg",
+        "min_price": 545,
+        "max_price": 570,
+        "avg_price": 558
+      },
+      {
+        "name": "Farm Eggs (Anday)",
+        "urdu": "فارمی انڈے",
+        "unit": "1 Dozen",
+        "min_price": 325,
+        "max_price": 345,
+        "avg_price": 335
+      }
+    ],
+    "grocery_rashan": [
+      {
+        "name": "Wheat Flour (Atta 20 Kg)",
+        "urdu": "آٹا 20 کلو تھیلا",
+        "unit": "20 Kg Bag",
+        "min_price": 1750,
+        "max_price": 1900,
+        "avg_price": 1825
+      },
+      {
+        "name": "Sugar (Cheeni)",
+        "urdu": "چینی",
+        "unit": "1 Kg",
+        "min_price": 135,
+        "max_price": 148,
+        "avg_price": 142
+      },
+      {
+        "name": "Cooking Oil / Banaspati Ghee",
+        "urdu": "کوکنگ آئل / گھی",
+        "unit": "1 Liter/Kg",
+        "min_price": 510,
+        "max_price": 565,
+        "avg_price": 540
+      },
+      {
+        "name": "Super Basmati Rice (Chawal)",
+        "urdu": "سپر باسمتی چاول",
+        "unit": "1 Kg",
+        "min_price": 290,
+        "max_price": 340,
+        "avg_price": 315
+      },
+      {
+        "name": "Daal Chana",
+        "urdu": "دال چنا",
+        "unit": "1 Kg",
+        "min_price": 310,
+        "max_price": 350,
+        "avg_price": 330
+      },
+      {
+        "name": "Daal Masoor",
+        "urdu": "دال مسور",
+        "unit": "1 Kg",
+        "min_price": 280,
+        "max_price": 320,
+        "avg_price": 300
+      },
+      {
+        "name": "Fresh Milk (Doodh)",
+        "urdu": "تازہ دودھ",
+        "unit": "1 Liter",
+        "min_price": 195,
+        "max_price": 220,
+        "avg_price": 210
+      }
+    ]
+  }
+}

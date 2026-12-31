@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — DailyPakRates</title>
+  <meta name="description" content="Contact the DailyPakRates Pakistan Market Desk to report a local city rate, suggest a new market category, or discuss advertising partnerships." />
+  <link rel="canonical" href="https://dailypakrates.pk/contact.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="hero hero-compact" style="background-image: url('assets/images/hero-market.jpg');">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="contact_eyebrow">Market Desk &amp; Reader Support</span>
+        </div>
+        <h1 class="hero-title" data-i18n="contact_title">Contact DailyPakRates</h1>
+        <p class="hero-subtitle" data-i18n="contact_subtitle">
+          Want to report a local city price, suggest a new market category, or advertise with us? Send a message to our market desk below.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Pakistan Market Desk</h3>
+            <p style="margin:0; color:var(--slate-600); font-size:0.92rem;">
+              Lahore, Punjab — Pakistan<br />
+              Market Desk Hours: <strong>8:00 AM – 6:00 PM PKT (Mon–Sat)</strong>
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Report a Local City Price</h3>
+            <p style="margin:0; color:var(--slate-600); font-size:0.9rem;">
+              Help fellow citizens by sharing verified retail rates from Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, or Quetta.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Advertising &amp; Partnerships</h3>
+            <p style="margin:0; color:var(--slate-600); font-size:0.9rem;">
+              Steel dealers, builders, jewellers, and automotive brands can reach thousands of daily Pakistani buyers through DailyPakRates.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="contact-form" style="display:grid; gap:14px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-name" data-i18n="form_name">Your Name</label>
+                <input type="text" id="c-name" class="input" required />
+              </div>
+              <div class="field">
+                <label for="c-email" data-i18n="form_email">Email Address</label>
+                <input type="email" id="c-email" class="input" required />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-city" data-i18n="form_city">City (e.g. Lahore, Karachi, Islamabad)</label>
+                <input type="text" id="c-city" class="input" />
+              </div>
+              <div class="field">
+                <label for="c-topic" data-i18n="form_topic">Subject</label>
+                <select id="c-topic" class="select">
+                  <option value="rate">Report a Local Price</option>
+                  <option value="category">Suggest a New Market Rate</option>
+                  <option value="business">Advertising / Partnership</option>
+                  <option value="other">General Inquiry</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-msg" data-i18n="form_message">Your Message or Local Rate Update</label>
+              <textarea id="c-msg" class="input" rows="5" required></textarea>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-dark" data-i18n="form_submit">Send Message</button>
+            </div>
+            <div id="contact-toast" class="toast" data-i18n="form_success">
+              Thank you! Your message has been received by the DailyPakRates market desk.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    DPR.renderChrome("contact");
+
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("contact-toast").classList.add("show");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

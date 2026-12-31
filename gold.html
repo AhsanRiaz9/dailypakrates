@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Today Gold &amp; Silver (Chandi) Rates in Pakistan — DailyPakRates</title>
+  <meta name="description" content="Check today's 24K, 22K, 21K, and 18K Gold rate per tola & 10 grams and Silver (Chandi) prices across Karachi, Lahore, Islamabad, and Peshawar with our Gold & Zakat calculator." />
+  <link rel="canonical" href="https://dailypakrates.pk/gold.html" />
+  <meta property="og:title" content="Today Gold & Silver (Chandi) Rates in Pakistan — DailyPakRates" />
+  <meta property="og:description" content="Live 24K & 22K gold per tola and silver rates across Pakistani Sarafa Bazars with instant Gold & Zakat calculator." />
+  <meta property="og:image" content="https://dailypakrates.pk/assets/images/gold-banner.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many grams are in 1 Tola of gold in Pakistan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Pakistan's Sarafa Bazar, 1 Tola equals 11.664 grams. Standard gold prices are quoted both per Tola (11.664g) and per 10 Grams."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between 24K and 22K gold?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "24K gold is 99.9% pure bullion used for bars and biscuits, while 22K gold (91.6% pure) is mixed with durable metals and is the standard purity for Pakistani bridal and everyday jewelry."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="hero hero-compact" style="background-image: url('assets/images/gold-banner.jpg');">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="gold_eyebrow">All Pakistan Sarafa Bazar Rates</span>
+        </div>
+        <h1 class="hero-title" data-i18n="gold_title">Today's Gold &amp; Silver (Chandi) Rates in Pakistan</h1>
+        <p class="hero-subtitle" data-i18n="gold_subtitle">
+          Live 24K, 22K, 21K, and 18K gold rates per Tola, 10 Grams, and 1 Gram along with Silver rates across major Pakistani cities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Gold & Silver Highlight Cards -->
+      <div id="gold-cards" class="fuel-grid"></div>
+
+      <!-- Gold & Zakat Calculator -->
+      <div class="calc-grid" style="margin-bottom: 34px;">
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.3rem;" data-i18n="calc_gold_title">Gold &amp; Zakat Value Calculator</h2>
+          <p class="section-desc" style="margin-bottom:18px;" data-i18n="calc_gold_desc">
+            Calculate the instant market value of your gold jewelry or bullion in PKR.
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="calc-gold-karat" data-i18n="lbl_gold_karat">Select Gold Purity</label>
+              <select id="calc-gold-karat" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="calc-gold-unit" data-i18n="lbl_gold_unit">Weight Unit</label>
+              <select id="calc-gold-unit" class="select">
+                <option value="tola">Tola (11.664g)</option>
+                <option value="gram">Grams (g)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calc-gold-qty" data-i18n="lbl_gold_qty">Weight Quantity</label>
+              <input type="number" id="calc-gold-qty" class="input num" value="2" min="0" step="0.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="calc-result-label" data-i18n="est_gold_val">Estimated Gold Value</div>
+          <div id="calc-gold-total" class="calc-result-amount num">--</div>
+          <div id="calc-gold-breakdown" class="calc-breakdown"></div>
+        </div>
+      </div>
+
+      <!-- Gold & Silver Purity Table -->
+      <div class="panel" style="margin-bottom: 34px;">
+        <div class="table-scroll">
+          <div id="gold-purity-table" class="table-empty" data-i18n="loading">Loading today's rates...</div>
+        </div>
+        <div class="panel-footer">
+          <span id="gold-updated"></span>
+          <span id="gold-source"></span>
+        </div>
+      </div>
+
+      <!-- City-Wise Sarafa Bazar Table -->
+      <h2 class="section-title" style="margin-bottom: 16px;" data-i18n="gold_city_title">City-Wise Sarafa Bazar Rates</h2>
+      <div class="panel" style="margin-bottom: 34px;">
+        <div class="table-scroll">
+          <div id="gold-city-table" class="table-empty" data-i18n="loading">Loading today's rates...</div>
+        </div>
+      </div>
+
+      <!-- Helpful Consumer Guide (E-E-A-T & Anti-Thin-Content Value Add) -->
+      <article class="card" style="display:grid; gap:14px; line-height:1.8;">
+        <h2 class="section-title" style="font-size:1.3rem; margin:0;">Understanding Gold &amp; Silver Rates in Pakistan</h2>
+        <p style="margin:0; color:var(--slate-700);">Gold prices in Pakistan are benchmarked daily by the <strong>All Pakistan Sarafa Gems &amp; Jewellers Association</strong> based on two main factors: international bullion prices (USD per ounce) and the local <a href="currency.html" style="color:var(--emerald-700); font-weight:700;">USD to PKR Exchange Rate</a>. Because Pakistan imports gold in US Dollars, even a small movement in the Dollar rate immediately affects local 24K and 22K per-tola prices in Karachi, Lahore, Islamabad, and Peshawar.</p>
+        <p style="margin:0; color:var(--slate-700);"><strong>Buying Tip &amp; Zakat Nisab:</strong> Always confirm whether your jeweller is quoting pure bullion (24K) or jewelry gold (22K / 21K), and ask for a separate breakdown of making charges (<em>mazdoori</em>) and wastage (<em>kaat</em>). For annual Zakat calculation, Nisab is <strong>7.5 Tola (87.48 grams) of Gold</strong> or <strong>52.5 Tola (612.36 grams) of Silver</strong> — you can use our calculator above to check your exact 2.5% Zakat value in PKR. Planning household expenses? Also check today's <a href="sabzi.html" style="color:var(--emerald-700); font-weight:700;">Sabzi &amp; Rashan Rates</a> and <a href="cars.html" style="color:var(--emerald-700); font-weight:700;">Petrol &amp; Diesel Prices</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    DPR.renderChrome("gold");
+
+    let goldData = null;
+
+    function renderGold() {
+      if (!goldData?.sections) return;
+      const isUr = DPR.getLang() === "ur";
+      const golds = goldData.sections.gold_rates || [];
+      const silvers = goldData.sections.silver_rates || [];
+      const cities = goldData.sections.city_rates || [];
+
+      const topCards = [
+        ...golds.slice(0, 3).map((g) => ({
+          name: isUr && g.urdu ? g.urdu : g.karat,
+          price: g.per_tola,
+          unit: DPR.t("th_tola")
+        })),
+        ...silvers.slice(0, 1).map((s) => ({
+          name: isUr && s.urdu ? s.urdu : s.name,
+          price: s.per_tola,
+          unit: DPR.t("th_tola")
+        }))
+      ];
+
+      document.getElementById("gold-cards").innerHTML = topCards
+        .map(
+          (c) => `<div class="fuel-card" style="border-top-color: var(--gold-600);">
+          <div class="fuel-card-name">${c.name}</div>
+          <div class="fuel-card-price num">${DPR.formatPKR(c.price)}</div>
+          <div class="fuel-card-unit">${c.unit}</div>
+        </div>`
+        )
+        .join("");
+
+      const karatSel = document.getElementById("calc-gold-karat");
+      const prevIdx = karatSel.value || "0";
+      karatSel.innerHTML = golds
+        .map((g, idx) => `<option value="${idx}">${isUr && g.urdu ? g.urdu : g.karat}</option>`)
+        .join("");
+      karatSel.value = prevIdx;
+
+      const allMetals = [...golds, ...silvers.map((s) => ({ karat: s.name, urdu: s.urdu, per_tola: s.per_tola, per_10g: s.per_10g, per_gram: s.per_gram }))];
+      document.getElementById("gold-purity-table").innerHTML = `<table class="data-table"><thead><tr>
+        <th>${DPR.t("th_karat")}</th><th>${DPR.t("th_tola")}</th><th>${DPR.t("th_10g")}</th><th>${DPR.t("th_gram")}</th>
+      </tr></thead><tbody>${allMetals
+        .map(
+          (m) => `<tr>
+          <td>${DPR.renderItemCell(isUr && m.urdu ? m.urdu : m.karat, isUr ? m.karat : m.urdu || "", m.karat, "gold")}</td>
+          <td class="price-highlight num">${DPR.formatPKR(m.per_tola)}</td>
+          <td class="num">${DPR.formatPKR(m.per_10g)}</td>
+          <td class="num">${DPR.formatPKR(m.per_gram)}</td>
+        </tr>`
+        )
+        .join("")}</tbody></table>`;
+
+      document.getElementById("gold-city-table").innerHTML = `<table class="data-table"><thead><tr>
+        <th>${DPR.t("th_city")}</th><th>24K (${DPR.t("th_tola")})</th><th>22K (${DPR.t("th_tola")})</th><th>${isUr ? "چاندی (فی تولہ)" : "Silver (Per Tola)"}</th>
+      </tr></thead><tbody>${cities
+        .map(
+          (c) => `<tr>
+          <td><span class="item-primary">${isUr && c.urdu ? c.urdu : c.city}</span><span class="item-secondary">${isUr ? c.city : c.urdu || ""}</span></td>
+          <td class="price-highlight num">${DPR.formatPKR(c.gold_24k_tola)}</td>
+          <td class="num">${DPR.formatPKR(c.gold_22k_tola)}</td>
+          <td class="num">${DPR.formatPKR(c.silver_tola)}</td>
+        </tr>`
+        )
+        .join("")}</tbody></table>`;
+
+      document.getElementById("gold-updated").textContent =
+        DPR.t("updated_label") + " " + DPR.formatPKT(goldData.last_updated);
+      document.getElementById("gold-source").textContent =
+        DPR.t("source_label") + " " + (goldData.source || "Sarafa Bazar");
+
+      updateGoldCalc();
+    }
+
+    function updateGoldCalc() {
+      const golds = goldData?.sections?.gold_rates || [];
+      const g = golds[Number(document.getElementById("calc-gold-karat").value || 0)];
+      if (!g) return;
+      const unit = document.getElementById("calc-gold-unit").value;
+      const qty = Math.max(0, Number(document.getElementById("calc-gold-qty").value || 0));
+      const rate = unit === "tola" ? g.per_tola : g.per_gram;
+      const total = Math.round(qty * rate);
+      const zakat = Math.round(total * 0.025);
+
+      document.getElementById("calc-gold-total").textContent = DPR.formatPKR(total);
+      document.getElementById("calc-gold-breakdown").innerHTML = `
+        <div>${qty} ${unit === "tola" ? "Tola" : "Gram"} × <strong class="num">${DPR.formatPKR(rate)}</strong></div>
+        <div>${DPR.getLang() === "ur" ? "زکوٰۃ (2.5%):" : "Zakat (2.5%):"} <strong class="num">${DPR.formatPKR(zakat)}</strong></div>
+      `;
+    }
+
+    ["calc-gold-karat", "calc-gold-unit", "calc-gold-qty"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateGoldCalc);
+      document.getElementById(id).addEventListener("change", updateGoldCalc);
+    });
+
+    DPR.loadCategory("gold").then((data) => {
+      goldData = data;
+      renderGold();
+    });
+
+    window.addEventListener("dpr:langchange", renderGold);
+  </script>
+</body>
+</html>

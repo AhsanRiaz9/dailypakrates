@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Today Currency Exchange Rates in Pakistan (USD, SAR, AED) — DailyPakRates</title>
+  <meta name="description" content="Today's Open Market and Interbank USD, Saudi Riyal (SAR), UAE Dirham (AED), GBP, and Euro to PKR exchange rates in Pakistan with an instant currency converter." />
+  <link rel="canonical" href="https://dailypakrates.pk/currency.html" />
+  <meta property="og:title" content="Today Currency Exchange Rates in Pakistan (USD, SAR, AED) — DailyPakRates" />
+  <meta property="og:description" content="Live PKR buying, selling, and interbank rates for USD, SAR, AED, GBP, EUR, CAD, and AUD." />
+  <meta property="og:image" content="https://dailypakrates.pk/assets/images/currency-banner.jpg" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="hero hero-compact" style="background-image: url('assets/images/currency-banner.jpg');">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="curr_eyebrow">Pakistan Open Market &amp; Interbank Forex</span>
+        </div>
+        <h1 class="hero-title" data-i18n="curr_title">Today's Currency Exchange Rates in Pakistan</h1>
+        <p class="hero-subtitle" data-i18n="curr_subtitle">
+          Check daily US Dollar (USD), Saudi Riyal (SAR), UAE Dirham (AED), British Pound (GBP), and Euro rates in Pakistani Rupees.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Top 4 Forex Cards -->
+      <div id="forex-cards" class="fuel-grid"></div>
+
+      <!-- Instant Currency Converter -->
+      <div class="calc-grid" style="margin-bottom: 34px;">
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.3rem;" data-i18n="calc_curr_title">Instant Currency Converter</h2>
+          <p class="section-desc" style="margin-bottom:18px;" data-i18n="calc_curr_desc">
+            Convert foreign currencies into Pakistani Rupees (PKR) using today's Open Market rates.
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="calc-curr-code" data-i18n="lbl_curr_select">Select Currency</label>
+              <select id="calc-curr-code" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="calc-curr-amount" data-i18n="lbl_curr_amount">Amount</label>
+              <input type="number" id="calc-curr-amount" class="input num" value="100" min="0" step="10" />
+            </div>
+            <div class="field">
+              <label for="calc-curr-type" data-i18n="lbl_curr_type">Rate Type</label>
+              <select id="calc-curr-type" class="select">
+                <option value="selling">Open Market Selling</option>
+                <option value="buying">Open Market Buying</option>
+                <option value="interbank">Interbank Rate</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="calc-result-label" data-i18n="est_curr_val">Converted Value in PKR</div>
+          <div id="calc-curr-total" class="calc-result-amount num">--</div>
+          <div id="calc-curr-breakdown" class="calc-breakdown"></div>
+        </div>
+      </div>
+
+      <!-- Full Forex Table -->
+      <div class="panel">
+        <div class="panel-toolbar">
+          <h2 class="section-title" style="font-size:1.18rem; margin:0;" data-i18n="curr_title">Today's Currency Exchange Rates in Pakistan</h2>
+          <div class="filter-inputs">
+            <input type="search" id="curr-search" class="input" data-i18n-placeholder="search_placeholder" placeholder="Search items or brands..." />
+          </div>
+        </div>
+        <div class="table-scroll">
+          <div id="curr-table-body" class="table-empty" data-i18n="loading">Loading today's rates...</div>
+        </div>
+        <div class="panel-footer">
+          <span id="curr-updated"></span>
+          <span id="curr-source"></span>
+        </div>
+      </div>
+
+      <!-- Helpful Consumer Guide -->
+      <article class="card" style="margin-top:34px; display:grid; gap:14px; line-height:1.8;">
+        <h2 class="section-title" style="font-size:1.3rem; margin:0;">Open Market vs. Interbank Currency Rates in Pakistan</h2>
+        <p style="margin:0; color:var(--slate-700);">When checking foreign exchange rates in Pakistan, you will notice two benchmarks: <strong>Interbank rates</strong> (used by commercial banks for imports, exports, and international wire transfers) and <strong>Open Market rates</strong> (offered by licensed Exchange Companies for cash buying and selling of USD, Saudi Riyal, UAE Dirham, British Pound, and Euro).</p>
+        <p style="margin:0; color:var(--slate-700);">For overseas Pakistanis sending remittances from Saudi Arabia, UAE, UK, or the US, banking channels typically settle close to the Interbank buying rate with zero fee under the Pakistan Remittance Initiative (PRI). Exchange rate shifts also directly impact local <a href="gold.html" style="color:var(--emerald-700); font-weight:700;">Gold &amp; Silver Prices</a>, <a href="cars.html" style="color:var(--emerald-700); font-weight:700;">Petrol &amp; Imported Car Prices</a>, and <a href="sariya.html" style="color:var(--emerald-700); font-weight:700;">Solar Panel &amp; Steel Rates</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    DPR.renderChrome("currency");
+
+    let currData = null;
+
+    const FLAG_MAP = { USD: "us", SAR: "sa", AED: "ae", GBP: "gb", EUR: "eu", CAD: "ca", AUD: "au", QAR: "qa", KWD: "kw" };
+
+    function flagImg(code) {
+      const cc = FLAG_MAP[code] || "us";
+      return `<img src="assets/images/flags/${cc}.png" alt="${code}" style="width:28px; height:20px; object-fit:cover; border-radius:4px; border:1px solid var(--border); flex-shrink:0;" />`;
+    }
+
+    function renderCurrency() {
+      if (!currData?.sections) return;
+      const isUr = DPR.getLang() === "ur";
+      const list = currData.sections.forex_rates || [];
+
+      document.getElementById("forex-cards").innerHTML = list
+        .slice(0, 4)
+        .map(
+          (c) => `<div class="fuel-card">
+          <div class="fuel-card-name" style="display:flex; align-items:center; gap:8px;">${flagImg(c.code)}<span>${c.code} — ${isUr && c.urdu ? c.urdu : c.name}</span></div>
+          <div class="fuel-card-price num">${DPR.formatPKR(c.selling, 2)}</div>
+          <div class="fuel-card-unit">${DPR.t("th_buying")}: <span class="num">${DPR.formatPKR(c.buying, 2)}</span></div>
+        </div>`
+        )
+        .join("");
+
+      const sel = document.getElementById("calc-curr-code");
+      const prev = sel.value || "0";
+      sel.innerHTML = list
+        .map((c, idx) => `<option value="${idx}">${c.code} — ${isUr && c.urdu ? c.urdu : c.name}</option>`)
+        .join("");
+      sel.value = prev;
+
+      renderTable();
+      updateCurrCalc();
+    }
+
+    function renderTable() {
+      if (!currData?.sections) return;
+      const isUr = DPR.getLang() === "ur";
+      const q = (document.getElementById("curr-search").value || "").trim().toLowerCase();
+      const rows = (currData.sections.forex_rates || []).filter((c) => {
+        if (!q) return true;
+        return (
+          c.code.toLowerCase().includes(q) ||
+          c.name.toLowerCase().includes(q) ||
+          (c.urdu || "").toLowerCase().includes(q)
+        );
+      });
+
+      const mount = document.getElementById("curr-table-body");
+      if (!rows.length) {
+        mount.innerHTML = `<div class="table-empty">${DPR.t("no_results")}</div>`;
+        return;
+      }
+
+      mount.innerHTML = `<table class="data-table"><thead><tr>
+        <th>${DPR.t("th_currency")}</th>
+        <th>${DPR.t("th_buying")}</th>
+        <th>${DPR.t("th_selling")}</th>
+        <th>${DPR.t("th_interbank")}</th>
+      </tr></thead><tbody>${rows
+        .map(
+          (c) => `<tr>
+          <td>
+            <div class="item-cell">
+              ${flagImg(c.code)}
+              <div>
+                <span class="item-primary"><span class="badge badge-emerald" style="margin-inline-end:8px;">${c.code}</span>${isUr && c.urdu ? c.urdu : c.name}</span>
+                <span class="item-secondary">${isUr ? c.name : c.urdu || ""}</span>
+              </div>
+            </div>
+          </td>
+          <td class="num">${DPR.formatPKR(c.buying, 2)}</td>
+          <td class="price-highlight num">${DPR.formatPKR(c.selling, 2)}</td>
+          <td class="num">${DPR.formatPKR(c.interbank, 2)}</td>
+        </tr>`
+        )
+        .join("")}</tbody></table>`;
+
+      document.getElementById("curr-updated").textContent =
+        DPR.t("updated_label") + " " + DPR.formatPKT(currData.last_updated);
+      document.getElementById("curr-source").textContent =
+        DPR.t("source_label") + " " + (currData.source || "Forex Association of Pakistan");
+    }
+
+    function updateCurrCalc() {
+      const list = currData?.sections?.forex_rates || [];
+      const c = list[Number(document.getElementById("calc-curr-code").value || 0)];
+      if (!c) return;
+      const amt = Math.max(0, Number(document.getElementById("calc-curr-amount").value || 0));
+      const mode = document.getElementById("calc-curr-type").value;
+      const rate = c[mode] || c.selling;
+      const total = amt * rate;
+
+      document.getElementById("calc-curr-total").textContent = DPR.formatPKR(total, 2);
+      document.getElementById("calc-curr-breakdown").innerHTML = `
+        <div><strong class="num">${amt.toLocaleString("en-PK")} ${c.code}</strong> × <span class="num">${DPR.formatPKR(rate, 2)}</span></div>
+      `;
+    }
+
+    ["calc-curr-code", "calc-curr-amount", "calc-curr-type"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateCurrCalc);
+      document.getElementById(id).addEventListener("change", updateCurrCalc);
+    });
+    document.getElementById("curr-search").addEventListener("input", renderTable);
+
+    DPR.loadCategory("currency").then((data) => {
+      currData = data;
+      renderCurrency();
+    });
+
+    window.addEventListener("dpr:langchange", renderCurrency);
+  </script>
+</body>
+</html>

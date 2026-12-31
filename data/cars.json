@@ -1,0 +1,107 @@
+{
+  "category": "cars",
+  "title": "Today Petrol, Diesel & New Car Prices in Pakistan",
+  "currency": "PKR",
+  "last_updated": "2026-12-31T11:30:00+05:00",
+  "source": "OGRA / PSO Official Rates & Ex-Factory Automaker Price Lists",
+  "sections": {
+    "fuel_prices": [
+      {
+        "name": "Petrol (Super)",
+        "unit": "Per Liter",
+        "price": 306.0,
+        "change": "1.00"
+      },
+      {
+        "name": "High-Speed Diesel (HSD)",
+        "unit": "Per Liter",
+        "price": 313.0,
+        "change": "-1.00"
+      },
+      {
+        "name": "Kerosene Oil (SKO)",
+        "unit": "Per Liter",
+        "price": 229.16,
+        "change": "0.00"
+      },
+      {
+        "name": "Light Diesel Oil (LDO)",
+        "unit": "Per Liter",
+        "price": 183.55,
+        "change": "0.00"
+      }
+    ],
+    "new_cars": [
+      {
+        "make": "Suzuki",
+        "model": "Alto VXR",
+        "engine": "660cc",
+        "transmission": "Manual",
+        "price": 2994861
+      },
+      {
+        "make": "Suzuki",
+        "model": "Alto VXR AGS",
+        "engine": "660cc",
+        "transmission": "Automatic",
+        "price": 3166480
+      },
+      {
+        "make": "Suzuki",
+        "model": "Alto VXL AGS",
+        "engine": "660cc",
+        "transmission": "Automatic",
+        "price": 3326446
+      },
+      {
+        "make": "Suzuki",
+        "model": "Cultus VXR",
+        "engine": "1000cc",
+        "transmission": "Manual",
+        "price": 4089490
+      },
+      {
+        "make": "Suzuki",
+        "model": "Swift GLX CVT",
+        "engine": "1200cc",
+        "transmission": "Automatic",
+        "price": 4766190
+      },
+      {
+        "make": "Toyota",
+        "model": "Yaris GLI MT 1.3",
+        "engine": "1329cc",
+        "transmission": "Manual",
+        "price": 4649000
+      },
+      {
+        "make": "Toyota",
+        "model": "Corolla Altis X 1.6 CVT",
+        "engine": "1600cc",
+        "transmission": "Automatic",
+        "price": 6699000
+      },
+      {
+        "make": "Toyota",
+        "model": "Corolla Cross 1.8 HEV X",
+        "engine": "1800cc Hybrid",
+        "transmission": "Automatic",
+        "price": 9729000
+      },
+      {
+        "make": "Honda",
+        "model": "City 1.2L CVT",
+        "engine": "1200cc",
+        "transmission": "Automatic",
+        "price": 4737000
+      },
+      {
+        "make": "Honda",
+        "model": "Civic Oriel 1.5L Turbo",
+        "engine": "1500cc Turbo",
+        "transmission": "Automatic",
+        "price": 8834000
+      }
+    ]
+  }
+}

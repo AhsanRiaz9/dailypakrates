@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sariya, Cement, Bricks, Sand &amp; Solar Rates in Pakistan — DailyPakRates</title>
+  <meta name="description" content="Today's Sariya (Grade 60 & 40), Cement 50kg bag, Awal Bricks, Lawrencepur/Ravi Sand, Margalla Crush, Tiles, Paint, Cables, and Solar Panel rates in Pakistan." />
+  <link rel="canonical" href="https://dailypakrates.pk/sariya.html" />
+  <meta property="og:title" content="Sariya, Cement, Grey Structure & Solar Rates in Pakistan — DailyPakRates" />
+  <meta property="og:description" content="Complete daily Pakistani house construction material rates including Sariya, Cement, Bricks, Sand, Crush, Paint, Cables, and Solar Panels." />
+  <meta property="og:image" content="https://dailypakrates.pk/assets/images/sariya-banner.jpg" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="hero hero-compact" style="background-image: url('assets/images/sariya-banner.jpg');">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="sariya_eyebrow">Complete House Construction Material Rates</span>
+        </div>
+        <h1 class="hero-title" data-i18n="sariya_title">Today's Sariya, Cement, Bricks &amp; Sand Rates</h1>
+        <p class="hero-subtitle" data-i18n="sariya_subtitle">
+          Compare Grade 60 &amp; 40 steel bars, 50 Kg cement bags, Awwal bricks, Margalla crush, and river sand prices across Pakistan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Construction Cost Estimator -->
+      <div class="calc-grid" style="margin-bottom: 34px;">
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.3rem;" data-i18n="calc_const_title">Construction Cost Estimator</h2>
+          <p class="section-desc" style="margin-bottom:18px;" data-i18n="calc_const_desc">
+            Estimate your Sariya and Cement budget instantly using today's market rates.
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="calc-steel-brand" data-i18n="lbl_steel_brand">Select Steel Brand</label>
+              <select id="calc-steel-brand" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="calc-steel-tons" data-i18n="lbl_steel_tons">Steel Quantity (Metric Tons)</label>
+              <input type="number" id="calc-steel-tons" class="input num" value="2" min="0" step="0.5" />
+            </div>
+            <div class="field">
+              <label for="calc-cement-brand" data-i18n="lbl_cement_brand">Select Cement Brand</label>
+              <select id="calc-cement-brand" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="calc-cement-bags" data-i18n="lbl_cement_bags">Cement Quantity (50 Kg Bags)</label>
+              <input type="number" id="calc-cement-bags" class="input num" value="150" min="0" step="10" />
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="calc-result-label" data-i18n="est_total">Estimated Total Cost</div>
+          <div id="calc-const-total" class="calc-result-amount num">--</div>
+          <div id="calc-const-breakdown" class="calc-breakdown"></div>
+        </div>
+      </div>
+
+      <!-- Rate Tables Panel -->
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="pill-group" role="tablist">
+            <button type="button" class="pill-btn active" data-sec="sariya_brands" data-i18n="tab_sariya_only">Sariya (Steel)</button>
+            <button type="button" class="pill-btn" data-sec="cement_brands" data-i18n="tab_cement">Cement</button>
+            <button type="button" class="pill-btn" data-sec="grey_structure" data-i18n="tab_grey_struct">Eent, Rait, Bajri &amp; Blocks</button>
+            <button type="button" class="pill-btn" data-sec="finishing_sanitary" data-i18n="tab_finishing">Tiles, Paint &amp; Cables</button>
+            <button type="button" class="pill-btn" data-sec="solar_energy" data-i18n="tab_solar">Solar &amp; Energy</button>
+          </div>
+          <div class="filter-inputs">
+            <input type="search" id="sariya-search" class="input" data-i18n-placeholder="search_placeholder" placeholder="Search items or brands..." />
+            <div class="view-toggle" role="group" aria-label="View Mode">
+              <button type="button" class="view-btn active" data-sariya-view="auto">Auto</button>
+              <button type="button" class="view-btn" data-sariya-view="cards">Cards</button>
+              <button type="button" class="view-btn" data-sariya-view="table">Table</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <div id="sariya-table-body" class="table-empty" data-i18n="loading">Loading today's rates...</div>
+        </div>
+
+        <div class="panel-footer">
+          <span id="sariya-updated"></span>
+          <span id="sariya-source"></span>
+        </div>
+      </div>
+
+      <!-- Helpful Construction & Solar Buying Guide -->
+      <article class="card" style="margin-top:34px; display:grid; gap:14px; line-height:1.8;">
+        <h2 class="section-title" style="font-size:1.3rem; margin:0;">House Construction &amp; Solar Buying Guide for Pakistan</h2>
+        <p style="margin:0; color:var(--slate-700);">Building a 5 Marla or 10 Marla house in Pakistan involves three major cost phases: <strong>Grey Structure</strong> (Grade-60 Sariya, OPC Cement, Awal Bricks, Lawrencepur/Ravi Sand, Margalla/Sargodha Crush), <strong>Finishing &amp; Sanitary</strong> (Ceramic/Porcelain Tiles, Marble, Weather Shield Paint, 3/29 &amp; 7/29 Copper Cables, PPRC Pipes), and <strong>Solar Energy</strong> (N-Type Bifacial Solar Panels, Hybrid Inverters, and Tubular Batteries).</p>
+        <p style="margin:0; color:var(--slate-700);"><strong>Contractor Tip:</strong> Always verify Grade-60 deformed steel bars with mill test certificates for beams and slabs, and check whether quotes include unloading and freight — since local <a href="cars.html" style="color:var(--emerald-700); font-weight:700;">Diesel &amp; Transport Rates</a> directly affect brick, sand, and crush trolley delivery costs. For Solar panels (Longi, Jinko, Canadian, JA Solar), per-watt rates closely follow the <a href="currency.html" style="color:var(--emerald-700); font-weight:700;">US Dollar Exchange Rate</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    DPR.renderChrome("sariya");
+
+    let sariyaData = null;
+    let activeSec = "sariya_brands";
+    let sariyaView = "auto";
+
+    function initCalculator() {
+      if (!sariyaData?.sections) return;
+      const steelSel = document.getElementById("calc-steel-brand");
+      const cementSel = document.getElementById("calc-cement-brand");
+      const sVal = steelSel.value || "0";
+      const cVal = cementSel.value || "0";
+
+      steelSel.innerHTML = (sariyaData.sections.sariya_brands || [])
+        .map((s, idx) => `<option value="${idx}">${s.brand} (${DPR.formatPKR(s.price_per_ton)}/Ton)</option>`)
+        .join("");
+
+      cementSel.innerHTML = (sariyaData.sections.cement_brands || [])
+        .map((c, idx) => `<option value="${idx}">${c.brand} (${DPR.formatPKR(c.price)}/Bag)</option>`)
+        .join("");
+
+      steelSel.value = sVal;
+      cementSel.value = cVal;
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      if (!sariyaData?.sections) return;
+      const sIdx = Number(document.getElementById("calc-steel-brand").value || 0);
+      const cIdx = Number(document.getElementById("calc-cement-brand").value || 0);
+      const tons = Math.max(0, Number(document.getElementById("calc-steel-tons").value || 0));
+      const bags = Math.max(0, Number(document.getElementById("calc-cement-bags").value || 0));
+
+      const steel = sariyaData.sections.sariya_brands[sIdx];
+      const cement = sariyaData.sections.cement_brands[cIdx];
+      if (!steel || !cement) return;
+
+      const steelCost = Math.round(tons * steel.price_per_ton);
+      const cementCost = Math.round(bags * cement.price);
+      const total = steelCost + cementCost;
+
+      document.getElementById("calc-const-total").textContent = DPR.formatPKR(total);
+      document.getElementById("calc-const-breakdown").innerHTML = `
+        <div>${steel.brand} (${tons} Ton): <strong class="num">${DPR.formatPKR(steelCost)}</strong></div>
+        <div>${cement.brand} (${bags} Bags): <strong class="num">${DPR.formatPKR(cementCost)}</strong></div>
+      `;
+    }
+
+    function renderSariyaTable() {
+      if (!sariyaData?.sections) return;
+      const isUr = DPR.getLang() === "ur";
+      const q = (document.getElementById("sariya-search").value || "").trim().toLowerCase();
+      const rows = (sariyaData.sections[activeSec] || []).filter((item) => {
+        if (!q) return true;
+        return (
+          (item.brand || item.material || "").toLowerCase().includes(q) ||
+          (item.grade || "").toLowerCase().includes(q) ||
+          (item.category || "").toLowerCase().includes(q) ||
+          (item.urdu || "").toLowerCase().includes(q)
+        );
+      });
+
+      const mount = document.getElementById("sariya-table-body");
+      if (!rows.length) {
+        mount.innerHTML = `<div class="table-empty">${DPR.t("no_results")}</div>`;
+        return;
+      }
+
+      const useCards =
+        sariyaView === "cards" ||
+        (sariyaView === "auto" && activeSec !== "sariya_brands" && activeSec !== "cement_brands");
+
+      if (useCards) {
+        mount.innerHTML = `<div class="product-grid">${rows
+          .map((r) => {
+            const title = r.brand || (isUr && r.urdu ? r.urdu : r.material);
+            const sub = r.brand ? (r.grade || r.region || "") : (isUr ? r.material : r.urdu || "");
+            const badge = r.category || r.grade || r.region || "Material";
+            const unit = r.unit || "Per Unit";
+            const priceVal = r.price_per_ton || r.price;
+            const imgSrc = DPR.getItemImage(r.brand || r.material, "sariya");
+            return `<div class="product-card">
+              <div class="product-card-img">
+                <img src="${imgSrc}" alt="${title}" loading="lazy" />
+                <span class="product-card-badge">${badge}</span>
+              </div>
+              <div class="product-card-body">
+                <div class="product-card-title">${title}</div>
+                ${sub ? `<div class="product-card-sub">${sub}</div>` : ""}
+                <div class="product-card-footer">
+                  <span class="badge badge-slate">${unit}</span>
+                  <span class="product-card-price num">${DPR.formatPKR(priceVal)}</span>
+                </div>
+              </div>
+            </div>`;
+          })
+          .join("")}</div>`;
+      } else if (activeSec === "sariya_brands") {
+        mount.innerHTML = `<table class="data-table"><thead><tr>
+          <th>${DPR.t("th_brand")}</th><th>${DPR.t("th_grade")}</th><th>${DPR.t("th_per_ton")}</th><th>${DPR.t("th_per_kg")}</th>
+        </tr></thead><tbody>${rows
+          .map(
+            (r) => `<tr>
+            <td>${DPR.renderItemCell(r.brand, "", r.brand, "sariya")}</td>
+            <td><span class="badge badge-emerald">${r.grade}</span></td>
+            <td class="price-highlight num">${DPR.formatPKR(r.price_per_ton)}</td>
+            <td class="num">${DPR.formatPKR(r.price_per_kg)}</td>
+          </tr>`
+          )
+          .join("")}</tbody></table>`;
+      } else if (activeSec === "cement_brands") {
+        mount.innerHTML = `<table class="data-table"><thead><tr>
+          <th>${DPR.t("th_brand")}</th><th>${DPR.t("th_region")}</th><th>${DPR.t("th_unit")}</th><th>${DPR.t("th_price")}</th>
+        </tr></thead><tbody>${rows
+          .map(
+            (r) => `<tr>
+            <td>${DPR.renderItemCell(r.brand, "", r.brand, "sariya")}</td>
+            <td>${r.region}</td>
+            <td><span class="badge badge-slate">${r.unit}</span></td>
+            <td class="price-highlight num">${DPR.formatPKR(r.price)}</td>
+          </tr>`
+          )
+          .join("")}</tbody></table>`;
+      } else {
+        mount.innerHTML = `<table class="data-table"><thead><tr>
+          <th>${DPR.t("th_material")}</th><th>${DPR.t("th_category")}</th><th>${DPR.t("th_unit")}</th><th>${DPR.t("th_price")}</th>
+        </tr></thead><tbody>${rows
+          .map(
+            (r) => `<tr>
+            <td>${DPR.renderItemCell(isUr && r.urdu ? r.urdu : r.material, isUr ? r.material : r.urdu || "", r.material, "sariya")}</td>
+            <td><span class="badge badge-emerald">${r.category || "Material"}</span></td>
+            <td><span class="badge badge-slate">${r.unit}</span></td>
+            <td class="price-highlight num">${DPR.formatPKR(r.price)}</td>
+          </tr>`
+          )
+          .join("")}</tbody></table>`;
+      }
+
+      document.getElementById("sariya-updated").textContent =
+        DPR.t("updated_label") + " " + DPR.formatPKT(sariyaData.last_updated);
+      document.getElementById("sariya-source").textContent =
+        DPR.t("source_label") + " " + (sariyaData.source || "Steel Mills");
+    }
+
+    document.querySelectorAll("[data-sariya-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sariya-view]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        sariyaView = btn.getAttribute("data-sariya-view");
+        renderSariyaTable();
+      });
+    });
+
+    document.querySelectorAll("[data-sec]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sec]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSec = btn.getAttribute("data-sec");
+        renderSariyaTable();
+      });
+    });
+
+    ["calc-steel-brand", "calc-steel-tons", "calc-cement-brand", "calc-cement-bags"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateCalculator);
+      document.getElementById(id).addEventListener("change", updateCalculator);
+    });
+    document.getElementById("sariya-search").addEventListener("input", renderSariyaTable);
+
+    DPR.loadCategory("sariya").then((data) => {
+      sariyaData = data;
+      initCalculator();
+      renderSariyaTable();
+    });
+
+    window.addEventListener("dpr:langchange", () => {
+      initCalculator();
+      renderSariyaTable();
+    });
+  </script>
+</body>
+</html>

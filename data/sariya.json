@@ -1,0 +1,313 @@
+{
+  "category": "sariya",
+  "title": "Today Construction, Sariya, Cement & Solar Rates in Pakistan",
+  "currency": "PKR",
+  "last_updated": "2026-12-31T11:30:00+05:00",
+  "source": "Pakistan Bureau of Statistics (PBS), Steel Mills & Solar Market Dealers",
+  "sections": {
+    "sariya_brands": [
+      {
+        "brand": "Amreli Steels (Grade 60)",
+        "grade": "Grade 60",
+        "unit": "Per Ton",
+        "price_per_ton": 265000,
+        "price_per_kg": 265
+      },
+      {
+        "brand": "Mughal Steel (Grade 60)",
+        "grade": "Grade 60",
+        "unit": "Per Ton",
+        "price_per_ton": 262000,
+        "price_per_kg": 262
+      },
+      {
+        "brand": "Ittehad Steel (Grade 60)",
+        "grade": "Grade 60",
+        "unit": "Per Ton",
+        "price_per_ton": 260000,
+        "price_per_kg": 260
+      },
+      {
+        "brand": "AF Steel (Grade 60)",
+        "grade": "Grade 60",
+        "unit": "Per Ton",
+        "price_per_ton": 258000,
+        "price_per_kg": 258
+      },
+      {
+        "brand": "Local Branded Sariya (Grade 60)",
+        "grade": "Grade 60",
+        "unit": "Per Ton",
+        "price_per_ton": 254000,
+        "price_per_kg": 254
+      },
+      {
+        "brand": "Local / Kamalia Sariya (Grade 40)",
+        "grade": "Grade 40",
+        "unit": "Per Ton",
+        "price_per_ton": 245000,
+        "price_per_kg": 245
+      }
+    ],
+    "cement_brands": [
+      {
+        "brand": "Maple Leaf Cement (OPC)",
+        "region": "North",
+        "unit": "50 Kg Bag",
+        "price": 1650
+      },
+      {
+        "brand": "Lucky Cement (OPC)",
+        "region": "North / South",
+        "unit": "50 Kg Bag",
+        "price": 1635
+      },
+      {
+        "brand": "DG Cement (OPC)",
+        "region": "North / South",
+        "unit": "50 Kg Bag",
+        "price": 1640
+      },
+      {
+        "brand": "Pioneer Cement (OPC)",
+        "region": "North",
+        "unit": "50 Kg Bag",
+        "price": 1645
+      },
+      {
+        "brand": "Bestway Cement (OPC)",
+        "region": "North",
+        "unit": "50 Kg Bag",
+        "price": 1620
+      },
+      {
+        "brand": "Fauji Cement (OPC)",
+        "region": "North",
+        "unit": "50 Kg Bag",
+        "price": 1560
+      },
+      {
+        "brand": "Cherat Cement (OPC)",
+        "region": "North",
+        "unit": "50 Kg Bag",
+        "price": 1560
+      }
+    ],
+    "grey_structure": [
+      {
+        "material": "Awwal Red Bricks (First Class Eent)",
+        "urdu": "اول اینٹ (فرسٹ کلاس)",
+        "category": "Bricks",
+        "unit": "Per 1,000 Bricks",
+        "price": 20000
+      },
+      {
+        "material": "Doem Red Bricks (Second Class Eent)",
+        "urdu": "دوئم اینٹ (سیکنڈ کلاس)",
+        "category": "Bricks",
+        "unit": "Per 1,000 Bricks",
+        "price": 16500
+      },
+      {
+        "material": "Tuff Tiles (60mm Paver)",
+        "urdu": "ٹف ٹائل (60 ایم ایم)",
+        "category": "Bricks",
+        "unit": "Per Sq. Ft.",
+        "price": 120
+      },
+      {
+        "material": "Lawrencepur Sand (Rait)",
+        "urdu": "لارنس پور ریت",
+        "category": "Sand",
+        "unit": "Per 100 CFT",
+        "price": 13500
+      },
+      {
+        "material": "Chenab Sand (Rait)",
+        "urdu": "چناب ریت",
+        "category": "Sand",
+        "unit": "Per 100 CFT",
+        "price": 6200
+      },
+      {
+        "material": "Ravi Sand (Rait)",
+        "urdu": "راوی ریت",
+        "category": "Sand",
+        "unit": "Per 100 CFT",
+        "price": 4500
+      },
+      {
+        "material": "Margalla Crush (Bajri)",
+        "urdu": "مارگلہ بجری",
+        "category": "Crush",
+        "unit": "Per 100 CFT",
+        "price": 15500
+      },
+      {
+        "material": "Sargodha Crush (Bajri)",
+        "urdu": "سرگودھا بجری",
+        "category": "Crush",
+        "unit": "Per 100 CFT",
+        "price": 14200
+      },
+      {
+        "material": "Solid Concrete Block (6x8x12)",
+        "urdu": "ٹھوس کنکریٹ بلاک",
+        "category": "Blocks",
+        "unit": "Per Block",
+        "price": 72
+      },
+      {
+        "material": "Hollow Concrete Block (6x8x12)",
+        "urdu": "ہالو کنکریٹ بلاک",
+        "category": "Blocks",
+        "unit": "Per Block",
+        "price": 60
+      }
+    ],
+    "finishing_sanitary": [
+      {
+        "material": "Master / Shabbir Ceramic Tiles",
+        "urdu": "ماسٹر / شبیر سیرامک ٹائلز",
+        "category": "Tiles & Marble",
+        "unit": "Per Sq. Ft.",
+        "price": 255
+      },
+      {
+        "material": "Sonex Porcelain Floor Tiles (2x2)",
+        "urdu": "سونیکس پورسلین ٹائلز",
+        "category": "Tiles & Marble",
+        "unit": "Per Sq. Ft.",
+        "price": 350
+      },
+      {
+        "material": "Badal / Ziarat White Marble",
+        "urdu": "بادل / زیارت ماربل",
+        "category": "Tiles & Marble",
+        "unit": "Per Sq. Ft.",
+        "price": 175
+      },
+      {
+        "material": "Dulux Weather Shield",
+        "urdu": "ڈیولکس ویدر شیلڈ پینٹ",
+        "category": "Paint",
+        "unit": "Per Gallon",
+        "price": 5100
+      },
+      {
+        "material": "Berger / Nippon Plastic Emulsion",
+        "urdu": "برجر / نپون پلاسٹک ایملشن",
+        "category": "Paint",
+        "unit": "Per Gallon",
+        "price": 3550
+      },
+      {
+        "material": "Brighto Wall Emulsion (Drum)",
+        "urdu": "برائٹو ایملشن (ڈرم)",
+        "category": "Paint",
+        "unit": "16L Drum",
+        "price": 13200
+      },
+      {
+        "material": "Pakistan Cables 3/29 (90m Coil)",
+        "urdu": "پاکستان کیبلز 3/29 کوائل",
+        "category": "Cables",
+        "unit": "Per Coil",
+        "price": 7850
+      },
+      {
+        "material": "Fast Cables 7/29 (90m Coil)",
+        "urdu": "فاسٹ کیبلز 7/29 کوائل",
+        "category": "Cables",
+        "unit": "Per Coil",
+        "price": 16600
+      },
+      {
+        "material": "Newage Cables 3/29 (90m Coil)",
+        "urdu": "نیو ایج کیبلز 3/29 کوائل",
+        "category": "Cables",
+        "unit": "Per Coil",
+        "price": 7450
+      },
+      {
+        "material": "Popular / Dadex PPRC Pipe (25mm)",
+        "urdu": "پاپولر / ڈیڈیکس PPRC پائپ",
+        "category": "Sanitary",
+        "unit": "Per 4m Length",
+        "price": 840
+      },
+      {
+        "material": "Turkplast uPVC Pipe (4 Inch)",
+        "urdu": "ترک پلاسٹ uPVC پائپ (4 انچ)",
+        "category": "Sanitary",
+        "unit": "Per 13ft Length",
+        "price": 2500
+      },
+      {
+        "material": "Triple-Layer Water Tank (500 Gal)",
+        "urdu": "واٹر ٹینک (500 گیلن)",
+        "category": "Sanitary",
+        "unit": "Per Tank",
+        "price": 29500
+      }
+    ],
+    "solar_energy": [
+      {
+        "material": "Longi Hi-MO X7 (585W N-Type Bifacial)",
+        "urdu": "لونجی سولر پینل (585 واٹ)",
+        "category": "Solar Panel",
+        "unit": "Rs. 41.25 / Watt (585W)",
+        "price": 24131
+      },
+      {
+        "material": "Jinko Tiger Neo (585W N-Type Bifacial)",
+        "urdu": "جنکو این ٹائپ سولر پینل (585 واٹ)",
+        "category": "Solar Panel",
+        "unit": "Rs. 38.30 / Watt (585W)",
+        "price": 22405
+      },
+      {
+        "material": "Canadian Solar TOPBiHiKu (585W N-Type)",
+        "urdu": "کینیڈین سولر پینل (585 واٹ)",
+        "category": "Solar Panel",
+        "unit": "Rs. 41.75 / Watt (585W)",
+        "price": 24423
+      },
+      {
+        "material": "JA Solar DeepBlue 4.0 (590W N-Type)",
+        "urdu": "جے اے سولر پینل (590 واٹ)",
+        "category": "Solar Panel",
+        "unit": "Rs. 42.00 / Watt (590W)",
+        "price": 24780
+      },
+      {
+        "material": "Inverex Nitrox 6kW Hybrid Inverter",
+        "urdu": "انوریکس نائٹروکس 6 کلو واٹ انورٹر",
+        "category": "Inverter",
+        "unit": "Per Unit (IP65)",
+        "price": 295000
+      },
+      {
+        "material": "Knox Krypton 6kW Hybrid Inverter",
+        "urdu": "ناکس کرپٹن 6 کلو واٹ انورٹر",
+        "category": "Inverter",
+        "unit": "Per Unit",
+        "price": 205000
+      },
+      {
+        "material": "Phoenix TX-1800 Tubular Battery",
+        "urdu": "فینکس ٹیوبلر بیٹری (185Ah)",
+        "category": "Battery",
+        "unit": "Per Battery",
+        "price": 48000
+      },
+      {
+        "material": "AGS Tall Tubular Battery (200Ah)",
+        "urdu": "اے جی ایس ٹیوبلر بیٹری (200Ah)",
+        "category": "Battery",
+        "unit": "Per Battery",
+        "price": 50500
+      }
+    ]
+  }
+}
