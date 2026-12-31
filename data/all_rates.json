@@ -1,43 +1,43 @@
 {
   "site": "DailyPakRates",
   "currency": "PKR",
-  "last_updated": "2026-12-31T12:28:11+05:00",
+  "last_updated": "2026-12-31T15:31:32+05:00",
   "categories": {
     "gold": {
       "category": "gold",
       "title": "Today Gold & Silver (Chandi) Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T12:00:00+05:00",
+      "last_updated": "2026-12-31T15:25:17+05:00",
       "source": "All Pakistan Gems and Jewellers Sarafa Association (APGJSA)",
       "sections": {
         "gold_rates": [
           {
             "karat": "24K Gold (Pure)",
             "urdu": "24 قیراط خالص سونا",
-            "per_tola": 389500,
-            "per_10g": 333940,
-            "per_gram": 33394
+            "per_tola": 390500,
+            "per_10g": 334791,
+            "per_gram": 33479
           },
           {
             "karat": "22K Gold",
             "urdu": "22 قیراط سونا",
-            "per_tola": 357038,
-            "per_10g": 306112,
-            "per_gram": 30611
+            "per_tola": 357956,
+            "per_10g": 306890,
+            "per_gram": 30689
           },
           {
             "karat": "21K Gold",
             "urdu": "21 قیراط سونا",
-            "per_tola": 340809,
-            "per_10g": 292198,
-            "per_gram": 29220
+            "per_tola": 341688,
+            "per_10g": 292942,
+            "per_gram": 29294
           },
           {
             "karat": "18K Gold",
             "urdu": "18 قیراط سونا",
-            "per_tola": 292122,
-            "per_10g": 250455,
-            "per_gram": 25046
+            "per_tola": 292875,
+            "per_10g": 251093,
+            "per_gram": 25109
           }
         ],
         "silver_rates": [
@@ -53,36 +53,36 @@
           {
             "city": "Karachi Sarafa Bazar",
             "urdu": "کراچی صرافہ بازار",
-            "gold_24k_tola": 389500,
-            "gold_22k_tola": 357038,
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
             "silver_tola": 4604
           },
           {
             "city": "Lahore Sarafa Bazar",
             "urdu": "لاہور صرافہ بازار",
-            "gold_24k_tola": 389500,
-            "gold_22k_tola": 357038,
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
             "silver_tola": 4604
           },
           {
             "city": "Islamabad / Rawalpindi",
             "urdu": "اسلام آباد / راولپنڈی",
-            "gold_24k_tola": 389500,
-            "gold_22k_tola": 357038,
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
             "silver_tola": 4604
           },
           {
             "city": "Peshawar Sarafa Bazar",
             "urdu": "پشاور صرافہ بازار",
-            "gold_24k_tola": 389500,
-            "gold_22k_tola": 357038,
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
             "silver_tola": 4604
           },
           {
             "city": "Quetta Sarafa Bazar",
             "urdu": "کوئٹہ صرافہ بازار",
-            "gold_24k_tola": 389500,
-            "gold_22k_tola": 357038,
+            "gold_24k_tola": 390500,
+            "gold_22k_tola": 357956,
             "silver_tola": 4604
           }
         ]
@@ -92,7 +92,7 @@
       "category": "currency",
       "title": "Today Currency Exchange Rates in Pakistan (PKR)",
       "currency": "PKR",
-      "last_updated": "2026-12-31T12:00:00+05:00",
+      "last_updated": "2026-12-31T15:25:18+05:00",
       "source": "Forex Association of Pakistan (Open Market) & State Bank of Pakistan (Interbank)",
       "sections": {
         "forex_rates": [
@@ -100,73 +100,73 @@
             "code": "USD",
             "name": "US Dollar",
             "urdu": "امریکی ڈالر",
-            "buying": 277.1,
-            "selling": 278.9,
-            "interbank": 276.45
+            "buying": 275.64,
+            "selling": 278.68,
+            "interbank": 276.47
           },
           {
             "code": "SAR",
             "name": "Saudi Riyal",
             "urdu": "سعودی ریال",
-            "buying": 75.1,
-            "selling": 75.8,
-            "interbank": 73.68
+            "buying": 73.5,
+            "selling": 74.31,
+            "interbank": 73.72
           },
           {
             "code": "AED",
             "name": "UAE Dirham",
             "urdu": "اماراتی درہم",
-            "buying": 76.75,
-            "selling": 77.6,
-            "interbank": 75.29
+            "buying": 75.05,
+            "selling": 75.88,
+            "interbank": 75.28
           },
           {
             "code": "GBP",
             "name": "British Pound",
             "urdu": "برطانوی پاؤنڈ",
-            "buying": 357.12,
-            "selling": 365.01,
-            "interbank": 353.22
+            "buying": 350.2,
+            "selling": 354.06,
+            "interbank": 351.25
           },
           {
             "code": "EUR",
             "name": "Euro",
             "urdu": "یورو",
-            "buying": 297.85,
-            "selling": 304.7,
-            "interbank": 293.64
+            "buying": 292.2,
+            "selling": 295.42,
+            "interbank": 293.08
           },
           {
             "code": "CAD",
             "name": "Canadian Dollar",
             "urdu": "کینیڈین ڈالر",
-            "buying": 193.47,
-            "selling": 199.47,
-            "interbank": 192.5
+            "buying": 191.04,
+            "selling": 193.14,
+            "interbank": 191.61
           },
           {
             "code": "AUD",
             "name": "Australian Dollar",
             "urdu": "آسٹریلین ڈالر",
-            "buying": 187.3,
-            "selling": 194.4,
-            "interbank": 179.46
+            "buying": 178.41,
+            "selling": 180.38,
+            "interbank": 178.95
           },
           {
             "code": "QAR",
             "name": "Qatari Riyal",
             "urdu": "قطری ریال",
-            "buying": 75.67,
-            "selling": 78.68,
-            "interbank": 75.9
+            "buying": 75.72,
+            "selling": 76.56,
+            "interbank": 75.95
           },
           {
             "code": "KWD",
             "name": "Kuwaiti Dinar",
             "urdu": "کویتی دینار",
-            "buying": 884.55,
-            "selling": 895.6,
-            "interbank": 897.5
+            "buying": 887.8,
+            "selling": 897.59,
+            "interbank": 890.47
           }
         ]
       }
@@ -175,7 +175,7 @@
       "category": "sabzi",
       "title": "Today Sabzi Mandi, Fruit & Chicken Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T09:00:00+05:00",
+      "last_updated": "2026-12-31T15:25:37+05:00",
       "city": "Lahore / Major Cities",
       "source": "Punjab Sahulat Bazaars Authority (PSBA) & Market Committee Lahore",
       "sections": {
@@ -308,17 +308,17 @@
             "name": "Live Broiler Chicken (Wholesale)",
             "urdu": "زندہ برائلر تھوک",
             "unit": "1 Kg",
-            "min_price": 360,
-            "max_price": 375,
-            "avg_price": 368
+            "min_price": 330,
+            "max_price": 340,
+            "avg_price": 335
           },
           {
             "name": "Live Broiler Chicken (Retail)",
             "urdu": "زندہ برائلر پرچون",
             "unit": "1 Kg",
-            "min_price": 375,
-            "max_price": 390,
-            "avg_price": 382
+            "min_price": 330,
+            "max_price": 340,
+            "avg_price": 335
           },
           {
             "name": "Chicken Meat (Gosht)",
@@ -332,9 +332,9 @@
             "name": "Farm Eggs (Anday)",
             "urdu": "فارمی انڈے",
             "unit": "1 Dozen",
-            "min_price": 325,
-            "max_price": 345,
-            "avg_price": 335
+            "min_price": 274,
+            "max_price": 274,
+            "avg_price": 274
           }
         ],
         "grocery_rashan": [
@@ -401,7 +401,7 @@
       "category": "sariya",
       "title": "Today Construction, Sariya, Cement & Solar Rates in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T11:30:00+05:00",
+      "last_updated": "2026-12-31T15:25:59+05:00",
       "source": "Pakistan Bureau of Statistics (PBS), Steel Mills & Solar Market Dealers",
       "sections": {
         "sariya_brands": [
@@ -714,7 +714,7 @@
       "category": "cars",
       "title": "Today Petrol, Diesel & New Car Prices in Pakistan",
       "currency": "PKR",
-      "last_updated": "2026-12-31T11:30:00+05:00",
+      "last_updated": "2026-12-31T15:26:17+05:00",
       "source": "OGRA / PSO Official Rates & Ex-Factory Automaker Price Lists",
       "sections": {
         "fuel_prices": [
@@ -722,25 +722,25 @@
             "name": "Petrol (Super)",
             "unit": "Per Liter",
             "price": 306.0,
-            "change": "1.00"
+            "change": 0.0
           },
           {
             "name": "High-Speed Diesel (HSD)",
             "unit": "Per Liter",
-            "price": 313.0,
-            "change": "-1.00"
+            "price": 311.0,
+            "change": -2.0
           },
           {
             "name": "Kerosene Oil (SKO)",
             "unit": "Per Liter",
             "price": 229.16,
-            "change": "0.00"
+            "change": 0.0
           },
           {
             "name": "Light Diesel Oil (LDO)",
             "unit": "Per Liter",
             "price": 183.55,
-            "change": "0.00"
+            "change": 0.0
           }
         ],
         "new_cars": [
