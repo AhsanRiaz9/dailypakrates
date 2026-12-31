@@ -107,4 +107,8 @@ jobs:
             PKT_DATE=$(TZ="Asia/Karachi" date "+%Y-%m-%d %I:%M %p PKT")
             git commit -m "chore(rates): update ${{ steps.target.outputs.category }} rates ($PKT_DATE)"
             git push
+            echo "Purging jsDelivr CDN cache for instant live refresh..."
+            for f in all_rates.json gold.json currency.json sabzi.json sariya.json cars.json; do
+              curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/${f}" > /dev/null || true
+            done
           fi
