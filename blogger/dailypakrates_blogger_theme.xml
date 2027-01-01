@@ -28,9 +28,9 @@
     .dpr-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .dpr-modal-head h3 { margin: 0; font-size: 1.15rem; }
     .dpr-modal-close { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--border, #e2e8f0); background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer; }
-    .dpr-card-preview { width: 100%; border-radius: 12px; border: 1px solid var(--border, #e2e8f0); display: block; background: #022c22; }
+    .dpr-card-preview { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 12px; border: 1px solid var(--border, #e2e8f0); display: block; background: #022c22; }
     .dpr-share-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .dpr-sbtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-decoration: none; border: 1px solid var(--border, #cbd5e1); background: var(--surface-alt, #f8fafc); color: var(--slate-900, #0f172a); transition: opacity .15s; }
+    .dpr-sbtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-decoration: none; border: 1px solid var(--border, #cbd5e1); background: var(--surface-alt, #f8fafc); color: var(--slate-900, #0f172a); transition: opacity .15s; }
     .dpr-sbtn:hover { opacity: 0.9; }
     .dpr-sbtn-dl { grid-column: 1 / -1; background: linear-gradient(135deg, #065f46, #059669); color: #fff; border: none; padding: 12px; font-size: 0.95rem; }
     .dpr-sbtn-wa { background: #16a34a; color: #fff; border: none; }
@@ -42,6 +42,15 @@
     html[data-theme="dark"] .dpr-item-share { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(110,231,183,0.3); }
     .fuel-card { position: relative; }
     .fuel-card .dpr-item-share { position: absolute; top: 10px; right: 10px; margin: 0; }
+    .table-scroll { -webkit-overflow-scrolling: touch; }
+    .data-table td:last-child { white-space: nowrap; }
+    @media (max-width: 640px) {
+      .dpr-share-fab { left: 12px; bottom: 16px; padding: 9px 14px; font-size: 0.82rem; }
+      .goto-top { right: 12px !important; bottom: 16px !important; }
+      .dpr-modal { padding: 14px; border-radius: 14px; gap: 10px; }
+      .dpr-modal-head h3 { font-size: 1.02rem; }
+      .dpr-sbtn { font-size: 0.82rem; padding: 9px 8px; }
+    }
   ]]></b:skin>
 </head>
 <body>
@@ -931,6 +940,20 @@
       return { title: title, rows: rows.slice(0, 6), updated: fmtDate(all && all.last_updated) };
     }
 
+    function rRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
     function drawShareCard(info) {
       const cv = document.getElementById("dpr-share-canvas");
       if (!cv || !cv.getContext) return;
@@ -950,11 +973,11 @@
       ctx.fillRect(0, 0, W, 12);
       ctx.fillRect(0, H - 12, W, 12);
 
-      // Logo Badge (Top-Left)
+      // Logo Badge (Top-Left) — universal rRect works on all mobile browsers
       ctx.fillStyle = "rgba(2,44,34,0.85)";
       ctx.strokeStyle = "rgba(253,230,138,0.65)";
       ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(64, 58, 96, 96, 22); ctx.fill(); ctx.stroke();
+      rRect(ctx, 64, 58, 96, 96, 22); ctx.fill(); ctx.stroke();
       // Bars inside badge
       ctx.fillStyle = "rgba(255,255,255,0.5)"; ctx.fillRect(82, 118, 11, 20);
       ctx.fillStyle = "rgba(255,255,255,0.75)"; ctx.fillRect(98, 108, 11, 30);
@@ -968,17 +991,19 @@
       ctx.font = "bold 48px Segoe UI, Arial, sans-serif";
       ctx.fillText("DailyPakRates", 182, 108);
       ctx.fillStyle = "#fde68a";
-      ctx.font = "600 24px Segoe UI, Arial, sans-serif";
+      ctx.font = "600 22px Segoe UI, Arial, sans-serif";
       ctx.fillText("PAKISTAN DAILY MARKET RATES  •  " + (info.updated || "LIVE"), 182, 144);
 
-      // Section Headline
+      // Section Headline (auto-scaled so long titles never clip!)
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 44px Segoe UI, Arial, sans-serif";
-      ctx.fillText(info.title, 64, 232);
+      const tText = info.title || "Today's Market Rates";
+      const tSize = tText.length > 32 ? 34 : (tText.length > 24 ? 38 : 44);
+      ctx.font = "bold " + tSize + "px Segoe UI, Arial, sans-serif";
+      ctx.fillText(tText, 64, 232, W - 128);
 
       // Rate Rows Card
       ctx.fillStyle = "rgba(255,255,255,0.96)";
-      ctx.beginPath(); ctx.roundRect(64, 268, W - 128, 628, 28); ctx.fill();
+      rRect(ctx, 64, 268, W - 128, 628, 28); ctx.fill();
 
       const rows = info.rows.length ? info.rows : [["Loading live rates...", "dailypakrates.blogspot.com"]];
       const rowH = Math.floor(588 / Math.max(rows.length, 1));
@@ -991,19 +1016,20 @@
         }
         const midY = y + rowH / 2 + 12;
         ctx.fillStyle = "#0f172a";
-        ctx.font = "600 31px Segoe UI, Arial, sans-serif";
-        const label = r[0].length > 28 ? r[0].slice(0, 27) + "…" : r[0];
-        ctx.fillText(label, 100, midY);
+        ctx.font = "600 30px Segoe UI, Arial, sans-serif";
+        const label = r[0].length > 26 ? r[0].slice(0, 25) + "…" : r[0];
+        ctx.fillText(label, 100, midY, 470);
 
         ctx.fillStyle = "#047857";
-        ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
-        const valW = ctx.measureText(r[1]).width;
-        ctx.fillText(r[1], W - 100 - valW, midY);
+        ctx.font = "bold 32px Segoe UI, Arial, sans-serif";
+        const valStr = String(r[1] || "");
+        const valW = Math.min(ctx.measureText(valStr).width, 380);
+        ctx.fillText(valStr, W - 100 - valW, midY, 380);
       });
 
       // Footer CTA Bar with Website Link
       ctx.fillStyle = "#f59e0b";
-      ctx.beginPath(); ctx.roundRect(64, 932, W - 128, 86, 22); ctx.fill();
+      rRect(ctx, 64, 932, W - 128, 86, 22); ctx.fill();
       ctx.fillStyle = "#022c22";
       ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
       const footerTxt = "dailypakrates.blogspot.com";
@@ -1040,12 +1066,37 @@
       };
       document.getElementById("dpr-btn-dl").onclick = function () {
         const cv = document.getElementById("dpr-share-canvas");
-        const a = document.createElement("a");
         const slug = customInfo ? info.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) : PAGE;
-        a.download = "DailyPakRates-" + slug + "-Today.png";
-        a.href = cv.toDataURL("image/png");
-        a.click();
-        document.getElementById("dpr-share-status").textContent = "Branded PNG Rate Card downloaded!";
+        const fname = "DailyPakRates-" + slug + "-Today.png";
+        const statusEl = document.getElementById("dpr-share-status");
+        if (cv.toBlob) {
+          cv.toBlob(function (blob) {
+            if (!blob) return;
+            // On Mobile (Android/iOS), if native file share is supported, offer instant native share or Blob download
+            const file = window.File ? new File([blob], fname, { type: "image/png" }) : null;
+            if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+              navigator.share({ files: [file], title: info.title, text: shareText }).then(function () {
+                statusEl.textContent = "Shared Branded PNG Card!";
+              }).catch(function () {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.download = fname; a.href = url; document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+                statusEl.textContent = "Branded PNG Rate Card downloaded!";
+              });
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.download = fname; a.href = url; document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            statusEl.textContent = "Branded PNG Rate Card downloaded!";
+          }, "image/png");
+        } else {
+          const a = document.createElement("a");
+          a.download = fname; a.href = cv.toDataURL("image/png"); a.click();
+          statusEl.textContent = "Branded PNG Rate Card downloaded!";
+        }
       };
 
       document.getElementById("dpr-share-modal").classList.add("open");
