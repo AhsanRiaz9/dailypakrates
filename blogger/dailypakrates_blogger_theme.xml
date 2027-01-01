@@ -37,6 +37,11 @@
     .dpr-sbtn-fb { background: #1877f2; color: #fff; border: none; }
     .dpr-sbtn-x { background: #0f172a; color: #fff; border: none; }
     .dpr-share-status { text-align: center; font-size: 0.84rem; font-weight: 600; color: #059669; min-height: 18px; }
+    .dpr-item-share { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-inline-start: 8px; border-radius: 8px; border: 1px solid rgba(5,150,105,0.28); background: rgba(5,150,105,0.09); color: #047857; font-size: 0.82rem; cursor: pointer; vertical-align: middle; transition: all .15s ease; }
+    .dpr-item-share:hover { background: #059669; color: #fff; border-color: #059669; transform: scale(1.06); }
+    html[data-theme="dark"] .dpr-item-share { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(110,231,183,0.3); }
+    .fuel-card { position: relative; }
+    .fuel-card .dpr-item-share { position: absolute; top: 10px; right: 10px; margin: 0; }
   ]]></b:skin>
 </head>
 <body>
@@ -974,16 +979,18 @@
       ctx.fillText(footerTxt, (W - fw) / 2, 987);
     }
 
-    function openShareModal() {
-      const info = getShareItems();
+    function openShareModal(customInfo) {
+      const info = customInfo || getShareItems();
       drawShareCard(info);
       const pageUrl = window.location.href;
       const lines = ["\uD83C\uDDF5\uD83C\uDDF0 DailyPakRates — " + info.title, ""];
       info.rows.forEach(function (r) { lines.push("• " + r[0] + ": " + r[1]); });
-      lines.push("", "\uD83C\uDF10 Full Live Rates: " + pageUrl);
+      lines.push("", "\uD83C\uDF10 Live Rates: " + pageUrl);
       const shareText = lines.join("\n");
 
-      document.getElementById("dpr-share-title").textContent = isUr() ? "آج کے ریٹس شیئر کریں" : "Share Today's Market Rates";
+      document.getElementById("dpr-share-title").textContent = customInfo
+        ? (isUr() ? "آئٹم ریٹ شیئر کریں" : "Share Item Rate")
+        : (isUr() ? "آج کے ریٹس شیئر کریں" : "Share Today's Market Rates");
       document.getElementById("dpr-btn-wa").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
       document.getElementById("dpr-btn-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl);
       document.getElementById("dpr-btn-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText);
@@ -991,7 +998,7 @@
 
       document.getElementById("dpr-btn-copy-txt").onclick = function () {
         navigator.clipboard.writeText(shareText).then(function () {
-          document.getElementById("dpr-share-status").textContent = "Copied rates & website link!";
+          document.getElementById("dpr-share-status").textContent = "Copied rate & website link!";
         });
       };
       document.getElementById("dpr-btn-copy-url").onclick = function () {
@@ -1002,7 +1009,8 @@
       document.getElementById("dpr-btn-dl").onclick = function () {
         const cv = document.getElementById("dpr-share-canvas");
         const a = document.createElement("a");
-        a.download = "DailyPakRates-" + PAGE + "-Today.png";
+        const slug = customInfo ? info.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) : PAGE;
+        a.download = "DailyPakRates-" + slug + "-Today.png";
         a.href = cv.toDataURL("image/png");
         a.click();
         document.getElementById("dpr-share-status").textContent = "Branded PNG Rate Card downloaded!";
@@ -1011,7 +1019,100 @@
       document.getElementById("dpr-share-modal").classList.add("open");
     }
 
-    document.getElementById("dpr-share-fab").addEventListener("click", openShareModal);
+    function attachItemShareButtons() {
+      const root = document.getElementById("dpr-app");
+      if (!root) return;
+
+      // 1. Product Cards (Cars, Motorbikes, Solar, Construction, Coal, Sabzi cards)
+      root.querySelectorAll(".product-card").forEach(function (card) {
+        if (card.querySelector(".dpr-item-share")) return;
+        const footer = card.querySelector(".product-card-footer");
+        const titleEl = card.querySelector(".product-card-title");
+        const subEl = card.querySelector(".product-card-sub");
+        const priceEl = card.querySelector(".product-card-price");
+        const unitEl = footer && footer.querySelector(".badge");
+        if (!footer || !titleEl || !priceEl) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dpr-item-share";
+        btn.title = "Share this rate";
+        btn.setAttribute("aria-label", "Share " + titleEl.textContent.trim());
+        btn.innerHTML = "&#128228;";
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const rows = [["Today's Rate", priceEl.textContent.trim()]];
+          if (unitEl && unitEl.textContent.trim()) rows.push(["Unit / Range", unitEl.textContent.trim()]);
+          if (subEl && subEl.textContent.trim()) rows.push(["Details", subEl.textContent.trim()]);
+          openShareModal({ title: titleEl.textContent.trim(), rows: rows, updated: fmtDate(all && all.last_updated) });
+        });
+        footer.appendChild(btn);
+      });
+
+      // 2. Fuel & LPG Cards
+      root.querySelectorAll(".fuel-card").forEach(function (card) {
+        if (card.querySelector(".dpr-item-share")) return;
+        const nameEl = card.querySelector(".fuel-card-name");
+        const priceEl = card.querySelector(".fuel-card-price");
+        const unitEl = card.querySelector(".fuel-card-unit");
+        if (!nameEl || !priceEl) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dpr-item-share";
+        btn.title = "Share this rate";
+        btn.setAttribute("aria-label", "Share " + nameEl.textContent.trim());
+        btn.innerHTML = "&#128228;";
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const rows = [["Official Price", priceEl.textContent.trim()]];
+          if (unitEl && unitEl.textContent.trim()) rows.push(["Unit", unitEl.textContent.trim()]);
+          openShareModal({ title: nameEl.textContent.trim(), rows: rows, updated: fmtDate(all && all.last_updated) });
+        });
+        card.appendChild(btn);
+      });
+
+      // 3. All Data Table Rows (Gold, Currency, Sabzi, Kissan, Sariya, Cement, Cars, Bikes)
+      root.querySelectorAll(".data-table").forEach(function (tbl) {
+        const headers = Array.from(tbl.querySelectorAll("thead th")).map(function (th) { return th.textContent.trim(); });
+        tbl.querySelectorAll("tbody tr").forEach(function (tr) {
+          if (tr.querySelector(".dpr-item-share")) return;
+          const tds = Array.from(tr.querySelectorAll("td"));
+          if (tds.length < 2) return;
+          const lastTd = tds[tds.length - 1];
+          const primaryEl = tds[0].querySelector(".item-primary");
+          const itemTitle = (primaryEl ? primaryEl.textContent : tds[0].textContent).trim();
+          if (!itemTitle) return;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dpr-item-share";
+          btn.title = "Share this rate";
+          btn.setAttribute("aria-label", "Share " + itemTitle);
+          btn.innerHTML = "&#128228;";
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rows = [];
+            for (var i = 1; i < tds.length; i++) {
+              const val = tds[i].textContent.replace(/\uD83D\uDCE4/g, "").trim();
+              if (val) rows.push([headers[i] || ("Rate " + i), val]);
+            }
+            openShareModal({ title: itemTitle, rows: rows.slice(0, 6), updated: fmtDate(all && all.last_updated) });
+          });
+          lastTd.appendChild(btn);
+        });
+      });
+    }
+
+    const appRoot = document.getElementById("dpr-app");
+    if (appRoot && window.MutationObserver) {
+      new MutationObserver(function () { attachItemShareButtons(); }).observe(appRoot, { childList: true, subtree: true });
+    }
+
+    document.getElementById("dpr-share-fab").addEventListener("click", function () { openShareModal(null); });
     document.getElementById("dpr-share-close").addEventListener("click", function () {
       document.getElementById("dpr-share-modal").classList.remove("open");
     });
