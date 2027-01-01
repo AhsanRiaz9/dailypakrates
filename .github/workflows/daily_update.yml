@@ -16,6 +16,12 @@ on:
     - cron: '30 19 15 * *'
     - cron: '0 5 * * 1'
 
+    # --- Extra High-Frequency Runs ---
+    # E. Every Hour (at :10 past the hour) — Live Gold, Silver & Currency Check
+    - cron: '10 * * * *'
+    # F. Every Night at 12:15 AM PKT (19:15 UTC) — Midnight OGRA Petrol/Diesel/LPG Update (+15 min after 12 AM)
+    - cron: '15 19 * * *'
+
     # --- 4x Daily Full-Category ("all") Randomized Sweeps (24h Coverage) ---
     # A. ~10:15 AM PKT (05:15 UTC) — Morning Full Sweep (All 5 Categories)
     - cron: '15 5 * * *'
@@ -56,7 +62,7 @@ jobs:
       - name: Randomize scheduled run timing (natural jitter)
         if: github.event_name == 'schedule'
         run: |
-          JITTER=$(( (RANDOM % 450) + 30 ))
+          JITTER=$(( (RANDOM % 165) + 15 ))
           echo "Applying random jitter delay of ${JITTER}s so runs stay natural..."
           sleep "$JITTER"
 
@@ -81,9 +87,9 @@ jobs:
             echo "category=sabzi" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "0 7 * * *" ]; then
             echo "category=sariya" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "45 8 * * *" ] || [ "${{ github.event.schedule }}" = "30 12 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "10 * * * *" ] || [ "${{ github.event.schedule }}" = "45 8 * * *" ] || [ "${{ github.event.schedule }}" = "30 12 * * *" ]; then
             echo "category=gold,currency" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "0 0 1 * *" ] || [ "${{ github.event.schedule }}" = "30 19 15 * *" ] || [ "${{ github.event.schedule }}" = "0 5 * * 1" ]; then
+          elif [ "${{ github.event.schedule }}" = "15 19 * * *" ] || [ "${{ github.event.schedule }}" = "0 0 1 * *" ] || [ "${{ github.event.schedule }}" = "30 19 15 * *" ] || [ "${{ github.event.schedule }}" = "0 5 * * 1" ]; then
             echo "category=cars" >> "$GITHUB_OUTPUT"
           else
             # Covers all 4 daily full-category sweeps (10:15 AM, 3:20 PM, 8:40 PM, 2:10 AM PKT)
