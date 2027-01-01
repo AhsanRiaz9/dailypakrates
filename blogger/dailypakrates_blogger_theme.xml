@@ -41,10 +41,21 @@
     .dpr-item-share:hover { background: #059669; color: #fff; border-color: #059669; transform: scale(1.06); }
     html[data-theme="dark"] .dpr-item-share { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(110,231,183,0.3); }
     .fuel-card { position: relative; }
-    .fuel-card .dpr-item-share { position: absolute; top: 10px; right: 10px; margin: 0; }
-    .table-scroll { -webkit-overflow-scrolling: touch; }
+    .fuel-card > div:first-child { padding-inline-end: 42px; }
+    .fuel-card .dpr-item-share { position: absolute; top: 10px; inset-inline-end: 10px; margin: 0; }
+    html, body { overflow-x: clip; max-width: 100%; }
+    .panel { max-width: 100%; }
+    .table-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .data-table td:last-child { white-space: nowrap; }
+    .product-card-badge, .num { direction: ltr; unicode-bidi: isolate; }
+    .lang-switch, .lang-btn, .header-actions { flex-shrink: 0; white-space: nowrap; }
     @media (max-width: 640px) {
+      .nav-row { gap: 8px !important; padding: 10px 0 !important; }
+      .brand-link { font-size: 0.98rem !important; gap: 8px !important; min-width: 0; }
+      .brand-sub { display: none !important; }
+      .header-actions { gap: 6px !important; }
+      .lang-btn { padding: 5px 8px !important; font-size: 0.78rem !important; line-height: 1.2 !important; }
+      .theme-btn, .menu-toggle { width: 34px !important; height: 34px !important; flex-shrink: 0 !important; }
       .dpr-share-fab { left: 12px; bottom: 16px; padding: 9px 14px; font-size: 0.82rem; }
       .goto-top { right: 12px !important; bottom: 16px !important; }
       .dpr-modal { padding: 14px; border-radius: 14px; gap: 10px; }
@@ -367,6 +378,8 @@
       document.querySelectorAll(".lang-btn").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-lang") === lang);
       });
+      const fab = document.getElementById("dpr-share-fab");
+      if (fab) fab.innerHTML = isUr() ? "&#128228; ریٹس شیئر کریں" : "&#128228; Share Rates";
       renderTicker();
       renderPage();
     }
@@ -531,11 +544,11 @@
       root.innerHTML =
         heroHtml("currency-banner.jpg", ur ? "پاکستان اوپن مارکیٹ اور انٹربینک ریٹس" : "Pakistan Open Market & Interbank Forex", ur ? "پاکستان میں آج کے کرنسی ایکسچینج ریٹس" : "Today's Currency Exchange Rates in Pakistan", ur ? "امریکی ڈالر، سعودی ریال، اماراتی درہم، برطانوی پاؤنڈ اور یورو کے خرید و فروخت ریٹس۔" : "Check daily US Dollar (USD), Saudi Riyal (SAR), UAE Dirham (AED), British Pound (GBP), and Euro rates in Pakistani Rupees.", true) +
         '<main class="section"><div class="container">' +
-          '<div class="fuel-grid">' + list.slice(0, 4).map(function (c) { return '<div class="fuel-card"><div class="fuel-card-name" style="display:flex;align-items:center;gap:8px;">' + flagImg(c.code) + '<span>' + c.code + ' — ' + (ur && c.urdu ? c.urdu : c.name) + '</span></div><div class="fuel-card-price num">' + pkr(c.selling, 2) + '</div><div class="fuel-card-unit">Buying: ' + pkr(c.buying, 2) + '</div></div>'; }).join("") + '</div>' +
+          '<div class="fuel-grid">' + list.slice(0, 4).map(function (c) { return '<div class="fuel-card"><div class="fuel-card-name" style="display:flex;align-items:center;gap:8px;">' + flagImg(c.code) + '<span>' + c.code + ' — ' + (ur && c.urdu ? c.urdu : c.name) + '</span></div><div class="fuel-card-price num">' + pkr(c.selling, 2) + '</div><div class="fuel-card-unit">' + (ur ? 'خرید: ' : 'Buying: ') + pkr(c.buying, 2) + '</div></div>'; }).join("") + '</div>' +
           '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'فوری کرنسی کنورٹر' : 'Instant Currency Converter') + '</h2><p class="section-desc" style="margin-bottom:16px;">' + (ur ? 'آج کے اوپن مارکیٹ ریٹ کے مطابق غیر ملکی کرنسی کو پاکستانی روپے میں تبدیل کریں۔' : "Convert foreign currencies into Pakistani Rupees (PKR) using today's Open Market rates.") + '</p><div class="form-grid">' +
-            '<div class="field"><label>Select Currency</label><select id="fx-code" class="select">' + list.map(function (c, i) { return '<option value="' + i + '">' + c.code + ' — ' + (ur && c.urdu ? c.urdu : c.name) + '</option>'; }).join("") + '</select></div>' +
-            '<div class="field"><label>Amount</label><input id="fx-amt" type="number" class="input num" value="100" min="0" step="10" /></div>' +
-            '<div class="field"><label>Rate Type</label><select id="fx-mode" class="select"><option value="selling">Open Market Selling</option><option value="buying">Open Market Buying</option><option value="interbank">Interbank Rate</option></select></div>' +
+            '<div class="field"><label>' + (ur ? 'کرنسی منتخب کریں' : 'Select Currency') + '</label><select id="fx-code" class="select">' + list.map(function (c, i) { return '<option value="' + i + '">' + c.code + ' — ' + (ur && c.urdu ? c.urdu : c.name) + '</option>'; }).join("") + '</select></div>' +
+            '<div class="field"><label>' + (ur ? 'رقم درج کریں' : 'Amount') + '</label><input id="fx-amt" type="number" class="input num" value="100" min="0" step="10" /></div>' +
+            '<div class="field"><label>' + (ur ? 'ریٹ کی قسم' : 'Rate Type') + '</label><select id="fx-mode" class="select"><option value="selling">' + (ur ? 'اوپن مارکیٹ فروخت' : 'Open Market Selling') + '</option><option value="buying">' + (ur ? 'اوپن مارکیٹ خرید' : 'Open Market Buying') + '</option><option value="interbank">' + (ur ? 'انٹربینک ریٹ' : 'Interbank Rate') + '</option></select></div>' +
           '</div></div><div class="calc-result"><div class="calc-result-label">' + (ur ? 'پاکستانی روپے میں کل رقم' : 'Converted Value in PKR') + '</div><div id="fx-tot" class="calc-result-amount num">--</div><div id="fx-brk" class="calc-breakdown"></div></div></div>' +
           '<div class="panel"><div class="panel-toolbar"><h2 class="section-title" style="font-size:1.18rem;margin:0;">' + (ur ? 'آج کے کرنسی ایکسچینج ریٹس' : "Today's Currency Exchange Rates in Pakistan") + '</h2><div class="filter-inputs"><input id="fx-q" type="search" class="input" placeholder="Search currency (e.g. USD, SAR)..." /></div></div>' +
           '<div class="table-scroll"><div id="fx-body"></div></div>' +
@@ -708,9 +721,9 @@
         '<main class="section"><div class="container">' +
           '<div class="fuel-grid">' + fuels.map(function (f) { return '<div class="fuel-card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img src="' + itemImg(f.name, "cars") + '" alt="' + f.name + '" width="38" height="38" style="width:38px;height:38px;border-radius:8px;object-fit:cover;flex-shrink:0;" loading="lazy" /><div class="fuel-card-name" style="margin:0;">' + f.name + '</div></div><div class="fuel-card-price num">' + pkr(f.price, 2) + '</div><div class="fuel-card-unit">' + f.unit + '</div></div>'; }).join("") + '</div>' +
           '<div class="calc-grid" style="margin-bottom:34px;"><div class="card"><h2 class="section-title" style="font-size:1.3rem;">' + (ur ? 'سفر کے پیٹرول خرچ کا کیلکولیٹر' : 'Trip Fuel Cost Calculator') + '</h2><p class="section-desc" style="margin-bottom:16px;">' + (ur ? 'آج کے پیٹرول اور ڈیزل ریٹس کے مطابق اپنے سفر کے ایندھن کا خرچ معلوم کریں۔' : "Estimate your exact travel fuel budget using today's Petrol & Diesel prices.") + '</p><div class="form-grid">' +
-            '<div class="field"><label>Fuel Type</label><select id="f-type" class="select">' + liquidFuels.map(function (f, i) { return '<option value="' + i + '">' + f.name + ' (' + pkr(f.price, 2) + '/L)</option>'; }).join("") + '</select></div>' +
-            '<div class="field"><label>Trip Distance (KM)</label><input id="f-dist" type="number" class="input num" value="380" min="1" step="10" /></div>' +
-            '<div class="field"><label>Vehicle Average (KM / Liter)</label><input id="f-avg" type="number" class="input num" value="15" min="1" step="0.5" /></div>' +
+            '<div class="field"><label>' + (ur ? 'ایندھن کی قسم' : 'Fuel Type') + '</label><select id="f-type" class="select">' + liquidFuels.map(function (f, i) { return '<option value="' + i + '">' + f.name + ' (' + pkr(f.price, 2) + '/L)</option>'; }).join("") + '</select></div>' +
+            '<div class="field"><label>' + (ur ? 'سفر کا فاصلہ (کلومیٹر)' : 'Trip Distance (KM)') + '</label><input id="f-dist" type="number" class="input num" value="380" min="1" step="10" /></div>' +
+            '<div class="field"><label>' + (ur ? 'گاڑی کی ایوریج (کلومیٹر/لیٹر)' : 'Vehicle Average (KM / Liter)') + '</label><input id="f-avg" type="number" class="input num" value="15" min="1" step="0.5" /></div>' +
           '</div></div><div class="calc-result"><div class="calc-result-label">' + (ur ? 'اندازاً ایندھن کا خرچ' : 'Estimated Fuel Cost') + '</div><div id="f-tot" class="calc-result-amount num">--</div><div id="f-brk" class="calc-breakdown"></div></div></div>' +
           '<div class="panel"><div class="panel-toolbar">' +
             '<div class="pill-group"><button class="pill-btn active" data-vt="new_cars" type="button">' + (ur ? 'نئی گاڑیاں' : 'New Cars') + '</button><button class="pill-btn" data-vt="motorbikes" type="button">' + (ur ? 'موٹر سائیکلز' : 'Motorbikes') + '</button></div>' +
@@ -1160,6 +1173,9 @@
       document.getElementById("dpr-share-title").textContent = customInfo
         ? (isUr() ? "آئٹم ریٹ شیئر کریں" : "Share Item Rate")
         : (isUr() ? "آج کے ریٹس شیئر کریں" : "Share Today's Market Rates");
+      document.getElementById("dpr-btn-dl").innerHTML = isUr() ? "&#11015; ریٹ کارڈ ڈاؤن لوڈ کریں (PNG)" : "&#11015; Download Branded Card (PNG)";
+      document.getElementById("dpr-btn-copy-txt").textContent = isUr() ? "ریٹس اور لنک کاپی کریں" : "Copy Rates + Link";
+      document.getElementById("dpr-btn-copy-url").innerHTML = isUr() ? "&#128279; ویب سائٹ لنک کاپی کریں" : "&#128279; Copy Website Link";
       document.getElementById("dpr-btn-wa").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
       document.getElementById("dpr-btn-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl);
       document.getElementById("dpr-btn-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText);
@@ -1210,7 +1226,9 @@
         }
       };
 
-      document.getElementById("dpr-share-modal").classList.add("open");
+      const modalEl = document.getElementById("dpr-share-modal");
+      modalEl.classList.add("open");
+      modalEl.setAttribute("aria-hidden", "false");
     }
 
     function attachItemShareButtons() {
@@ -1264,9 +1282,10 @@
         btn.addEventListener("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
-          const rows = [["Official Price", priceEl.textContent.trim()]];
-          if (unitEl && unitEl.textContent.trim()) rows.push(["Unit", unitEl.textContent.trim()]);
-          openShareModal({ title: nameEl.textContent.trim(), rows: rows, updated: todayPKT() });
+          const ur = isUr();
+          const rows = [[ur ? "آج کا سرکاری ریٹ" : "Official Price", priceEl.textContent.trim()]];
+          if (unitEl && unitEl.textContent.trim()) rows.push([ur ? "تفصیل / یونٹ" : "Unit / Details", unitEl.textContent.trim()]);
+          openShareModal({ title: nameEl.textContent.trim(), rows: rows, updated: todayPKT(), ur: ur });
         });
         card.appendChild(btn);
       });
@@ -1316,10 +1335,12 @@
 
     document.getElementById("dpr-share-fab").addEventListener("click", function () { openShareModal(null); });
     document.getElementById("dpr-share-close").addEventListener("click", function () {
-      document.getElementById("dpr-share-modal").classList.remove("open");
+      const m = document.getElementById("dpr-share-modal");
+      m.classList.remove("open");
+      m.setAttribute("aria-hidden", "true");
     });
     document.getElementById("dpr-share-modal").addEventListener("click", function (e) {
-      if (e.target === this) this.classList.remove("open");
+      if (e.target === this) { this.classList.remove("open"); this.setAttribute("aria-hidden", "true"); }
     });
   })();
   //]]></script>
