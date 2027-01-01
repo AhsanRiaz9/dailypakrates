@@ -689,6 +689,15 @@ def rebuild_all_rates_json() -> None:
     changed = save_json_atomic(DATA_DIR / "all_rates.json", combined, compare_key="categories")
     if changed:
         logger.info("Rebuilt data/all_rates.json (%d categories).", len(combined["categories"]))
+        # Keep sitemap.xml <lastmod> fresh with today's PKT date for search engine crawlers
+        sitemap_path = BASE_DIR / "sitemap.xml"
+        if sitemap_path.exists():
+            today_str = datetime.now(PKT).strftime("%Y-%m-%d")
+            sm_txt = sitemap_path.read_text(encoding="utf-8")
+            updated_sm = re.sub(r"<lastmod>\d{4}-\d{2}-\d{2}</lastmod>", f"<lastmod>{today_str}</lastmod>", sm_txt)
+            if updated_sm != sm_txt:
+                sitemap_path.write_text(updated_sm, encoding="utf-8")
+                logger.info("Updated sitemap.xml <lastmod> to %s.", today_str)
     else:
         logger.info("data/all_rates.json already up-to-date (no changes).")
 

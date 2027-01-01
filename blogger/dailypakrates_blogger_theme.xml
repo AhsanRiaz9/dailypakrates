@@ -6,12 +6,51 @@
   <title><data:blog.pageTitle/></title>
   <b:include data='blog' name='all-head-content'/>
   <link href='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/logo.svg' rel='icon' type='image/svg+xml'/>
+  <meta content='DailyPakRates — Pakistan Daily Market Rates' property='og:site_name'/>
+  <meta expr:content='data:blog.pageTitle' property='og:title'/>
+  <meta content='Today&#39;s live Gold, Silver, USD Currency, Sabzi Mandi, Kissan, Sariya, Cement, Solar, Coal, Petrol, LPG, Car &amp; Motorbike prices in Pakistan.' property='og:description'/>
+  <meta content='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/cover-facebook-1640x624.png' property='og:image'/>
+  <meta content='1640' property='og:image:width'/>
+  <meta content='624' property='og:image:height'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta content='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/cover-facebook-1640x624.png' name='twitter:image'/>
   <link href='https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/css/style.css' rel='stylesheet'/>
   <b:skin><![CDATA[
     .navbar, #navbar-iframe, #blogger-hidden-shell { display: none !important; height: 0 !important; visibility: hidden !important; }
     .footer-bottom { padding-bottom: 52px !important; }
     html[data-theme="dark"] .data-table tbody tr:hover { background: rgba(16, 185, 129, 0.14) !important; }
     html[data-theme="dark"] .nav-link:hover, html[data-theme="dark"] .nav-link.active { color: #6ee7b7 !important; background: rgba(16, 185, 129, 0.16) !important; }
+    .dpr-share-fab { position: fixed; left: 20px; bottom: 22px; z-index: 90; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; border: 1.5px solid rgba(253,230,138,0.55); background: linear-gradient(135deg, #064e3b, #059669); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; box-shadow: 0 10px 26px rgba(6,78,59,0.35); transition: transform .18s ease, box-shadow .18s ease; }
+    .dpr-share-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(6,78,59,0.45); }
+    .dpr-modal-backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(2,6,23,0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .dpr-modal-backdrop.open { display: flex; }
+    .dpr-modal { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: var(--surface, #fff); color: var(--slate-900, #0f172a); border-radius: 18px; border: 1px solid var(--border, #e2e8f0); box-shadow: 0 24px 60px rgba(0,0,0,0.35); padding: 20px; display: grid; gap: 14px; }
+    .dpr-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .dpr-modal-head h3 { margin: 0; font-size: 1.15rem; }
+    .dpr-modal-close { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--border, #e2e8f0); background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer; }
+    .dpr-card-preview { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 12px; border: 1px solid var(--border, #e2e8f0); display: block; background: #022c22; }
+    .dpr-share-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .dpr-sbtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-decoration: none; border: 1px solid var(--border, #cbd5e1); background: var(--surface-alt, #f8fafc); color: var(--slate-900, #0f172a); transition: opacity .15s; }
+    .dpr-sbtn:hover { opacity: 0.9; }
+    .dpr-sbtn-dl { grid-column: 1 / -1; background: linear-gradient(135deg, #065f46, #059669); color: #fff; border: none; padding: 12px; font-size: 0.95rem; }
+    .dpr-sbtn-wa { background: #16a34a; color: #fff; border: none; }
+    .dpr-sbtn-fb { background: #1877f2; color: #fff; border: none; }
+    .dpr-sbtn-x { background: #0f172a; color: #fff; border: none; }
+    .dpr-share-status { text-align: center; font-size: 0.84rem; font-weight: 600; color: #059669; min-height: 18px; }
+    .dpr-item-share { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-inline-start: 8px; border-radius: 8px; border: 1px solid rgba(5,150,105,0.28); background: rgba(5,150,105,0.09); color: #047857; font-size: 0.82rem; cursor: pointer; vertical-align: middle; transition: all .15s ease; }
+    .dpr-item-share:hover { background: #059669; color: #fff; border-color: #059669; transform: scale(1.06); }
+    html[data-theme="dark"] .dpr-item-share { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(110,231,183,0.3); }
+    .fuel-card { position: relative; }
+    .fuel-card .dpr-item-share { position: absolute; top: 10px; right: 10px; margin: 0; }
+    .table-scroll { -webkit-overflow-scrolling: touch; }
+    .data-table td:last-child { white-space: nowrap; }
+    @media (max-width: 640px) {
+      .dpr-share-fab { left: 12px; bottom: 16px; padding: 9px 14px; font-size: 0.82rem; }
+      .goto-top { right: 12px !important; bottom: 16px !important; }
+      .dpr-modal { padding: 14px; border-radius: 14px; gap: 10px; }
+      .dpr-modal-head h3 { font-size: 1.02rem; }
+      .dpr-sbtn { font-size: 0.82rem; padding: 9px 8px; }
+    }
   ]]></b:skin>
 </head>
 <body>
@@ -118,8 +157,29 @@
     </div>
   </footer>
 
-  <!-- Floating Back-to-Top Button -->
+  <!-- Floating Share Rates Button + Back-to-Top Button -->
+  <button aria-label='Share Today Rates' class='dpr-share-fab' id='dpr-share-fab' title='Share or Download Rate Card' type='button'>&#128228; Share Rates</button>
   <button aria-label='Back to top' class='goto-top' id='dpr-goto-top' title='Back to top' type='button'>&#8593;</button>
+
+  <!-- Branded Social Share Modal -->
+  <div aria-hidden='true' class='dpr-modal-backdrop' id='dpr-share-modal'>
+    <div class='dpr-modal' role='dialog'>
+      <div class='dpr-modal-head'>
+        <h3 id='dpr-share-title'>Share Today&#39;s Market Rates</h3>
+        <button aria-label='Close' class='dpr-modal-close' id='dpr-share-close' type='button'>&#215;</button>
+      </div>
+      <canvas class='dpr-card-preview' height='1080' id='dpr-share-canvas' width='1080'></canvas>
+      <div class='dpr-share-grid'>
+        <button class='dpr-sbtn dpr-sbtn-dl' id='dpr-btn-dl' type='button'>&#11015; Download Branded Card (PNG)</button>
+        <a class='dpr-sbtn dpr-sbtn-wa' id='dpr-btn-wa' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
+        <a class='dpr-sbtn dpr-sbtn-fb' id='dpr-btn-fb' rel='noopener noreferrer' target='_blank'>Facebook</a>
+        <a class='dpr-sbtn dpr-sbtn-x' id='dpr-btn-x' rel='noopener noreferrer' target='_blank'>X / Twitter</a>
+        <button class='dpr-sbtn' id='dpr-btn-copy-txt' type='button'>Copy Rates + Link</button>
+        <button class='dpr-sbtn' id='dpr-btn-copy-url' style='grid-column:1/-1;' type='button'>&#128279; Copy Website Link</button>
+      </div>
+      <div class='dpr-share-status' id='dpr-share-status'></div>
+    </div>
+  </div>
 
   <script>//<![CDATA[
   (function () {
@@ -190,10 +250,22 @@
       const f = Number(v || 0).toLocaleString("en-PK", { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
       return isUr() ? "روپے " + f : "Rs. " + f;
     }
+    function todayPKT() {
+      return new Date().toLocaleString("en-PK", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Karachi"
+      }) + " PKT";
+    }
     function fmtDate(iso) {
-      if (!iso) return "";
+      if (!iso) return todayPKT();
       const d = new Date(iso);
-      return isNaN(d.getTime()) ? iso : d.toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }) + " PKT";
+      return isNaN(d.getTime()) ? todayPKT() : d.toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }) + " PKT";
     }
     function itemImg(name, cat) {
       const s = (name || "").toLowerCase();
@@ -308,6 +380,7 @@
       const track = document.getElementById("dpr-ticker-track");
       if (!track || !g) return;
       track.innerHTML = [
+        '<div class="ticker-item"><span id="dpr-live-pkt" class="num" style="color:#fde68a;font-weight:700;">' + todayPKT() + '</span></div>',
         '<div class="ticker-item"><span>' + (isUr() ? 'سونا 24K' : 'Gold 24K') + ': <strong class="num">' + pkr(g.per_tola) + '</strong></span></div>',
         u ? '<div class="ticker-item"><span>USD: <strong class="num">' + pkr(u.selling, 2) + '</strong></span></div>' : '',
         pt ? '<div class="ticker-item"><span>' + (isUr() ? 'پیٹرول' : 'Petrol') + ': <strong class="num">' + pkr(pt.price, 2) + '</strong></span></div>' : '',
@@ -517,7 +590,7 @@
           '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
           '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Wholesale Sabzi Mandi vs. Retail Kitchen Rates</h2>' +
           '<p style="margin:0;color:var(--slate-700);">Every morning around 8:00 AM PKT, provincial Market Committees issue official wholesale and retail rate bands for essential vegetables, seasonal fruits, and poultry. Prices shown above reflect typical Grade-A market ranges so families can check fair prices before shopping for potatoes, onions, tomatoes, live broiler chicken, farm eggs, wheat flour (atta), sugar, and pulses.</p>' +
-          '<p style="margin:0;color:var(--slate-700);">Seasonal arrivals from Punjab, Sindh, and Balochistan often cause rapid price changes in tomatoes, onions, and kinnow. Comparing today\'s <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Diesel &amp; Petrol Prices</a> also helps explain inter-city farm transport shifts. Also check <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold &amp; Silver Rates</a> or <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction &amp; Solar Rates</a>.</p></article>' +
+          '<p style="margin:0;color:var(--slate-700);">Seasonal arrivals from Punjab, Sindh, and Balochistan often cause rapid price changes in tomatoes, onions, and kinnow. Our <strong>Kissan &amp; Fertilizer</strong> tab also tracks daily Galla Mandi rates for Wheat (Gandum), Cotton (Kapas), Maize (Makai), Paddy (Dhan), Sugarcane, Sona Urea, DAP, and Nitrophos fertilizers. Comparing today\'s <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Diesel, Petrol &amp; LPG Prices</a> also helps explain inter-city farm transport shifts. Also check <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold &amp; Silver Rates</a> or <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction, Solar &amp; Coal Rates</a>.</p></article>' +
         '</div></main>';
 
       function draw() {
@@ -577,7 +650,7 @@
           '<div class="table-scroll"><div id="c-body"></div></div>' +
           '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
           '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">House Construction &amp; Solar Buying Guide for Pakistan</h2>' +
-          '<p style="margin:0;color:var(--slate-700);">Building a 5 Marla or 10 Marla house in Pakistan involves three major cost phases: <strong>Grey Structure</strong> (Grade-60 Sariya, OPC Cement, Awal Bricks, Lawrencepur/Ravi Sand, Margalla/Sargodha Crush), <strong>Finishing &amp; Sanitary</strong> (Ceramic/Porcelain Tiles, Marble, Weather Shield Paint, 3/29 &amp; 7/29 Copper Cables, PPRC Pipes), and <strong>Solar Energy</strong> (N-Type Bifacial Solar Panels, Hybrid Inverters, and Tubular Batteries).</p>' +
+          '<p style="margin:0;color:var(--slate-700);">Building a 5 Marla or 10 Marla house in Pakistan involves three major cost phases: <strong>Grey Structure</strong> (Grade-60 Sariya, OPC Cement, Awal Bricks, Lawrencepur/Ravi Sand, Margalla/Sargodha Crush), <strong>Finishing &amp; Sanitary</strong> (Ceramic/Porcelain Tiles, Marble, Weather Shield Paint, 3/29 &amp; 7/29 Copper Cables, PPRC Pipes), and <strong>Solar Energy</strong> (N-Type Bifacial Solar Panels, Hybrid Inverters, and Tubular Batteries). Industrial buyers can also track daily <strong>Coal (South African, Duki, Afghan), Agriculture Biomass (Rice Husk, Wood Pellets), and Industrial Chemicals (Caustic Soda, Soda Ash, PVC Resin)</strong> rates.</p>' +
           '<p style="margin:0;color:var(--slate-700);"><strong>Contractor Tip:</strong> Always verify Grade-60 deformed steel bars with mill test certificates for beams and slabs, and check whether quotes include unloading and freight — since local <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Diesel &amp; Transport Rates</a> directly affect delivery costs. For Solar panels (Longi, Jinko, Canadian, JA Solar), per-watt rates closely follow the <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">US Dollar Exchange Rate</a>.</p></article>' +
         '</div></main>';
 
@@ -645,9 +718,9 @@
             '</div><div class="filter-inputs"><select id="car-tr" class="select"><option value="all">All Transmissions</option><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select><input id="car-q" type="search" class="input" placeholder="Search vehicle..." /><div class="view-toggle"><button class="view-btn active" data-carv="cards" type="button">Cards</button><button class="view-btn" data-carv="table" type="button">Table</button></div></div></div>' +
           '<div class="table-scroll"><div id="car-body"></div></div>' +
           '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
-          '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Petrol Review Cycle &amp; Ex-Factory vs. On-Road Car Prices</h2>' +
-          '<p style="margin:0;color:var(--slate-700);">In Pakistan, Petrol (Super) and High-Speed Diesel (HSD) prices are reviewed fortnightly (every 1st and 16th of the month) based on international crude oil rates and the <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">USD to PKR Exchange Rate</a>. Use our Trip Fuel Cost Calculator above to estimate motorway or daily commute expenses instantly.</p>' +
-          '<p style="margin:0;color:var(--slate-700);"><strong>Car Buying Tip:</strong> Listed Suzuki, Toyota, Honda, and Yamaha prices are official <strong>Ex-Factory</strong> rates. Your final On-Road price will additionally include dealership freight/delivery charges, provincial vehicle registration, and Advance Withholding Tax (lower for ATL Tax Filers than Non-Filers). Also check today\'s <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction &amp; Solar Rates</a> and <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold Rates</a>.</p></article>' +
+          '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Petrol, LPG Review Cycle &amp; Ex-Factory Car / Motorbike Prices</h2>' +
+          '<p style="margin:0;color:var(--slate-700);">In Pakistan, Petrol (Super), High-Speed Diesel (HSD), and OGRA <strong>LPG Domestic (11.8 Kg) &amp; Commercial (45.4 Kg) Cylinder</strong> prices are reviewed fortnightly and monthly based on international crude oil rates and the <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">USD to PKR Exchange Rate</a>. Use our Trip Fuel Cost Calculator above to estimate motorway or daily commute expenses instantly.</p>' +
+          '<p style="margin:0;color:var(--slate-700);"><strong>Car &amp; Bike Buying Tip:</strong> Switch between <strong>New Cars</strong> and <strong>Motorbikes</strong> above to compare official <strong>Ex-Factory</strong> rates for Suzuki, Toyota, Honda (CD 70, Pridor, CG 125, City, Civic), and Yamaha (YBR 125 / 125G). Final On-Road prices include dealership freight, provincial registration, and Advance Withholding Tax (lower for ATL Tax Filers). Also check today\'s <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction, Solar &amp; Coal Rates</a> and <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold Rates</a>.</p></article>' +
         '</div></main>';
 
       function calc() {
@@ -797,9 +870,440 @@
       })
       .then(function (d) {
         all = d;
+        updateLiveSEO(d);
         renderTicker();
         renderPage();
       });
+
+    // ---- Dynamic Live SEO Freshness Signals (JSON-LD Dataset + dateModified for Googlebot) ----
+    function updateLiveSEO(data) {
+      if (!data) return;
+      const catObj = data.categories && data.categories[PAGE];
+      const modIso = (catObj && catObj.last_updated) || data.last_updated || new Date().toISOString();
+
+      // Update og:updated_time & article:modified_time meta tags dynamically
+      [["property", "og:updated_time", modIso], ["property", "article:modified_time", modIso]].forEach(function (m) {
+        var el = document.querySelector('meta[' + m[0] + '="' + m[1] + '"]');
+        if (!el) { el = document.createElement("meta"); el.setAttribute(m[0], m[1]); document.head.appendChild(el); }
+        el.setAttribute("content", m[2]);
+      });
+
+      // Inject/update Schema.org WebPage + Dataset JSON-LD with exact live dateModified
+      var ld = document.getElementById("dpr-live-jsonld");
+      if (!ld) {
+        ld = document.createElement("script");
+        ld.id = "dpr-live-jsonld";
+        ld.type = "application/ld+json";
+        document.head.appendChild(ld);
+      }
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": document.title,
+        "url": window.location.href,
+        "inLanguage": ["en-PK", "ur-PK"],
+        "dateModified": modIso,
+        "publisher": {
+          "@type": "Organization",
+          "name": "DailyPakRates",
+          "url": "https://dailypakrates.blogspot.com/",
+          "logo": { "@type": "ImageObject", "url": "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/logo-facebook-1024.png" }
+        },
+        "mainEntity": {
+          "@type": "Dataset",
+          "name": (catObj && catObj.title) || "DailyPakRates — Pakistan Live Market Rates",
+          "description": "Verified Pakistani daily market rates for Gold, Silver, USD/Forex, Sabzi Mandi, Kissan Mandi, Fertilizers, Sariya, Cement, Solar, Coal, Biomass, Chemicals, Petrol, LPG Cylinders, Cars and Motorbikes.",
+          "dateModified": modIso,
+          "spatialCoverage": "Pakistan",
+          "isAccessibleForFree": true
+        }
+      });
+    }
+
+    // ---- Branded 1080x1080 Social Share Card & Share Modal ----
+    function getShareItems() {
+      const c = (all && all.categories) || {};
+      const ur = isUr();
+      const rows = [];
+      let title = ur ? "پاکستان کے آج کے مارکیٹ ریٹس" : "Today's Pakistan Market Rates";
+      const activeSabzi = document.querySelector("[data-ssec].active");
+      const activeConst = document.querySelector("[data-csec].active");
+      const activeVtype = document.querySelector("[data-vt].active");
+
+      if (PAGE === "gold" && c.gold && c.gold.sections) {
+        title = ur ? "آج کے سونے اور چاندی کے ریٹس" : "Today's Gold & Silver Rates";
+        (c.gold.sections.gold_rates || []).forEach(function (g) { rows.push([ur && g.urdu ? g.urdu : g.karat, pkr(g.per_tola) + (ur ? " / تولہ" : " / Tola")]); });
+        (c.gold.sections.silver_rates || []).forEach(function (s) { rows.push([ur && s.urdu ? s.urdu : s.name, pkr(s.per_tola) + (ur ? " / تولہ" : " / Tola")]); });
+      } else if (PAGE === "currency" && c.currency && c.currency.sections) {
+        title = ur ? "آج کے کرنسی ایکسچینج ریٹس" : "Today's Currency Rates (PKR)";
+        (c.currency.sections.forex_rates || []).slice(0, 6).forEach(function (f) { rows.push([ur && f.urdu ? (f.urdu + " (" + f.code + ")") : (f.code + " (" + f.name + ")"), (ur ? "فروخت " : "Sell ") + pkr(f.selling, 2)]); });
+      } else if (PAGE === "sabzi" && c.sabzi && c.sabzi.sections) {
+        const sKey = activeSabzi ? activeSabzi.getAttribute("data-ssec") : "all";
+        const sTitles = ur ? {
+          vegetables: "آج کے سبزی منڈی ریٹس",
+          fruits: "پاکستان میں آج کے پھلوں کے ریٹس",
+          chicken_eggs: "آج کے مرغی اور انڈوں کے ریٹس",
+          grocery_rashan: "آج کے روزمرہ راشن کے ریٹس",
+          kissan_mandi: "آج کے غلہ منڈی اور کھاد کے ریٹس"
+        } : {
+          vegetables: "Today's Sabzi (Vegetable) Rates",
+          fruits: "Today's Fruit Rates in Pakistan",
+          chicken_eggs: "Today's Chicken & Egg Rates",
+          grocery_rashan: "Today's Daily Rashan Rates",
+          kissan_mandi: "Today's Kissan Mandi & Fertilizer Rates"
+        };
+        if (sKey && sKey !== "all" && c.sabzi.sections[sKey]) {
+          title = sTitles[sKey] || (ur ? "آج کے سبزی اور راشن ریٹس" : "Today's Sabzi & Rashan Rates");
+          (c.sabzi.sections[sKey] || []).slice(0, 6).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
+        } else {
+          title = ur ? "سبزی منڈی، مرغی اور غلہ منڈی ریٹس" : "Sabzi Mandi, Chicken & Kissan Rates";
+          (c.sabzi.sections.vegetables || []).slice(0, 3).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
+          (c.sabzi.sections.chicken_eggs || []).slice(1, 3).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
+          (c.sabzi.sections.kissan_mandi || []).slice(0, 1).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
+        }
+      } else if (PAGE === "sariya" && c.sariya && c.sariya.sections) {
+        const cKey = activeConst ? activeConst.getAttribute("data-csec") : "sariya_brands";
+        const cTitles = ur ? {
+          sariya_brands: "آج کے سریا (اسٹیل) ریٹس",
+          cement_brands: "آج کے سیمنٹ بیگ ریٹس",
+          grey_structure: "اینٹیں، ریت، بجری اور بلاکس ریٹس",
+          finishing_sanitary: "ٹائلز، پینٹ اور کیبلز ریٹس",
+          solar_energy: "آج کے سولر پینلز اور انورٹر ریٹس",
+          industrial_commodities: "کوئلہ، بائیو ماس اور کیمیکل ریٹس"
+        } : {
+          sariya_brands: "Today's Sariya (Steel) Rates",
+          cement_brands: "Today's Cement Bag Rates",
+          grey_structure: "Bricks, Sand, Crush & Block Rates",
+          finishing_sanitary: "Tiles, Paint, Cables & Pipe Rates",
+          solar_energy: "Today's Solar Panel & Inverter Rates",
+          industrial_commodities: "Coal, Biomass & Chemical Rates"
+        };
+        title = cTitles[cKey] || (ur ? "تعمیراتی سامان اور سولر ریٹس" : "Construction, Sariya & Solar Rates");
+        (c.sariya.sections[cKey] || []).slice(0, 6).forEach(function (v) {
+          const name = (ur && v.urdu) ? v.urdu : (v.brand || v.material);
+          const val = v.price_per_ton ? (pkr(v.price_per_ton) + (ur ? " / ٹن" : " / Ton")) : (pkr(v.price) + (v.unit ? " / " + v.unit.replace(/^Per\s+/i, "") : ""));
+          rows.push([name, val]);
+        });
+      } else if (PAGE === "cars" && c.cars && c.cars.sections) {
+        const vKey = activeVtype ? activeVtype.getAttribute("data-vt") : "new_cars";
+        if (vKey === "motorbikes") {
+          title = ur ? "پاکستان میں موٹر سائیکلز کی قیمتیں" : "Today's Motorbike Prices in Pakistan";
+          (c.cars.sections.motorbikes || []).slice(0, 6).forEach(function (v) { rows.push([v.make + " " + v.model, pkr(v.price)]); });
+        } else {
+          title = ur ? "پیٹرول، LPG اور نئی گاڑیوں کی قیمتیں" : "Petrol, LPG & New Car Prices";
+          (c.cars.sections.fuel_prices || []).slice(0, 2).forEach(function (f) { rows.push([f.name, pkr(f.price, 2) + " / L"]); });
+          const lpg = (c.cars.sections.fuel_prices || []).find(function (f) { return (f.name || "").indexOf("11.8") >= 0; });
+          if (lpg) rows.push([ur ? "ایل پی جی گھریلو سلنڈر (11.8 کلو)" : "LPG Domestic (11.8 Kg)", pkr(lpg.price)]);
+          (c.cars.sections.new_cars || []).slice(0, 3).forEach(function (v) { rows.push([v.make + " " + v.model, pkr(v.price)]); });
+        }
+      } else {
+        const g = c.gold && c.gold.sections.gold_rates[0];
+        const s = c.gold && c.gold.sections.silver_rates[0];
+        const u = c.currency && c.currency.sections.forex_rates[0];
+        const p = c.cars && c.cars.sections.fuel_prices[0];
+        const st = c.sariya && c.sariya.sections.sariya_brands[0];
+        const bk = c.cars && c.cars.sections.motorbikes && c.cars.sections.motorbikes[0];
+        if (g) rows.push([ur ? "24 قیراط خالص سونا (فی تولہ)" : "24K Gold (Per Tola)", pkr(g.per_tola)]);
+        if (s) rows.push([ur ? "خالص چاندی (فی تولہ)" : "Silver 24K (Per Tola)", pkr(s.per_tola)]);
+        if (u) rows.push([ur ? "امریکی ڈالر (USD)" : "US Dollar (USD Selling)", pkr(u.selling, 2)]);
+        if (p) rows.push([ur ? "پیٹرول (سپر)" : "Petrol (Super)", pkr(p.price, 2) + (ur ? " / لیٹر" : " / Liter")]);
+        if (st) rows.push([ur ? "امریلی سریا (گریڈ 60)" : "Amreli Sariya (G60)", pkr(st.price_per_ton) + (ur ? " / ٹن" : " / Ton")]);
+        if (bk) rows.push(["Honda CD 70", pkr(bk.price)]);
+      }
+      return { title: title, rows: rows.slice(0, 6), updated: todayPKT(), ur: ur };
+    }
+
+    function rRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawShareCard(info) {
+      const cv = document.getElementById("dpr-share-canvas");
+      if (!cv || !cv.getContext) return;
+      const ctx = cv.getContext("2d");
+      const W = 1080, H = 1080;
+
+      // Emerald Gradient Background
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#022c22");
+      grad.addColorStop(0.55, "#064e3b");
+      grad.addColorStop(1, "#059669");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Gold top & bottom bars
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(0, 0, W, 12);
+      ctx.fillRect(0, H - 12, W, 12);
+
+      // Logo Badge (Top-Left) — universal rRect works on all mobile browsers
+      ctx.fillStyle = "rgba(2,44,34,0.85)";
+      ctx.strokeStyle = "rgba(253,230,138,0.65)";
+      ctx.lineWidth = 3;
+      rRect(ctx, 64, 58, 96, 96, 22); ctx.fill(); ctx.stroke();
+      // Bars inside badge
+      ctx.fillStyle = "rgba(255,255,255,0.5)"; ctx.fillRect(82, 118, 11, 20);
+      ctx.fillStyle = "rgba(255,255,255,0.75)"; ctx.fillRect(98, 108, 11, 30);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(114, 98, 11, 40);
+      ctx.fillStyle = "#f59e0b"; ctx.fillRect(130, 88, 11, 50);
+      ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(96, 84, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#022c22"; ctx.beginPath(); ctx.arc(101, 82, 9, 0, Math.PI * 2); ctx.fill();
+
+      // Brand Name & Date
+      const urMode = typeof info.ur === "boolean" ? info.ur : isUr();
+      const fontStack = urMode ? '"Noto Nastaliq Urdu", "Segoe UI", Tahoma, Arial, sans-serif' : 'Segoe UI, Arial, sans-serif';
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 48px Segoe UI, Arial, sans-serif";
+      ctx.fillText("DailyPakRates", 182, 108);
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "600 22px Segoe UI, Arial, sans-serif";
+      ctx.fillText((urMode ? "پاکستان کے روزانہ ریٹس  •  " : "PAKISTAN DAILY MARKET RATES  •  ") + (info.updated || todayPKT()), 182, 144, W - 246);
+
+      // Section Headline (RTL aligned in Urdu mode, auto-scaled so long titles never clip!)
+      ctx.fillStyle = "#ffffff";
+      const tText = info.title || (urMode ? "آج کے مارکیٹ ریٹس" : "Today's Market Rates");
+      const tSize = urMode ? 36 : (tText.length > 32 ? 34 : (tText.length > 24 ? 38 : 44));
+      ctx.font = "bold " + tSize + "px " + fontStack;
+      if (urMode) {
+        ctx.textAlign = "right";
+        ctx.fillText(tText, W - 64, 232, W - 128);
+      } else {
+        ctx.textAlign = "left";
+        ctx.fillText(tText, 64, 232, W - 128);
+      }
+
+      // Rate Rows Card
+      ctx.fillStyle = "rgba(255,255,255,0.96)";
+      rRect(ctx, 64, 268, W - 128, 628, 28); ctx.fill();
+
+      const rows = info.rows.length ? info.rows : [["Loading live rates...", "dailypakrates.blogspot.com"]];
+      const rowH = Math.floor(588 / Math.max(rows.length, 1));
+      rows.forEach(function (r, idx) {
+        const y = 288 + idx * rowH;
+        if (idx > 0) {
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(W - 96, y); ctx.stroke();
+        }
+        const midY = y + rowH / 2 + 12;
+        const label = r[0].length > 28 ? r[0].slice(0, 27) + "…" : r[0];
+        const valStr = String(r[1] || "");
+
+        if (urMode) {
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "600 28px " + fontStack;
+          ctx.fillText(label, W - 100, midY, 470);
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#047857";
+          ctx.font = "bold 31px Segoe UI, Arial, sans-serif";
+          ctx.fillText(valStr, 100, midY, 380);
+        } else {
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "600 30px Segoe UI, Arial, sans-serif";
+          ctx.fillText(label, 100, midY, 470);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#047857";
+          ctx.font = "bold 32px Segoe UI, Arial, sans-serif";
+          ctx.fillText(valStr, W - 100, midY, 380);
+        }
+      });
+
+      // Footer CTA Bar with Website Link
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f59e0b";
+      rRect(ctx, 64, 932, W - 128, 86, 22); ctx.fill();
+      ctx.fillStyle = "#022c22";
+      ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
+      ctx.fillText("dailypakrates.blogspot.com", W / 2, 987);
+      ctx.textAlign = "left";
+    }
+
+    function openShareModal(customInfo) {
+      const info = customInfo || getShareItems();
+      drawShareCard(info);
+      const pageUrl = window.location.href;
+      const nowPkt = info.updated || todayPKT();
+      const lines = ["\uD83C\uDDF5\uD83C\uDDF0 DailyPakRates — " + info.title, "\uD83D\uDCC5 " + nowPkt, ""];
+      info.rows.forEach(function (r) { lines.push("• " + r[0] + ": " + r[1]); });
+      lines.push("", "\uD83C\uDF10 Live Rates: " + pageUrl);
+      const shareText = lines.join("\n");
+
+      document.getElementById("dpr-share-title").textContent = customInfo
+        ? (isUr() ? "آئٹم ریٹ شیئر کریں" : "Share Item Rate")
+        : (isUr() ? "آج کے ریٹس شیئر کریں" : "Share Today's Market Rates");
+      document.getElementById("dpr-btn-wa").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+      document.getElementById("dpr-btn-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl);
+      document.getElementById("dpr-btn-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText);
+      document.getElementById("dpr-share-status").textContent = "";
+
+      document.getElementById("dpr-btn-copy-txt").onclick = function () {
+        navigator.clipboard.writeText(shareText).then(function () {
+          document.getElementById("dpr-share-status").textContent = "Copied rate & website link!";
+        });
+      };
+      document.getElementById("dpr-btn-copy-url").onclick = function () {
+        navigator.clipboard.writeText(pageUrl).then(function () {
+          document.getElementById("dpr-share-status").textContent = "Copied link: " + pageUrl;
+        });
+      };
+      document.getElementById("dpr-btn-dl").onclick = function () {
+        const cv = document.getElementById("dpr-share-canvas");
+        const slug = customInfo ? info.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) : PAGE;
+        const fname = "DailyPakRates-" + slug + "-Today.png";
+        const statusEl = document.getElementById("dpr-share-status");
+        if (cv.toBlob) {
+          cv.toBlob(function (blob) {
+            if (!blob) return;
+            // On Mobile (Android/iOS), if native file share is supported, offer instant native share or Blob download
+            const file = window.File ? new File([blob], fname, { type: "image/png" }) : null;
+            if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+              navigator.share({ files: [file], title: info.title, text: shareText }).then(function () {
+                statusEl.textContent = "Shared Branded PNG Card!";
+              }).catch(function () {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.download = fname; a.href = url; document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+                statusEl.textContent = "Branded PNG Rate Card downloaded!";
+              });
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.download = fname; a.href = url; document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            statusEl.textContent = "Branded PNG Rate Card downloaded!";
+          }, "image/png");
+        } else {
+          const a = document.createElement("a");
+          a.download = fname; a.href = cv.toDataURL("image/png"); a.click();
+          statusEl.textContent = "Branded PNG Rate Card downloaded!";
+        }
+      };
+
+      document.getElementById("dpr-share-modal").classList.add("open");
+    }
+
+    function attachItemShareButtons() {
+      const root = document.getElementById("dpr-app");
+      if (!root) return;
+
+      // 1. Product Cards (Cars, Motorbikes, Solar, Construction, Coal, Sabzi cards)
+      root.querySelectorAll(".product-card").forEach(function (card) {
+        if (card.querySelector(".dpr-item-share")) return;
+        const footer = card.querySelector(".product-card-footer");
+        const titleEl = card.querySelector(".product-card-title");
+        const subEl = card.querySelector(".product-card-sub");
+        const priceEl = card.querySelector(".product-card-price");
+        const unitEl = footer && footer.querySelector(".badge");
+        if (!footer || !titleEl || !priceEl) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dpr-item-share";
+        btn.title = "Share this rate";
+        btn.setAttribute("aria-label", "Share " + titleEl.textContent.trim());
+        btn.innerHTML = "&#128228;";
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const rows = [["Today's Rate", priceEl.textContent.trim()]];
+          if (unitEl && unitEl.textContent.trim()) rows.push(["Unit / Range", unitEl.textContent.trim()]);
+          if (subEl && subEl.textContent.trim()) rows.push(["Details", subEl.textContent.trim()]);
+          openShareModal({ title: titleEl.textContent.trim(), rows: rows, updated: todayPKT() });
+        });
+        footer.appendChild(btn);
+      });
+
+      // 2. Fuel & LPG Cards
+      root.querySelectorAll(".fuel-card").forEach(function (card) {
+        if (card.querySelector(".dpr-item-share")) return;
+        const nameEl = card.querySelector(".fuel-card-name");
+        const priceEl = card.querySelector(".fuel-card-price");
+        const unitEl = card.querySelector(".fuel-card-unit");
+        if (!nameEl || !priceEl) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dpr-item-share";
+        btn.title = "Share this rate";
+        btn.setAttribute("aria-label", "Share " + nameEl.textContent.trim());
+        btn.innerHTML = "&#128228;";
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const rows = [["Official Price", priceEl.textContent.trim()]];
+          if (unitEl && unitEl.textContent.trim()) rows.push(["Unit", unitEl.textContent.trim()]);
+          openShareModal({ title: nameEl.textContent.trim(), rows: rows, updated: todayPKT() });
+        });
+        card.appendChild(btn);
+      });
+
+      // 3. All Data Table Rows (Gold, Currency, Sabzi, Kissan, Sariya, Cement, Cars, Bikes)
+      root.querySelectorAll(".data-table").forEach(function (tbl) {
+        const headers = Array.from(tbl.querySelectorAll("thead th")).map(function (th) { return th.textContent.trim(); });
+        tbl.querySelectorAll("tbody tr").forEach(function (tr) {
+          if (tr.querySelector(".dpr-item-share")) return;
+          const tds = Array.from(tr.querySelectorAll("td"));
+          if (tds.length < 2) return;
+          const lastTd = tds[tds.length - 1];
+          const primaryEl = tds[0].querySelector(".item-primary");
+          const itemTitle = (primaryEl ? primaryEl.textContent : tds[0].textContent).trim();
+          if (!itemTitle) return;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dpr-item-share";
+          btn.title = "Share this rate";
+          btn.setAttribute("aria-label", "Share " + itemTitle);
+          btn.innerHTML = "&#128228;";
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rows = [];
+            for (var i = 1; i < tds.length; i++) {
+              const val = tds[i].textContent.replace(/\uD83D\uDCE4/g, "").trim();
+              if (val) rows.push([headers[i] || ("Rate " + i), val]);
+            }
+            openShareModal({ title: itemTitle, rows: rows.slice(0, 6), updated: todayPKT() });
+          });
+          lastTd.appendChild(btn);
+        });
+      });
+    }
+
+    const appRoot = document.getElementById("dpr-app");
+    if (appRoot && window.MutationObserver) {
+      new MutationObserver(function () { attachItemShareButtons(); }).observe(appRoot, { childList: true, subtree: true });
+    }
+
+    setInterval(function () {
+      const el = document.getElementById("dpr-live-pkt");
+      if (el) el.textContent = todayPKT();
+    }, 30000);
+
+    document.getElementById("dpr-share-fab").addEventListener("click", function () { openShareModal(null); });
+    document.getElementById("dpr-share-close").addEventListener("click", function () {
+      document.getElementById("dpr-share-modal").classList.remove("open");
+    });
+    document.getElementById("dpr-share-modal").addEventListener("click", function (e) {
+      if (e.target === this) this.classList.remove("open");
+    });
   })();
   //]]></script>
 </body>
