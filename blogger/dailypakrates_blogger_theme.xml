@@ -857,6 +857,10 @@
       const c = (all && all.categories) || {};
       const rows = [];
       let title = "Today's Pakistan Market Rates";
+      const activeSabzi = document.querySelector("[data-ssec].active");
+      const activeConst = document.querySelector("[data-csec].active");
+      const activeVtype = document.querySelector("[data-vt].active");
+
       if (PAGE === "gold" && c.gold && c.gold.sections) {
         title = "Today's Gold & Silver Rates";
         (c.gold.sections.gold_rates || []).forEach(function (g) { rows.push([g.karat, pkr(g.per_tola) + " / Tola"]); });
@@ -865,23 +869,51 @@
         title = "Today's Currency Rates (PKR)";
         (c.currency.sections.forex_rates || []).slice(0, 6).forEach(function (f) { rows.push([f.code + " (" + f.name + ")", "Sell " + pkr(f.selling, 2)]); });
       } else if (PAGE === "sabzi" && c.sabzi && c.sabzi.sections) {
-        title = "Sabzi Mandi, Chicken & Kissan Rates";
-        (c.sabzi.sections.vegetables || []).slice(0, 3).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
-        (c.sabzi.sections.chicken_eggs || []).slice(1, 3).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
-        (c.sabzi.sections.kissan_mandi || []).slice(0, 1).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
+        const sKey = activeSabzi ? activeSabzi.getAttribute("data-ssec") : "all";
+        const sTitles = {
+          vegetables: "Today's Sabzi (Vegetable) Rates",
+          fruits: "Today's Fruit Rates in Pakistan",
+          chicken_eggs: "Today's Chicken & Egg Rates",
+          grocery_rashan: "Today's Daily Rashan Rates",
+          kissan_mandi: "Today's Kissan Mandi & Fertilizer Rates"
+        };
+        if (sKey && sKey !== "all" && c.sabzi.sections[sKey]) {
+          title = sTitles[sKey] || "Today's Sabzi & Rashan Rates";
+          (c.sabzi.sections[sKey] || []).slice(0, 6).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
+        } else {
+          title = "Sabzi Mandi, Chicken & Kissan Rates";
+          (c.sabzi.sections.vegetables || []).slice(0, 3).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
+          (c.sabzi.sections.chicken_eggs || []).slice(1, 3).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
+          (c.sabzi.sections.kissan_mandi || []).slice(0, 1).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
+        }
       } else if (PAGE === "sariya" && c.sariya && c.sariya.sections) {
-        title = "Construction, Sariya & Solar Rates";
-        (c.sariya.sections.sariya_brands || []).slice(0, 2).forEach(function (v) { rows.push([v.brand, pkr(v.price_per_ton) + " / Ton"]); });
-        (c.sariya.sections.cement_brands || []).slice(0, 2).forEach(function (v) { rows.push([v.brand, pkr(v.price) + " / Bag"]); });
-        (c.sariya.sections.solar_energy || []).slice(0, 1).forEach(function (v) { rows.push([v.material, pkr(v.price)]); });
-        (c.sariya.sections.industrial_commodities || []).slice(0, 1).forEach(function (v) { rows.push([v.material, pkr(v.price)]); });
+        const cKey = activeConst ? activeConst.getAttribute("data-csec") : "sariya_brands";
+        const cTitles = {
+          sariya_brands: "Today's Sariya (Steel) Rates",
+          cement_brands: "Today's Cement Bag Rates",
+          grey_structure: "Bricks, Sand, Crush & Block Rates",
+          finishing_sanitary: "Tiles, Paint, Cables & Pipe Rates",
+          solar_energy: "Today's Solar Panel & Inverter Rates",
+          industrial_commodities: "Coal, Biomass & Chemical Rates"
+        };
+        title = cTitles[cKey] || "Construction, Sariya & Solar Rates";
+        (c.sariya.sections[cKey] || []).slice(0, 6).forEach(function (v) {
+          const name = v.brand || v.material;
+          const val = v.price_per_ton ? (pkr(v.price_per_ton) + " / Ton") : (pkr(v.price) + (v.unit ? " / " + v.unit.replace(/^Per\s+/i, "") : ""));
+          rows.push([name, val]);
+        });
       } else if (PAGE === "cars" && c.cars && c.cars.sections) {
-        title = "Petrol, LPG, Cars & Bike Prices";
-        (c.cars.sections.fuel_prices || []).slice(0, 2).forEach(function (f) { rows.push([f.name, pkr(f.price, 2) + " / L"]); });
-        const lpg = (c.cars.sections.fuel_prices || []).find(function (f) { return (f.name || "").indexOf("11.8") >= 0; });
-        if (lpg) rows.push(["LPG Domestic (11.8 Kg)", pkr(lpg.price)]);
-        (c.cars.sections.new_cars || []).slice(0, 1).forEach(function (v) { rows.push([v.make + " " + v.model, pkr(v.price)]); });
-        (c.cars.sections.motorbikes || []).slice(0, 2).forEach(function (v) { rows.push([v.make + " " + v.model, pkr(v.price)]); });
+        const vKey = activeVtype ? activeVtype.getAttribute("data-vt") : "new_cars";
+        if (vKey === "motorbikes") {
+          title = "Today's Motorbike Prices in Pakistan";
+          (c.cars.sections.motorbikes || []).slice(0, 6).forEach(function (v) { rows.push([v.make + " " + v.model, pkr(v.price)]); });
+        } else {
+          title = "Petrol, LPG & New Car Prices";
+          (c.cars.sections.fuel_prices || []).slice(0, 2).forEach(function (f) { rows.push([f.name, pkr(f.price, 2) + " / L"]); });
+          const lpg = (c.cars.sections.fuel_prices || []).find(function (f) { return (f.name || "").indexOf("11.8") >= 0; });
+          if (lpg) rows.push(["LPG Domestic (11.8 Kg)", pkr(lpg.price)]);
+          (c.cars.sections.new_cars || []).slice(0, 3).forEach(function (v) { rows.push([v.make + " " + v.model, pkr(v.price)]); });
+        }
       } else {
         const g = c.gold && c.gold.sections.gold_rates[0];
         const s = c.gold && c.gold.sections.silver_rates[0];
