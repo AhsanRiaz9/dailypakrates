@@ -590,7 +590,7 @@
           '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
           '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Wholesale Sabzi Mandi vs. Retail Kitchen Rates</h2>' +
           '<p style="margin:0;color:var(--slate-700);">Every morning around 8:00 AM PKT, provincial Market Committees issue official wholesale and retail rate bands for essential vegetables, seasonal fruits, and poultry. Prices shown above reflect typical Grade-A market ranges so families can check fair prices before shopping for potatoes, onions, tomatoes, live broiler chicken, farm eggs, wheat flour (atta), sugar, and pulses.</p>' +
-          '<p style="margin:0;color:var(--slate-700);">Seasonal arrivals from Punjab, Sindh, and Balochistan often cause rapid price changes in tomatoes, onions, and kinnow. Comparing today\'s <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Diesel &amp; Petrol Prices</a> also helps explain inter-city farm transport shifts. Also check <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold &amp; Silver Rates</a> or <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction &amp; Solar Rates</a>.</p></article>' +
+          '<p style="margin:0;color:var(--slate-700);">Seasonal arrivals from Punjab, Sindh, and Balochistan often cause rapid price changes in tomatoes, onions, and kinnow. Our <strong>Kissan &amp; Fertilizer</strong> tab also tracks daily Galla Mandi rates for Wheat (Gandum), Cotton (Kapas), Maize (Makai), Paddy (Dhan), Sugarcane, Sona Urea, DAP, and Nitrophos fertilizers. Comparing today\'s <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Diesel, Petrol &amp; LPG Prices</a> also helps explain inter-city farm transport shifts. Also check <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold &amp; Silver Rates</a> or <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction, Solar &amp; Coal Rates</a>.</p></article>' +
         '</div></main>';
 
       function draw() {
@@ -650,7 +650,7 @@
           '<div class="table-scroll"><div id="c-body"></div></div>' +
           '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
           '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">House Construction &amp; Solar Buying Guide for Pakistan</h2>' +
-          '<p style="margin:0;color:var(--slate-700);">Building a 5 Marla or 10 Marla house in Pakistan involves three major cost phases: <strong>Grey Structure</strong> (Grade-60 Sariya, OPC Cement, Awal Bricks, Lawrencepur/Ravi Sand, Margalla/Sargodha Crush), <strong>Finishing &amp; Sanitary</strong> (Ceramic/Porcelain Tiles, Marble, Weather Shield Paint, 3/29 &amp; 7/29 Copper Cables, PPRC Pipes), and <strong>Solar Energy</strong> (N-Type Bifacial Solar Panels, Hybrid Inverters, and Tubular Batteries).</p>' +
+          '<p style="margin:0;color:var(--slate-700);">Building a 5 Marla or 10 Marla house in Pakistan involves three major cost phases: <strong>Grey Structure</strong> (Grade-60 Sariya, OPC Cement, Awal Bricks, Lawrencepur/Ravi Sand, Margalla/Sargodha Crush), <strong>Finishing &amp; Sanitary</strong> (Ceramic/Porcelain Tiles, Marble, Weather Shield Paint, 3/29 &amp; 7/29 Copper Cables, PPRC Pipes), and <strong>Solar Energy</strong> (N-Type Bifacial Solar Panels, Hybrid Inverters, and Tubular Batteries). Industrial buyers can also track daily <strong>Coal (South African, Duki, Afghan), Agriculture Biomass (Rice Husk, Wood Pellets), and Industrial Chemicals (Caustic Soda, Soda Ash, PVC Resin)</strong> rates.</p>' +
           '<p style="margin:0;color:var(--slate-700);"><strong>Contractor Tip:</strong> Always verify Grade-60 deformed steel bars with mill test certificates for beams and slabs, and check whether quotes include unloading and freight — since local <a href="' + R.cars + '" style="color:var(--emerald-700);font-weight:700;">Diesel &amp; Transport Rates</a> directly affect delivery costs. For Solar panels (Longi, Jinko, Canadian, JA Solar), per-watt rates closely follow the <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">US Dollar Exchange Rate</a>.</p></article>' +
         '</div></main>';
 
@@ -718,9 +718,9 @@
             '</div><div class="filter-inputs"><select id="car-tr" class="select"><option value="all">All Transmissions</option><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select><input id="car-q" type="search" class="input" placeholder="Search vehicle..." /><div class="view-toggle"><button class="view-btn active" data-carv="cards" type="button">Cards</button><button class="view-btn" data-carv="table" type="button">Table</button></div></div></div>' +
           '<div class="table-scroll"><div id="car-body"></div></div>' +
           '<div class="panel-footer"><span>Updated: ' + fmtDate(d.last_updated) + '</span><span>Source: ' + d.source + '</span></div></div>' +
-          '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Petrol Review Cycle &amp; Ex-Factory vs. On-Road Car Prices</h2>' +
-          '<p style="margin:0;color:var(--slate-700);">In Pakistan, Petrol (Super) and High-Speed Diesel (HSD) prices are reviewed fortnightly (every 1st and 16th of the month) based on international crude oil rates and the <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">USD to PKR Exchange Rate</a>. Use our Trip Fuel Cost Calculator above to estimate motorway or daily commute expenses instantly.</p>' +
-          '<p style="margin:0;color:var(--slate-700);"><strong>Car Buying Tip:</strong> Listed Suzuki, Toyota, Honda, and Yamaha prices are official <strong>Ex-Factory</strong> rates. Your final On-Road price will additionally include dealership freight/delivery charges, provincial vehicle registration, and Advance Withholding Tax (lower for ATL Tax Filers than Non-Filers). Also check today\'s <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction &amp; Solar Rates</a> and <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold Rates</a>.</p></article>' +
+          '<article class="card" style="margin-top:34px;display:grid;gap:14px;line-height:1.8;"><h2 class="section-title" style="font-size:1.3rem;margin:0;">Petrol, LPG Review Cycle &amp; Ex-Factory Car / Motorbike Prices</h2>' +
+          '<p style="margin:0;color:var(--slate-700);">In Pakistan, Petrol (Super), High-Speed Diesel (HSD), and OGRA <strong>LPG Domestic (11.8 Kg) &amp; Commercial (45.4 Kg) Cylinder</strong> prices are reviewed fortnightly and monthly based on international crude oil rates and the <a href="' + R.currency + '" style="color:var(--emerald-700);font-weight:700;">USD to PKR Exchange Rate</a>. Use our Trip Fuel Cost Calculator above to estimate motorway or daily commute expenses instantly.</p>' +
+          '<p style="margin:0;color:var(--slate-700);"><strong>Car &amp; Bike Buying Tip:</strong> Switch between <strong>New Cars</strong> and <strong>Motorbikes</strong> above to compare official <strong>Ex-Factory</strong> rates for Suzuki, Toyota, Honda (CD 70, Pridor, CG 125, City, Civic), and Yamaha (YBR 125 / 125G). Final On-Road prices include dealership freight, provincial registration, and Advance Withholding Tax (lower for ATL Tax Filers). Also check today\'s <a href="' + R.sariya + '" style="color:var(--emerald-700);font-weight:700;">Construction, Solar &amp; Coal Rates</a> and <a href="' + R.gold + '" style="color:var(--emerald-700);font-weight:700;">Gold Rates</a>.</p></article>' +
         '</div></main>';
 
       function calc() {
@@ -870,9 +870,55 @@
       })
       .then(function (d) {
         all = d;
+        updateLiveSEO(d);
         renderTicker();
         renderPage();
       });
+
+    // ---- Dynamic Live SEO Freshness Signals (JSON-LD Dataset + dateModified for Googlebot) ----
+    function updateLiveSEO(data) {
+      if (!data) return;
+      const catObj = data.categories && data.categories[PAGE];
+      const modIso = (catObj && catObj.last_updated) || data.last_updated || new Date().toISOString();
+
+      // Update og:updated_time & article:modified_time meta tags dynamically
+      [["property", "og:updated_time", modIso], ["property", "article:modified_time", modIso]].forEach(function (m) {
+        var el = document.querySelector('meta[' + m[0] + '="' + m[1] + '"]');
+        if (!el) { el = document.createElement("meta"); el.setAttribute(m[0], m[1]); document.head.appendChild(el); }
+        el.setAttribute("content", m[2]);
+      });
+
+      // Inject/update Schema.org WebPage + Dataset JSON-LD with exact live dateModified
+      var ld = document.getElementById("dpr-live-jsonld");
+      if (!ld) {
+        ld = document.createElement("script");
+        ld.id = "dpr-live-jsonld";
+        ld.type = "application/ld+json";
+        document.head.appendChild(ld);
+      }
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": document.title,
+        "url": window.location.href,
+        "inLanguage": ["en-PK", "ur-PK"],
+        "dateModified": modIso,
+        "publisher": {
+          "@type": "Organization",
+          "name": "DailyPakRates",
+          "url": "https://dailypakrates.blogspot.com/",
+          "logo": { "@type": "ImageObject", "url": "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/assets/images/logo-facebook-1024.png" }
+        },
+        "mainEntity": {
+          "@type": "Dataset",
+          "name": (catObj && catObj.title) || "DailyPakRates — Pakistan Live Market Rates",
+          "description": "Verified Pakistani daily market rates for Gold, Silver, USD/Forex, Sabzi Mandi, Kissan Mandi, Fertilizers, Sariya, Cement, Solar, Coal, Biomass, Chemicals, Petrol, LPG Cylinders, Cars and Motorbikes.",
+          "dateModified": modIso,
+          "spatialCoverage": "Pakistan",
+          "isAccessibleForFree": true
+        }
+      });
+    }
 
     // ---- Branded 1080x1080 Social Share Card & Share Modal ----
     function getShareItems() {
