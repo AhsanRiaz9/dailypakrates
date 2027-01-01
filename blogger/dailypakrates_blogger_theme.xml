@@ -250,10 +250,22 @@
       const f = Number(v || 0).toLocaleString("en-PK", { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
       return isUr() ? "روپے " + f : "Rs. " + f;
     }
+    function todayPKT() {
+      return new Date().toLocaleString("en-PK", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Karachi"
+      }) + " PKT";
+    }
     function fmtDate(iso) {
-      if (!iso) return "";
+      if (!iso) return todayPKT();
       const d = new Date(iso);
-      return isNaN(d.getTime()) ? iso : d.toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }) + " PKT";
+      return isNaN(d.getTime()) ? todayPKT() : d.toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }) + " PKT";
     }
     function itemImg(name, cat) {
       const s = (name || "").toLowerCase();
@@ -368,6 +380,7 @@
       const track = document.getElementById("dpr-ticker-track");
       if (!track || !g) return;
       track.innerHTML = [
+        '<div class="ticker-item"><span id="dpr-live-pkt" class="num" style="color:#fde68a;font-weight:700;">' + todayPKT() + '</span></div>',
         '<div class="ticker-item"><span>' + (isUr() ? 'سونا 24K' : 'Gold 24K') + ': <strong class="num">' + pkr(g.per_tola) + '</strong></span></div>',
         u ? '<div class="ticker-item"><span>USD: <strong class="num">' + pkr(u.selling, 2) + '</strong></span></div>' : '',
         pt ? '<div class="ticker-item"><span>' + (isUr() ? 'پیٹرول' : 'Petrol') + ': <strong class="num">' + pkr(pt.price, 2) + '</strong></span></div>' : '',
@@ -937,7 +950,7 @@
         if (st) rows.push(["Amreli Sariya (G60)", pkr(st.price_per_ton) + " / Ton"]);
         if (bk) rows.push(["Honda CD 70", pkr(bk.price)]);
       }
-      return { title: title, rows: rows.slice(0, 6), updated: fmtDate(all && all.last_updated) };
+      return { title: title, rows: rows.slice(0, 6), updated: todayPKT() };
     }
 
     function rRect(ctx, x, y, w, h, r) {
@@ -1041,7 +1054,8 @@
       const info = customInfo || getShareItems();
       drawShareCard(info);
       const pageUrl = window.location.href;
-      const lines = ["\uD83C\uDDF5\uD83C\uDDF0 DailyPakRates — " + info.title, ""];
+      const nowPkt = info.updated || todayPKT();
+      const lines = ["\uD83C\uDDF5\uD83C\uDDF0 DailyPakRates — " + info.title, "\uD83D\uDCC5 " + nowPkt, ""];
       info.rows.forEach(function (r) { lines.push("• " + r[0] + ": " + r[1]); });
       lines.push("", "\uD83C\uDF10 Live Rates: " + pageUrl);
       const shareText = lines.join("\n");
@@ -1128,7 +1142,7 @@
           const rows = [["Today's Rate", priceEl.textContent.trim()]];
           if (unitEl && unitEl.textContent.trim()) rows.push(["Unit / Range", unitEl.textContent.trim()]);
           if (subEl && subEl.textContent.trim()) rows.push(["Details", subEl.textContent.trim()]);
-          openShareModal({ title: titleEl.textContent.trim(), rows: rows, updated: fmtDate(all && all.last_updated) });
+          openShareModal({ title: titleEl.textContent.trim(), rows: rows, updated: todayPKT() });
         });
         footer.appendChild(btn);
       });
@@ -1152,7 +1166,7 @@
           e.stopPropagation();
           const rows = [["Official Price", priceEl.textContent.trim()]];
           if (unitEl && unitEl.textContent.trim()) rows.push(["Unit", unitEl.textContent.trim()]);
-          openShareModal({ title: nameEl.textContent.trim(), rows: rows, updated: fmtDate(all && all.last_updated) });
+          openShareModal({ title: nameEl.textContent.trim(), rows: rows, updated: todayPKT() });
         });
         card.appendChild(btn);
       });
@@ -1183,7 +1197,7 @@
               const val = tds[i].textContent.replace(/\uD83D\uDCE4/g, "").trim();
               if (val) rows.push([headers[i] || ("Rate " + i), val]);
             }
-            openShareModal({ title: itemTitle, rows: rows.slice(0, 6), updated: fmtDate(all && all.last_updated) });
+            openShareModal({ title: itemTitle, rows: rows.slice(0, 6), updated: todayPKT() });
           });
           lastTd.appendChild(btn);
         });
@@ -1194,6 +1208,11 @@
     if (appRoot && window.MutationObserver) {
       new MutationObserver(function () { attachItemShareButtons(); }).observe(appRoot, { childList: true, subtree: true });
     }
+
+    setInterval(function () {
+      const el = document.getElementById("dpr-live-pkt");
+      if (el) el.textContent = todayPKT();
+    }, 30000);
 
     document.getElementById("dpr-share-fab").addEventListener("click", function () { openShareModal(null); });
     document.getElementById("dpr-share-close").addEventListener("click", function () {
