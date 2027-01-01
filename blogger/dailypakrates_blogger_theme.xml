@@ -673,8 +673,12 @@
         if (useCards) {
           m.innerHTML = '<div class="product-grid">' + rows.map(function (r) {
             const title = r.brand || (ur && r.urdu ? r.urdu : r.material);
-            const sub = r.brand ? (r.grade || r.region || "") : (ur ? r.material : r.urdu || "");
-            return '<div class="product-card"><div class="product-card-img"><img src="' + itemImg(r.brand || r.material, "sariya") + '" alt="' + title + '" loading="lazy" /><span class="product-card-badge">' + (r.category || r.grade || r.region || "Material") + '</span></div><div class="product-card-body"><div class="product-card-title">' + title + '</div><div class="product-card-sub">' + sub + '</div><div class="product-card-footer"><span class="badge badge-slate">' + r.unit + '</span><span class="product-card-price num">' + pkr(r.price_per_ton || r.price) + '</span></div></div></div>';
+            const hasKg = Boolean(r.price_per_ton && r.price_per_kg);
+            const sub = hasKg
+              ? ((r.grade || "Steel") + " • " + (ur ? "فی کلو: " : "Per Kg: ") + pkr(r.price_per_kg))
+              : (r.brand ? (r.grade || r.region || "") : (ur ? r.material : r.urdu || ""));
+            const extraAttr = hasKg ? (' data-share-kg="' + pkr(r.price_per_kg) + (ur ? ' / کلو' : ' / Kg') + '"') : '';
+            return '<div class="product-card"' + extraAttr + '><div class="product-card-img"><img src="' + itemImg(r.brand || r.material, "sariya") + '" alt="' + title + '" loading="lazy" /><span class="product-card-badge">' + (r.category || r.grade || r.region || "Material") + '</span></div><div class="product-card-body"><div class="product-card-title">' + title + '</div><div class="product-card-sub">' + sub + '</div><div class="product-card-footer"><span class="badge badge-slate">' + r.unit + '</span><span class="product-card-price num">' + pkr(r.price_per_ton || r.price) + '</span></div></div></div>';
           }).join("") + '</div>';
         } else if (sec === "sariya_brands") {
           m.innerHTML = '<table class="data-table"><thead><tr><th>Brand</th><th>Grade</th><th>Per Ton</th><th>Per Kg</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr><td>' + thumbCell(r.brand, "", r.brand, "sariya") + '</td><td><span class="badge badge-emerald">' + r.grade + '</span></td><td class="price-highlight num">' + pkr(r.price_per_ton) + '</td><td class="num">' + pkr(r.price_per_kg) + '</td></tr>'; }).join("") + '</tbody></table>';
@@ -982,7 +986,9 @@
         title = cTitles[cKey] || (ur ? "تعمیراتی سامان اور سولر ریٹس" : "Construction, Sariya & Solar Rates");
         (c.sariya.sections[cKey] || []).slice(0, 6).forEach(function (v) {
           const name = (ur && v.urdu) ? v.urdu : (v.brand || v.material);
-          const val = v.price_per_ton ? (pkr(v.price_per_ton) + (ur ? " / ٹن" : " / Ton")) : (pkr(v.price) + (v.unit ? " / " + v.unit.replace(/^Per\s+/i, "") : ""));
+          const val = (v.price_per_ton && v.price_per_kg)
+            ? (pkr(v.price_per_ton) + (ur ? "/ٹن • " : "/T • ") + pkr(v.price_per_kg) + (ur ? "/کلو" : "/Kg"))
+            : (v.price_per_ton ? (pkr(v.price_per_ton) + (ur ? " / ٹن" : " / Ton")) : (pkr(v.price) + (v.unit ? " / " + v.unit.replace(/^Per\s+/i, "") : "")));
           rows.push([name, val]);
         });
       } else if (page === "cars" && c.cars && c.cars.sections) {
@@ -1223,10 +1229,13 @@
         btn.addEventListener("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
-          const rows = [["Today's Rate", priceEl.textContent.trim()]];
-          if (unitEl && unitEl.textContent.trim()) rows.push(["Unit / Range", unitEl.textContent.trim()]);
-          if (subEl && subEl.textContent.trim()) rows.push(["Details", subEl.textContent.trim()]);
-          openShareModal({ title: titleEl.textContent.trim(), rows: rows, updated: todayPKT() });
+          const ur = isUr();
+          const kgVal = card.getAttribute("data-share-kg");
+          const rows = [[kgVal ? (ur ? "فی ٹن ریٹ" : "Per Ton Rate") : (ur ? "آج کا ریٹ" : "Today's Rate"), priceEl.textContent.trim()]];
+          if (kgVal) rows.push([ur ? "فی کلو ریٹ" : "Per Kg Rate", kgVal]);
+          if (unitEl && unitEl.textContent.trim() && !kgVal) rows.push([ur ? "یونٹ / رینج" : "Unit / Range", unitEl.textContent.trim()]);
+          if (subEl && subEl.textContent.trim()) rows.push([ur ? "تفصیل" : "Details", subEl.textContent.trim()]);
+          openShareModal({ title: titleEl.textContent.trim(), rows: rows, updated: todayPKT(), ur: ur });
         });
         footer.appendChild(btn);
       });
