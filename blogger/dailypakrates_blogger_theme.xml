@@ -250,7 +250,7 @@
       const f = Number(v || 0).toLocaleString("en-PK", { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
       return isUr() ? "روپے " + f : "Rs. " + f;
     }
-    function todayPKT() {
+    function todayPKT(withSec) {
       return new Date().toLocaleString("en-PK", {
         weekday: "short",
         day: "numeric",
@@ -258,6 +258,7 @@
         year: "numeric",
         hour: "numeric",
         minute: "2-digit",
+        second: withSec ? "2-digit" : undefined,
         hour12: true,
         timeZone: "Asia/Karachi"
       }) + " PKT";
@@ -380,7 +381,7 @@
       const track = document.getElementById("dpr-ticker-track");
       if (!track || !g) return;
       track.innerHTML = [
-        '<div class="ticker-item"><span id="dpr-live-pkt" class="num" style="color:#fde68a;font-weight:700;">' + todayPKT() + '</span></div>',
+        '<div class="ticker-item"><span id="dpr-live-pkt" class="num" style="color:#fde68a;font-weight:700;">' + todayPKT(true) + '</span></div>',
         '<div class="ticker-item"><span>' + (isUr() ? 'سونا 24K' : 'Gold 24K') + ': <strong class="num">' + pkr(g.per_tola) + '</strong></span></div>',
         u ? '<div class="ticker-item"><span>USD: <strong class="num">' + pkr(u.selling, 2) + '</strong></span></div>' : '',
         pt ? '<div class="ticker-item"><span>' + (isUr() ? 'پیٹرول' : 'Petrol') + ': <strong class="num">' + pkr(pt.price, 2) + '</strong></span></div>' : '',
@@ -867,18 +868,24 @@
     applyLang(lang);
 
     const RAW = "https://raw.githubusercontent.com/AhsanRiaz9/dailypakrates/main";
-    const bust = "?v=" + Date.now();
-    fetch(RAW + "/data/all_rates.json" + bust, { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("RAW " + r.status); return r.json(); })
-      .catch(function () {
-        return fetch(CDN + "/data/all_rates.json" + bust, { cache: "no-store" }).then(function (r) { return r.json(); });
-      })
-      .then(function (d) {
-        all = d;
-        try { updateLiveSEO(d); } catch (_) {}
-        renderTicker();
-        renderPage();
-      });
+    function fetchLiveRates(isAuto) {
+      const bust = "?v=" + Date.now();
+      fetch(RAW + "/data/all_rates.json" + bust, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("RAW " + r.status); return r.json(); })
+        .catch(function () {
+          return fetch(CDN + "/data/all_rates.json" + bust, { cache: "no-store" }).then(function (r) { return r.json(); });
+        })
+        .then(function (d) {
+          if (isAuto && all && all.last_updated === d.last_updated) return;
+          all = d;
+          try { updateLiveSEO(d); } catch (_) {}
+          renderTicker();
+          renderPage();
+        })
+        .catch(function () {});
+    }
+    fetchLiveRates(false);
+    setInterval(function () { fetchLiveRates(true); }, 300000);
 
     // ---- Dynamic Live SEO Freshness Signals (JSON-LD Dataset + dateModified for Googlebot) ----
     function updateLiveSEO(data) {
@@ -1304,8 +1311,8 @@
 
     setInterval(function () {
       const el = document.getElementById("dpr-live-pkt");
-      if (el) el.textContent = todayPKT();
-    }, 30000);
+      if (el) el.textContent = todayPKT(true);
+    }, 1000);
 
     document.getElementById("dpr-share-fab").addEventListener("click", function () { openShareModal(null); });
     document.getElementById("dpr-share-close").addEventListener("click", function () {
