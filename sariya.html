@@ -186,7 +186,10 @@
         mount.innerHTML = `<div class="product-grid">${rows
           .map((r) => {
             const title = r.brand || (isUr && r.urdu ? r.urdu : r.material);
-            const sub = r.brand ? (r.grade || r.region || "") : (isUr ? r.material : r.urdu || "");
+            const hasKg = Boolean(r.price_per_ton && r.price_per_kg);
+            const sub = hasKg
+              ? `${r.grade || "Steel"} • ${isUr ? "فی کلو" : "Per Kg"}: ${DPR.formatPKR(r.price_per_kg)}`
+              : (r.brand ? (r.grade || r.region || "") : (isUr ? r.material : r.urdu || ""));
             const badge = r.category || r.grade || r.region || "Material";
             const unit = r.unit || "Per Unit";
             const priceVal = r.price_per_ton || r.price;
