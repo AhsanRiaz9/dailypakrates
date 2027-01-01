@@ -1,7 +1,7 @@
 {
   "site": "DailyPakRates",
   "currency": "PKR",
-  "last_updated": "2026-12-31T21:48:13+05:00",
+  "last_updated": "2027-01-01T06:32:43+05:00",
   "categories": {
     "gold": {
       "category": "gold",
@@ -93,7 +93,7 @@
       "category": "currency",
       "title": "Today Currency Exchange Rates in Pakistan (PKR)",
       "currency": "PKR",
-      "last_updated": "2026-12-31T15:36:16+05:00",
+      "last_updated": "2027-01-01T06:31:47+05:00",
       "source": "Forex Association of Pakistan (Open Market) & State Bank of Pakistan (Interbank)",
       "sections": {
         "forex_rates": [
@@ -101,49 +101,49 @@
             "code": "USD",
             "name": "US Dollar",
             "urdu": "امریکی ڈالر",
-            "buying": 275.64,
-            "selling": 278.68,
-            "interbank": 276.47
+            "buying": 275.41,
+            "selling": 278.45,
+            "interbank": 276.24
           },
           {
             "code": "SAR",
             "name": "Saudi Riyal",
             "urdu": "سعودی ریال",
-            "buying": 73.5,
-            "selling": 74.31,
-            "interbank": 73.72
+            "buying": 73.43,
+            "selling": 74.24,
+            "interbank": 73.65
           },
           {
             "code": "AED",
             "name": "UAE Dirham",
             "urdu": "اماراتی درہم",
-            "buying": 75.05,
-            "selling": 75.88,
-            "interbank": 75.28
+            "buying": 74.98,
+            "selling": 75.81,
+            "interbank": 75.21
           },
           {
             "code": "GBP",
             "name": "British Pound",
             "urdu": "برطانوی پاؤنڈ",
-            "buying": 350.2,
-            "selling": 354.06,
-            "interbank": 351.25
+            "buying": 349.34,
+            "selling": 353.19,
+            "interbank": 350.39
           },
           {
             "code": "EUR",
             "name": "Euro",
             "urdu": "یورو",
-            "buying": 292.2,
-            "selling": 295.42,
-            "interbank": 293.08
+            "buying": 290.76,
+            "selling": 293.96,
+            "interbank": 291.63
           },
           {
             "code": "CAD",
             "name": "Canadian Dollar",
             "urdu": "کینیڈین ڈالر",
-            "buying": 191.04,
-            "selling": 193.14,
-            "interbank": 191.61
+            "buying": 190.49,
+            "selling": 192.59,
+            "interbank": 191.06
           },
           {
             "code": "AUD",
@@ -157,17 +157,17 @@
             "code": "QAR",
             "name": "Qatari Riyal",
             "urdu": "قطری ریال",
-            "buying": 75.72,
-            "selling": 76.56,
-            "interbank": 75.95
+            "buying": 75.65,
+            "selling": 76.49,
+            "interbank": 75.88
           },
           {
             "code": "KWD",
             "name": "Kuwaiti Dinar",
             "urdu": "کویتی دینار",
-            "buying": 887.8,
-            "selling": 897.59,
-            "interbank": 890.47
+            "buying": 886.22,
+            "selling": 896.0,
+            "interbank": 888.89
           }
         ]
       }
