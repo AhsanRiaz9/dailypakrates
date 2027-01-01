@@ -848,6 +848,7 @@
       else if (page === "sariya") renderSariya(root);
       else if (page === "cars") renderCars(root);
       else renderStatic(root, page);
+      attachItemShareButtons();
     }
 
     document.getElementById("theme-toggle-btn").addEventListener("click", function () { applyTheme(theme === "dark" ? "light" : "dark"); });
@@ -870,7 +871,7 @@
       })
       .then(function (d) {
         all = d;
-        updateLiveSEO(d);
+        try { updateLiveSEO(d); } catch (_) {}
         renderTicker();
         renderPage();
       });
@@ -878,7 +879,7 @@
     // ---- Dynamic Live SEO Freshness Signals (JSON-LD Dataset + dateModified for Googlebot) ----
     function updateLiveSEO(data) {
       if (!data) return;
-      const catObj = data.categories && data.categories[PAGE];
+      const catObj = data.categories && data.categories[page];
       const modIso = (catObj && catObj.last_updated) || data.last_updated || new Date().toISOString();
 
       // Update og:updated_time & article:modified_time meta tags dynamically
@@ -930,14 +931,14 @@
       const activeConst = document.querySelector("[data-csec].active");
       const activeVtype = document.querySelector("[data-vt].active");
 
-      if (PAGE === "gold" && c.gold && c.gold.sections) {
+      if (page === "gold" && c.gold && c.gold.sections) {
         title = ur ? "آج کے سونے اور چاندی کے ریٹس" : "Today's Gold & Silver Rates";
         (c.gold.sections.gold_rates || []).forEach(function (g) { rows.push([ur && g.urdu ? g.urdu : g.karat, pkr(g.per_tola) + (ur ? " / تولہ" : " / Tola")]); });
         (c.gold.sections.silver_rates || []).forEach(function (s) { rows.push([ur && s.urdu ? s.urdu : s.name, pkr(s.per_tola) + (ur ? " / تولہ" : " / Tola")]); });
-      } else if (PAGE === "currency" && c.currency && c.currency.sections) {
+      } else if (page === "currency" && c.currency && c.currency.sections) {
         title = ur ? "آج کے کرنسی ایکسچینج ریٹس" : "Today's Currency Rates (PKR)";
         (c.currency.sections.forex_rates || []).slice(0, 6).forEach(function (f) { rows.push([ur && f.urdu ? (f.urdu + " (" + f.code + ")") : (f.code + " (" + f.name + ")"), (ur ? "فروخت " : "Sell ") + pkr(f.selling, 2)]); });
-      } else if (PAGE === "sabzi" && c.sabzi && c.sabzi.sections) {
+      } else if (page === "sabzi" && c.sabzi && c.sabzi.sections) {
         const sKey = activeSabzi ? activeSabzi.getAttribute("data-ssec") : "all";
         const sTitles = ur ? {
           vegetables: "آج کے سبزی منڈی ریٹس",
@@ -961,7 +962,7 @@
           (c.sabzi.sections.chicken_eggs || []).slice(1, 3).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
           (c.sabzi.sections.kissan_mandi || []).slice(0, 1).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
         }
-      } else if (PAGE === "sariya" && c.sariya && c.sariya.sections) {
+      } else if (page === "sariya" && c.sariya && c.sariya.sections) {
         const cKey = activeConst ? activeConst.getAttribute("data-csec") : "sariya_brands";
         const cTitles = ur ? {
           sariya_brands: "آج کے سریا (اسٹیل) ریٹس",
@@ -984,7 +985,7 @@
           const val = v.price_per_ton ? (pkr(v.price_per_ton) + (ur ? " / ٹن" : " / Ton")) : (pkr(v.price) + (v.unit ? " / " + v.unit.replace(/^Per\s+/i, "") : ""));
           rows.push([name, val]);
         });
-      } else if (PAGE === "cars" && c.cars && c.cars.sections) {
+      } else if (page === "cars" && c.cars && c.cars.sections) {
         const vKey = activeVtype ? activeVtype.getAttribute("data-vt") : "new_cars";
         if (vKey === "motorbikes") {
           title = ur ? "پاکستان میں موٹر سائیکلز کی قیمتیں" : "Today's Motorbike Prices in Pakistan";
@@ -1163,7 +1164,7 @@
       };
       document.getElementById("dpr-btn-dl").onclick = function () {
         const cv = document.getElementById("dpr-share-canvas");
-        const slug = customInfo ? info.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) : PAGE;
+        const slug = customInfo ? info.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) : page;
         const fname = "DailyPakRates-" + slug + "-Today.png";
         const statusEl = document.getElementById("dpr-share-status");
         if (cv.toBlob) {
@@ -1200,7 +1201,7 @@
     }
 
     function attachItemShareButtons() {
-      const root = document.getElementById("dpr-app");
+      const root = document.getElementById("dpr-app-root");
       if (!root) return;
 
       // 1. Product Cards (Cars, Motorbikes, Solar, Construction, Coal, Sabzi cards)
@@ -1287,7 +1288,7 @@
       });
     }
 
-    const appRoot = document.getElementById("dpr-app");
+    const appRoot = document.getElementById("dpr-app-root");
     if (appRoot && window.MutationObserver) {
       new MutationObserver(function () { attachItemShareButtons(); }).observe(appRoot, { childList: true, subtree: true });
     }
