@@ -2,7 +2,7 @@
   "category": "sabzi",
   "title": "Today Sabzi Mandi, Fruit & Chicken Rates in Pakistan",
   "currency": "PKR",
-  "last_updated": "2027-01-01T18:43:09+05:00",
+  "last_updated": "2027-01-02T02:50:14+05:00",
   "city": "Lahore / Major Cities",
   "source": "Punjab Sahulat Bazaars Authority (PSBA) & Market Committee Lahore",
   "sections": {
@@ -160,8 +160,8 @@
         "urdu": "فارمی انڈے",
         "unit": "1 Dozen",
         "min_price": 340,
-        "max_price": 340,
-        "avg_price": 340
+        "max_price": 350,
+        "avg_price": 345
       }
     ],
     "grocery_rashan": [
