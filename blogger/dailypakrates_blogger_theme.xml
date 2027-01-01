@@ -877,22 +877,29 @@
     // ---- Branded 1080x1080 Social Share Card & Share Modal ----
     function getShareItems() {
       const c = (all && all.categories) || {};
+      const ur = isUr();
       const rows = [];
-      let title = "Today's Pakistan Market Rates";
+      let title = ur ? "پاکستان کے آج کے مارکیٹ ریٹس" : "Today's Pakistan Market Rates";
       const activeSabzi = document.querySelector("[data-ssec].active");
       const activeConst = document.querySelector("[data-csec].active");
       const activeVtype = document.querySelector("[data-vt].active");
 
       if (PAGE === "gold" && c.gold && c.gold.sections) {
-        title = "Today's Gold & Silver Rates";
-        (c.gold.sections.gold_rates || []).forEach(function (g) { rows.push([g.karat, pkr(g.per_tola) + " / Tola"]); });
-        (c.gold.sections.silver_rates || []).forEach(function (s) { rows.push([s.name, pkr(s.per_tola) + " / Tola"]); });
+        title = ur ? "آج کے سونے اور چاندی کے ریٹس" : "Today's Gold & Silver Rates";
+        (c.gold.sections.gold_rates || []).forEach(function (g) { rows.push([ur && g.urdu ? g.urdu : g.karat, pkr(g.per_tola) + (ur ? " / تولہ" : " / Tola")]); });
+        (c.gold.sections.silver_rates || []).forEach(function (s) { rows.push([ur && s.urdu ? s.urdu : s.name, pkr(s.per_tola) + (ur ? " / تولہ" : " / Tola")]); });
       } else if (PAGE === "currency" && c.currency && c.currency.sections) {
-        title = "Today's Currency Rates (PKR)";
-        (c.currency.sections.forex_rates || []).slice(0, 6).forEach(function (f) { rows.push([f.code + " (" + f.name + ")", "Sell " + pkr(f.selling, 2)]); });
+        title = ur ? "آج کے کرنسی ایکسچینج ریٹس" : "Today's Currency Rates (PKR)";
+        (c.currency.sections.forex_rates || []).slice(0, 6).forEach(function (f) { rows.push([ur && f.urdu ? (f.urdu + " (" + f.code + ")") : (f.code + " (" + f.name + ")"), (ur ? "فروخت " : "Sell ") + pkr(f.selling, 2)]); });
       } else if (PAGE === "sabzi" && c.sabzi && c.sabzi.sections) {
         const sKey = activeSabzi ? activeSabzi.getAttribute("data-ssec") : "all";
-        const sTitles = {
+        const sTitles = ur ? {
+          vegetables: "آج کے سبزی منڈی ریٹس",
+          fruits: "پاکستان میں آج کے پھلوں کے ریٹس",
+          chicken_eggs: "آج کے مرغی اور انڈوں کے ریٹس",
+          grocery_rashan: "آج کے روزمرہ راشن کے ریٹس",
+          kissan_mandi: "آج کے غلہ منڈی اور کھاد کے ریٹس"
+        } : {
           vegetables: "Today's Sabzi (Vegetable) Rates",
           fruits: "Today's Fruit Rates in Pakistan",
           chicken_eggs: "Today's Chicken & Egg Rates",
@@ -900,17 +907,24 @@
           kissan_mandi: "Today's Kissan Mandi & Fertilizer Rates"
         };
         if (sKey && sKey !== "all" && c.sabzi.sections[sKey]) {
-          title = sTitles[sKey] || "Today's Sabzi & Rashan Rates";
-          (c.sabzi.sections[sKey] || []).slice(0, 6).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
+          title = sTitles[sKey] || (ur ? "آج کے سبزی اور راشن ریٹس" : "Today's Sabzi & Rashan Rates");
+          (c.sabzi.sections[sKey] || []).slice(0, 6).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
         } else {
-          title = "Sabzi Mandi, Chicken & Kissan Rates";
-          (c.sabzi.sections.vegetables || []).slice(0, 3).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
-          (c.sabzi.sections.chicken_eggs || []).slice(1, 3).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
-          (c.sabzi.sections.kissan_mandi || []).slice(0, 1).forEach(function (v) { rows.push([v.name, pkr(v.avg_price) + " / " + v.unit]); });
+          title = ur ? "سبزی منڈی، مرغی اور غلہ منڈی ریٹس" : "Sabzi Mandi, Chicken & Kissan Rates";
+          (c.sabzi.sections.vegetables || []).slice(0, 3).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
+          (c.sabzi.sections.chicken_eggs || []).slice(1, 3).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
+          (c.sabzi.sections.kissan_mandi || []).slice(0, 1).forEach(function (v) { rows.push([ur && v.urdu ? v.urdu : v.name, pkr(v.avg_price) + " / " + v.unit]); });
         }
       } else if (PAGE === "sariya" && c.sariya && c.sariya.sections) {
         const cKey = activeConst ? activeConst.getAttribute("data-csec") : "sariya_brands";
-        const cTitles = {
+        const cTitles = ur ? {
+          sariya_brands: "آج کے سریا (اسٹیل) ریٹس",
+          cement_brands: "آج کے سیمنٹ بیگ ریٹس",
+          grey_structure: "اینٹیں، ریت، بجری اور بلاکس ریٹس",
+          finishing_sanitary: "ٹائلز، پینٹ اور کیبلز ریٹس",
+          solar_energy: "آج کے سولر پینلز اور انورٹر ریٹس",
+          industrial_commodities: "کوئلہ، بائیو ماس اور کیمیکل ریٹس"
+        } : {
           sariya_brands: "Today's Sariya (Steel) Rates",
           cement_brands: "Today's Cement Bag Rates",
           grey_structure: "Bricks, Sand, Crush & Block Rates",
@@ -918,22 +932,22 @@
           solar_energy: "Today's Solar Panel & Inverter Rates",
           industrial_commodities: "Coal, Biomass & Chemical Rates"
         };
-        title = cTitles[cKey] || "Construction, Sariya & Solar Rates";
+        title = cTitles[cKey] || (ur ? "تعمیراتی سامان اور سولر ریٹس" : "Construction, Sariya & Solar Rates");
         (c.sariya.sections[cKey] || []).slice(0, 6).forEach(function (v) {
-          const name = v.brand || v.material;
-          const val = v.price_per_ton ? (pkr(v.price_per_ton) + " / Ton") : (pkr(v.price) + (v.unit ? " / " + v.unit.replace(/^Per\s+/i, "") : ""));
+          const name = (ur && v.urdu) ? v.urdu : (v.brand || v.material);
+          const val = v.price_per_ton ? (pkr(v.price_per_ton) + (ur ? " / ٹن" : " / Ton")) : (pkr(v.price) + (v.unit ? " / " + v.unit.replace(/^Per\s+/i, "") : ""));
           rows.push([name, val]);
         });
       } else if (PAGE === "cars" && c.cars && c.cars.sections) {
         const vKey = activeVtype ? activeVtype.getAttribute("data-vt") : "new_cars";
         if (vKey === "motorbikes") {
-          title = "Today's Motorbike Prices in Pakistan";
+          title = ur ? "پاکستان میں موٹر سائیکلز کی قیمتیں" : "Today's Motorbike Prices in Pakistan";
           (c.cars.sections.motorbikes || []).slice(0, 6).forEach(function (v) { rows.push([v.make + " " + v.model, pkr(v.price)]); });
         } else {
-          title = "Petrol, LPG & New Car Prices";
+          title = ur ? "پیٹرول، LPG اور نئی گاڑیوں کی قیمتیں" : "Petrol, LPG & New Car Prices";
           (c.cars.sections.fuel_prices || []).slice(0, 2).forEach(function (f) { rows.push([f.name, pkr(f.price, 2) + " / L"]); });
           const lpg = (c.cars.sections.fuel_prices || []).find(function (f) { return (f.name || "").indexOf("11.8") >= 0; });
-          if (lpg) rows.push(["LPG Domestic (11.8 Kg)", pkr(lpg.price)]);
+          if (lpg) rows.push([ur ? "ایل پی جی گھریلو سلنڈر (11.8 کلو)" : "LPG Domestic (11.8 Kg)", pkr(lpg.price)]);
           (c.cars.sections.new_cars || []).slice(0, 3).forEach(function (v) { rows.push([v.make + " " + v.model, pkr(v.price)]); });
         }
       } else {
@@ -943,14 +957,14 @@
         const p = c.cars && c.cars.sections.fuel_prices[0];
         const st = c.sariya && c.sariya.sections.sariya_brands[0];
         const bk = c.cars && c.cars.sections.motorbikes && c.cars.sections.motorbikes[0];
-        if (g) rows.push(["24K Gold (Per Tola)", pkr(g.per_tola)]);
-        if (s) rows.push(["Silver 24K (Per Tola)", pkr(s.per_tola)]);
-        if (u) rows.push(["US Dollar (USD Selling)", pkr(u.selling, 2)]);
-        if (p) rows.push(["Petrol (Super)", pkr(p.price, 2) + " / Liter"]);
-        if (st) rows.push(["Amreli Sariya (G60)", pkr(st.price_per_ton) + " / Ton"]);
+        if (g) rows.push([ur ? "24 قیراط خالص سونا (فی تولہ)" : "24K Gold (Per Tola)", pkr(g.per_tola)]);
+        if (s) rows.push([ur ? "خالص چاندی (فی تولہ)" : "Silver 24K (Per Tola)", pkr(s.per_tola)]);
+        if (u) rows.push([ur ? "امریکی ڈالر (USD)" : "US Dollar (USD Selling)", pkr(u.selling, 2)]);
+        if (p) rows.push([ur ? "پیٹرول (سپر)" : "Petrol (Super)", pkr(p.price, 2) + (ur ? " / لیٹر" : " / Liter")]);
+        if (st) rows.push([ur ? "امریلی سریا (گریڈ 60)" : "Amreli Sariya (G60)", pkr(st.price_per_ton) + (ur ? " / ٹن" : " / Ton")]);
         if (bk) rows.push(["Honda CD 70", pkr(bk.price)]);
       }
-      return { title: title, rows: rows.slice(0, 6), updated: todayPKT() };
+      return { title: title, rows: rows.slice(0, 6), updated: todayPKT(), ur: ur };
     }
 
     function rRect(ctx, x, y, w, h, r) {
@@ -1000,19 +1014,28 @@
       ctx.fillStyle = "#022c22"; ctx.beginPath(); ctx.arc(101, 82, 9, 0, Math.PI * 2); ctx.fill();
 
       // Brand Name & Date
+      const urMode = typeof info.ur === "boolean" ? info.ur : isUr();
+      const fontStack = urMode ? '"Noto Nastaliq Urdu", "Segoe UI", Tahoma, Arial, sans-serif' : 'Segoe UI, Arial, sans-serif';
+      ctx.textAlign = "left";
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 48px Segoe UI, Arial, sans-serif";
       ctx.fillText("DailyPakRates", 182, 108);
       ctx.fillStyle = "#fde68a";
       ctx.font = "600 22px Segoe UI, Arial, sans-serif";
-      ctx.fillText("PAKISTAN DAILY MARKET RATES  •  " + (info.updated || "LIVE"), 182, 144);
+      ctx.fillText((urMode ? "پاکستان کے روزانہ ریٹس  •  " : "PAKISTAN DAILY MARKET RATES  •  ") + (info.updated || todayPKT()), 182, 144, W - 246);
 
-      // Section Headline (auto-scaled so long titles never clip!)
+      // Section Headline (RTL aligned in Urdu mode, auto-scaled so long titles never clip!)
       ctx.fillStyle = "#ffffff";
-      const tText = info.title || "Today's Market Rates";
-      const tSize = tText.length > 32 ? 34 : (tText.length > 24 ? 38 : 44);
-      ctx.font = "bold " + tSize + "px Segoe UI, Arial, sans-serif";
-      ctx.fillText(tText, 64, 232, W - 128);
+      const tText = info.title || (urMode ? "آج کے مارکیٹ ریٹس" : "Today's Market Rates");
+      const tSize = urMode ? 36 : (tText.length > 32 ? 34 : (tText.length > 24 ? 38 : 44));
+      ctx.font = "bold " + tSize + "px " + fontStack;
+      if (urMode) {
+        ctx.textAlign = "right";
+        ctx.fillText(tText, W - 64, 232, W - 128);
+      } else {
+        ctx.textAlign = "left";
+        ctx.fillText(tText, 64, 232, W - 128);
+      }
 
       // Rate Rows Card
       ctx.fillStyle = "rgba(255,255,255,0.96)";
@@ -1028,26 +1051,40 @@
           ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(W - 96, y); ctx.stroke();
         }
         const midY = y + rowH / 2 + 12;
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "600 30px Segoe UI, Arial, sans-serif";
-        const label = r[0].length > 26 ? r[0].slice(0, 25) + "…" : r[0];
-        ctx.fillText(label, 100, midY, 470);
-
-        ctx.fillStyle = "#047857";
-        ctx.font = "bold 32px Segoe UI, Arial, sans-serif";
+        const label = r[0].length > 28 ? r[0].slice(0, 27) + "…" : r[0];
         const valStr = String(r[1] || "");
-        const valW = Math.min(ctx.measureText(valStr).width, 380);
-        ctx.fillText(valStr, W - 100 - valW, midY, 380);
+
+        if (urMode) {
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "600 28px " + fontStack;
+          ctx.fillText(label, W - 100, midY, 470);
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#047857";
+          ctx.font = "bold 31px Segoe UI, Arial, sans-serif";
+          ctx.fillText(valStr, 100, midY, 380);
+        } else {
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "600 30px Segoe UI, Arial, sans-serif";
+          ctx.fillText(label, 100, midY, 470);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#047857";
+          ctx.font = "bold 32px Segoe UI, Arial, sans-serif";
+          ctx.fillText(valStr, W - 100, midY, 380);
+        }
       });
 
       // Footer CTA Bar with Website Link
+      ctx.textAlign = "center";
       ctx.fillStyle = "#f59e0b";
       rRect(ctx, 64, 932, W - 128, 86, 22); ctx.fill();
       ctx.fillStyle = "#022c22";
       ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
-      const footerTxt = "dailypakrates.blogspot.com";
-      const fw = ctx.measureText(footerTxt).width;
-      ctx.fillText(footerTxt, (W - fw) / 2, 987);
+      ctx.fillText("dailypakrates.blogspot.com", W / 2, 987);
+      ctx.textAlign = "left";
     }
 
     function openShareModal(customInfo) {
