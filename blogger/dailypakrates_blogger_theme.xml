@@ -788,11 +788,18 @@
     applyTheme(theme);
     applyLang(lang);
 
-    fetch(CDN + "/data/all_rates.json").then(function (r) { return r.json(); }).then(function (d) {
-      all = d;
-      renderTicker();
-      renderPage();
-    });
+    const RAW = "https://raw.githubusercontent.com/AhsanRiaz9/dailypakrates/main";
+    const bust = "?v=" + Date.now();
+    fetch(RAW + "/data/all_rates.json" + bust, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("RAW " + r.status); return r.json(); })
+      .catch(function () {
+        return fetch(CDN + "/data/all_rates.json" + bust, { cache: "no-store" }).then(function (r) { return r.json(); });
+      })
+      .then(function (d) {
+        all = d;
+        renderTicker();
+        renderPage();
+      });
   })();
   //]]></script>
 </body>
