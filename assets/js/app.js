@@ -10,7 +10,8 @@
 
   const DATA_BASE = IS_LOCAL
     ? "/data"
-    : "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/data";
+    : "https://raw.githubusercontent.com/AhsanRiaz9/dailypakrates/main/data";
+  const DATA_FALLBACK = "https://cdn.jsdelivr.net/gh/AhsanRiaz9/dailypakrates@main/data";
 
   const TRANSLATIONS = {
     en: {
@@ -479,8 +480,16 @@
 
   async function loadCategory(cat) {
     if (cache[cat]) return cache[cat];
-    const res = await fetch(`${DATA_BASE}/${cat}.json`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const bust = `?v=${Date.now()}`;
+    let res;
+    try {
+      res = await fetch(`${DATA_BASE}/${cat}.json${bust}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    } catch (_) {
+      if (IS_LOCAL) throw _;
+      res = await fetch(`${DATA_FALLBACK}/${cat}.json${bust}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    }
     const data = await res.json();
     cache[cat] = data;
     return data;
