@@ -72,7 +72,7 @@ SOURCES: dict[str, list[dict[str, Any]]] = {
         {"priority": 1, "name": "Gold.pk (APGJSA Primary)", "url": "https://gold.pk/"},
         {"priority": 2, "name": "Forex.pk Bullion Desk", "url": "https://www.forex.pk/bullion-rates.php"},
         {"priority": 3, "name": "Hamariweb Gold Rate", "url": "https://hamariweb.com/finance/gold_rate/"},
-        {"priority": 4, "name": "UrduPoint Gold Rates", "url": "https://www.urdupoint.com/business/gold-rates-in-pakistan.html"},
+        {"priority": 4, "name": "UrduPoint Gold Rates", "url": "https://www.urdupoint.com/business/gold-rates.html"},
         {"priority": 5, "name": "GoldRate.pk", "url": "https://goldrate.pk/"},
         {"priority": 6, "name": "GoldPriceZ Pakistan", "url": "https://goldpricez.com/pk/tola"},
         {"priority": 7, "name": "LivePriceOfGold Pakistan", "url": "https://www.livepriceofgold.com/pakistan-gold-price.html"},
