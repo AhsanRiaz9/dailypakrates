@@ -2,7 +2,7 @@
   "category": "currency",
   "title": "Today Currency Exchange Rates in Pakistan (PKR)",
   "currency": "PKR",
-  "last_updated": "2027-01-01T06:31:47+05:00",
+  "last_updated": "2027-01-02T05:45:35+05:00",
   "source": "Forex Association of Pakistan (Open Market) & State Bank of Pakistan (Interbank)",
   "sections": {
     "forex_rates": [
@@ -18,49 +18,49 @@
         "code": "SAR",
         "name": "Saudi Riyal",
         "urdu": "سعودی ریال",
-        "buying": 73.43,
-        "selling": 74.24,
-        "interbank": 73.65
+        "buying": 73.44,
+        "selling": 74.25,
+        "interbank": 73.66
       },
       {
         "code": "AED",
         "name": "UAE Dirham",
         "urdu": "اماراتی درہم",
-        "buying": 74.98,
-        "selling": 75.81,
-        "interbank": 75.21
+        "buying": 74.99,
+        "selling": 75.82,
+        "interbank": 75.22
       },
       {
         "code": "GBP",
         "name": "British Pound",
         "urdu": "برطانوی پاؤنڈ",
-        "buying": 349.34,
-        "selling": 353.19,
-        "interbank": 350.39
+        "buying": 349.46,
+        "selling": 353.31,
+        "interbank": 350.51
       },
       {
         "code": "EUR",
         "name": "Euro",
         "urdu": "یورو",
-        "buying": 290.76,
-        "selling": 293.96,
-        "interbank": 291.63
+        "buying": 290.92,
+        "selling": 294.13,
+        "interbank": 291.8
       },
       {
         "code": "CAD",
         "name": "Canadian Dollar",
         "urdu": "کینیڈین ڈالر",
-        "buying": 190.49,
-        "selling": 192.59,
-        "interbank": 191.06
+        "buying": 190.56,
+        "selling": 192.66,
+        "interbank": 191.13
       },
       {
         "code": "AUD",
         "name": "Australian Dollar",
         "urdu": "آسٹریلین ڈالر",
-        "buying": 178.41,
-        "selling": 180.38,
-        "interbank": 178.95
+        "buying": 178.45,
+        "selling": 180.42,
+        "interbank": 178.99
       },
       {
         "code": "QAR",
@@ -74,9 +74,9 @@
         "code": "KWD",
         "name": "Kuwaiti Dinar",
         "urdu": "کویتی دینار",
-        "buying": 886.22,
-        "selling": 896.0,
-        "interbank": 888.89
+        "buying": 887.01,
+        "selling": 896.8,
+        "interbank": 889.68
       }
     ]
   }
